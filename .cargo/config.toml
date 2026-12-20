@@ -1,0 +1,7 @@
+# MSVC の CRT を静的リンクし、配布バイナリの実行時依存を Windows 標準同梱の
+# Universal CRT (api-ms-win-crt-*) だけにする。これがないと既定の動的リンクで
+# VCRUNTIME140.dll (VC++ 再頒布可能パッケージ) を要求し、未導入のクリーンな
+# Windows 10/11 では起動できない。README.txt「動作要件」の「ランタイム追加不要 /
+# 単体で動作」を実体と一致させるための設定 (docs/development/testing.md)。
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

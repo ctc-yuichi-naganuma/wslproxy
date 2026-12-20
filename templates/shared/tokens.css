@@ -1,0 +1,40 @@
+/* ==== 2 画面共有のデザイントークン (ADR-0016) ==========================
+   ライブトラフィック (templates/live_traffic.html) と接続ログレポート
+   (templates/conn-report.html) が共有する `:root` トークン。2 画面を行き来しても同じ
+   デザイン言語で読めるよう、ダークトーン・信号色・階層色・ブランド色をここ 1 箇所で持つ
+   (外観の基準はライブトラフィック側)。値も根拠コメントも複製は存在しない。
+
+   各テンプレートは <head> の `<link rel="stylesheet" href="shared/tokens.css">` で参照し、
+   build.rs がビルド時に `<style>` へインライン展開する。配信・エクスポートされる HTML は
+   外部参照ゼロ (CSP FR-D8 ④ / オフライン動作) を保ち、テンプレート単体を file:// で開いた
+   ときは相対パスでそのまま読める (外観の目視は従来どおり)。
+
+   ページ固有のトークン (live の --brand-dim、report の --unknown / --m-*) はここへ持ち込まず、
+   各テンプレートの <style> 側に置く。 */
+:root{
+  --bg:#0c0a13; --panel:#141021; --panel2:#191430; --line:#282043; --line2:#1e1836;
+  /* ink3 は最も淡い階層 (live の LISTEN/STATE/UPTIME・thead の TIME/DEST…、report の KPI 補足行・
+     thead・軸ラベル、両者の補助ラベル)。9.5〜11px の小さな全大文字で使うため、旧値 #665e8a は
+     パネル地 (--panel) に対して 3.2:1 しか出ず読みにくい。WCAG AA (4.5:1) を満たす最小限の明度へ
+     上げてある (パネル 5.3:1 / ヘッダー帯 4.9:1)。ink2 とはまだ十分な差があり、一次 (ink) →
+     二次 (ink2) → 三次 (ink3) の階層は保つ。値を変えたらこの実測値ごと再実測して更新する。 */
+  --ink:#eae6f7; --ink2:#a099c2; --ink3:#8b83b0;
+  --brand:#9255fb; --brand2:#b18cff; /* app icon グラデーション実測色の系列 */
+  /* 信号色。closed は正常系なので ok と同系 (緑→青緑) の判別可能な色にする。 */
+  --ok:#3ddc97; --closed:#3fc6d4; --rejected:#ffb454; --error:#ff6b7a;
+  /* 転送方向: up = 送信 (ブランドと同系の紫) / dl = 受信 (対比の青)。暗い地に載るぶん明度を
+     上げてある。 */
+  --up:#b18cff; --dl:#6fb7ff;
+  /* テキストフィルター / 検索のヒット箇所 (FR-D4 ⑧ / FR-R3) の地。信号色 (ok/closed/rejected/
+     error) を避けてブランド系に置く — outcome の意味を持つ色を絞り込みの都合で行の中に散らさない。
+     沈んだ紫 (#3d2c6b) よりひと段明るくしてあるのは、パネル地 (--panel) に対して 1.5:1 では地の
+     違いとして読み取りにくいため (この値で 2.2:1。--ink を載せて 6.9:1 = AA)。 */
+  --hit:#553c96;
+  /* 和文は Noto Sans JP。フォントスタックは 1 文字ずつフォールバックするため、欧文は先頭の
+     Consolas / Segoe UI がそのまま使われ、これらが持たない和文グリフだけ Noto Sans JP へ落ちる。
+     Noto Sans JP が入っていない環境では従来どおり Yu Gothic UI → Meiryo で描かれる。
+     Noto は必ず system-ui より前に置く: Windows のフォントリンクにより system-ui は和文を
+     Yu Gothic UI で解決してしまい、後ろに置いた Noto には到達しない (実測)。 */
+  --mono:"Consolas",ui-monospace,"SFMono-Regular","Noto Sans JP","Yu Gothic UI","Meiryo",monospace;
+  --sans:"Segoe UI Variable Text","Segoe UI","Noto Sans JP",system-ui,-apple-system,"Yu Gothic UI","Meiryo",sans-serif;
+}

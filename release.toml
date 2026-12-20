@@ -1,0 +1,33 @@
+# release.toml — cargo-release 設定
+#
+# 使い方 (既定は dry-run。実行は --execute / -x):
+#   cargo release patch            0.1.0 -> 0.1.1   (バグ修正・診断改善)
+#   cargo release minor            0.1.0 -> 0.2.0   (新機能 / 0.x の破壊的変更)
+#   cargo release major            0.1.0 -> 1.0.0   (正式リリース宣言)
+#   cargo release patch --execute  実際に bump+commit+tag する
+#
+# 動作: Cargo.toml の version 更新 -> Cargo.lock 同期
+#       -> CHANGELOG.md 生成 (pre-release-hook で git-cliff)
+#       -> commit "release: v<version>" -> tag v<version>。
+#
+# crates.io publish と tag の push はしない (配布は GitHub Releases の zip で行うため)。
+# リリース後に手動で:  git push --follow-tags
+#   → GitHub Actions (release.yml) が配布 zip の作成と GitHub Release の作成
+#     (本文は CHANGELOG.md の当該セクションを抽出) まで行う。
+#   手元での package-release.ps1 実行は事前確認・手動復旧用。
+
+# crates.io には公開しない (GitHub Releases で配布するバイナリ)。
+publish = false
+# tag/commit を自動 push しない。push は手動で行う。
+push = false
+# git tag を作る。形式は v0.2.0。
+tag = true
+tag-name = "v{{version}}"
+tag-message = "wslproxy {{tag_name}}"
+# 署名は既定 off (環境に gpg/署名鍵を前提にしない)。
+sign-tag = false
+sign-commit = false
+# リリースコミットのメッセージ (cliff.toml で skip 対象)。
+pre-release-commit-message = "release: v{{version}}"
+# CHANGELOG.md を git-cliff で生成する。NEW_VERSION / DRY_RUN は環境変数で渡る。
+pre-release-hook = ["pwsh", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/changelog.ps1"]

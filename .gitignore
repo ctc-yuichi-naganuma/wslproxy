@@ -1,0 +1,35 @@
+/target
+
+# リリースパッケージ出力 (scripts/package-release.ps1)。
+/dist
+
+# Release notes 抽出物 (scripts/extract-release-notes.ps1 / release.yml の既定出力先)。
+# CI では一時生成だが、手元プレビューを既定 -OutFile のまま実行すると repo 直下に
+# 残るため、誤 commit を防ぐ。
+/RELEASE_NOTES.md
+
+# 実設定ファイルは追跡しない (テンプレートは config.example.toml)。ルート直下のみを
+# 対象にし、ビルド設定 .cargo/config.toml (静的 CRT) は追跡する。
+/config.toml
+
+# 実ログ、ローテーション済みログ、データを内蔵したエクスポート。
+connections*.jsonl
+events*.jsonl
+conn-report-[0-9]*.html
+
+# ローカル設定・鍵・証明書。
+.env
+.env.*
+*.pem
+*.crt
+*.cer
+*.key
+*.pfx
+*.p12
+
+# review-loop スキルの往復レジャー (Claude/Codex 共有の作業用。下書きであり正ではない)。
+# 結論は正規文書 (docs/) へ反映するため、往復ノイズは追跡しない。
+/.reviewloop
+
+# 一時的な無視 (不要になったら削除する)。
+.temp

@@ -1,0 +1,72 @@
+# cliff.toml — git-cliff 設定 (CHANGELOG 自動生成)
+#
+# Conventional Commits (feat:/fix:/docs: …) のログから CHANGELOG.md を生成する。
+# 通常は cargo-release の pre-release-hook (scripts/changelog.ps1) 経由で呼ばれる。
+# 手動プレビュー:  git cliff --unreleased
+# 全再生成:        git cliff -o CHANGELOG.md
+
+[changelog]
+header = """
+# 変更履歴 (Changelog)
+
+本ファイルは Conventional Commits から [git-cliff](https://git-cliff.org) で自動生成しています。\
+形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/)、\
+バージョニングは [Semantic Versioning](https://semver.org/lang/ja/) に準拠します。\n
+"""
+body = """
+{% if version %}\
+## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+## [未リリース]
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | upper_first }}
+{% for commit in commits %}\
+- {{ commit.message | split(pat="\n") | first | trim | upper_first }}{% if commit.id %} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/wslproxy/wslproxy/commit/{{ commit.id }})){% endif %}
+{% endfor %}\
+{% endfor %}\n
+"""
+trim = true
+footer = ""
+
+[git]
+# type(scope): subject 形式を解釈する。subject が日本語でも prefix さえ英語なら分類できる。
+conventional_commits = true
+# 規約外コミットも捨てずに「その他」へ集める。
+filter_unconventional = false
+split_commits = false
+protect_breaking_commits = false
+filter_commits = false
+# リリース区切りに使う tag (release.toml の tag-name = "v{{version}}" と一致)。
+tag_pattern = "v[0-9]*"
+topo_order = false
+sort_commits = "newest"
+
+# コミットメッセージを CHANGELOG 描画前に書き換える。
+commit_preprocessors = [
+  # squash merge では PR タイトル末尾に GitHub が "(#12)" を自動付与する。
+  # これを PR ページへの markdown リンクに変換する (GitHub API/token 不要、
+  # オフラインで完結。Netskope 環境でも回る)。
+  { pattern = '\(#([0-9]+)\)', replace = "([#${1}](https://github.com/wslproxy/wslproxy/pull/${1}))" },
+]
+
+commit_parsers = [
+  # リリースコミット自体は履歴に出さない。
+  { message = "^release", skip = true },
+  { message = "^chore\\(release\\)", skip = true },
+  # --no-ff マージコミット (大きい PR を merge commit で取り込んだ場合) は
+  # 「その他」に紛れ込むので除外する。squash 運用ではそもそも生まれない。
+  { message = "^Merge (pull request|branch|remote-tracking)", skip = true },
+
+  { message = "^feat", group = "🚀 機能 (Features)" },
+  { message = "^fix", group = "🐛 不具合修正 (Bug Fixes)" },
+  { message = "^perf", group = "⚡ 性能 (Performance)" },
+  { message = "^refactor", group = "♻️ リファクタ (Refactor)" },
+  { message = "^rename", group = "♻️ リファクタ (Refactor)" },
+  { message = "^docs", group = "📝 ドキュメント (Documentation)" },
+  { message = "^test", group = "🧪 テスト (Tests)" },
+  { message = "^build", group = "📦 ビルド (Build)" },
+  { message = "^ci", group = "🤖 CI" },
+  { message = "^chore", group = "🧹 雑務 (Chore)" },
+  { message = ".*", group = "その他 (Other)" },
+]

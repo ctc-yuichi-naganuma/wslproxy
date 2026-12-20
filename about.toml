@@ -1,0 +1,15 @@
+# cargo-about の設定。配布 zip に同梱する THIRD-PARTY-LICENSES.txt を生成する
+# (scripts/package-release.ps1 から呼ばれる)。
+#
+# wslproxy.exe に静的リンクされる依存だけを対象にする。
+targets = ["x86_64-pc-windows-msvc"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+# 依存が「A OR B」のとき、この並び順で最初に当たったライセンスを採る。
+# ここに無いライセンスだけを持つ依存が入ると生成が失敗する (= 新しい依存のライセンスを確認する合図)。
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Unicode-3.0",
+]

@@ -1,0 +1,24 @@
+/* ==== 2 画面共有: 画面切り替えタブ (ADR-0016 / FR-D2 相互ナビ) ==========
+   両画面 (ライブトラフィック / 接続ログレポート) のヘッダで**表題の右の同じ位置**に置き、
+   切り替え UI の場所を固定する (画面ごとに位置が違うと行き来のたびに探すことになる)。
+   現在画面のセグメントが点灯 (span + aria-current)、もう片方が押せるリンク。組版はヘッダ操作
+   (.hbtn) と同じ mono ゴースト。
+
+   表示条件は各ページの JS が持つ: サーバ配信 + token 有のときだけ hidden を外す。静的成果物
+   (file:// で開くエクスポート) や token 不在では hidden のまま = 遷移先 (token 込みの URL) が
+   存在しないので死にリンクを出さない (AC-D6)。
+
+   マークアップ (どちらのタブが on か・遷移先 href) はページごとに違うので共有しない。
+   読み込みと展開の仕組みは shared/tokens.css の先頭コメントを参照。 */
+.vtabs{display:inline-flex;border:1px solid rgba(146,85,251,.38);border-radius:8px;overflow:hidden}
+/* hidden 属性の非表示は UA スタイルシートの [hidden]{display:none} 由来で、author origin の
+   display 宣言は specificity に依らずそれに勝つ = 上の display:inline-flex が hidden を
+   打ち消してしまう。上記「死にリンクを出さない」を author 側で再確立する。 */
+.vtabs[hidden]{display:none}
+.vtab{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;
+  color:var(--ink3);padding:7px 14px;text-decoration:none;white-space:nowrap}
+a.vtab:hover{color:var(--brand2);background:rgba(146,85,251,.12)}
+.vtab.on{color:var(--brand2);background:rgba(146,85,251,.18)}
+.vtab+.vtab{border-left:1px solid rgba(146,85,251,.38)}
+/* リングは .vtabs の overflow:hidden にクリップされないよう内側へ出す。 */
+a.vtab:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:-2px}

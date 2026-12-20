@@ -1,0 +1,135 @@
+# wslproxy 設定ファイル例
+#
+# 使い方:
+#   - このファイルを config.toml にコピーし、環境に合わせて編集する。
+#   - 実行ファイルは wslproxy.exe の 1 つ (ダブルクリック / スタートアップ対象)。
+#     操作はすべてタスクトレイのメニューから行う。config.toml は exe と同じ場所に置く。
+#     例: C:\Tools\wslproxy\ に 2 つ並べる。
+#   - 探索順: exe と同階層の config.toml → %APPDATA%\wslproxy\config.toml
+#     → %ProgramData%\wslproxy\config.toml。--config <path> で明示も可能。
+#     バックグラウンド常駐 (start / ダブルクリック) 時も同じ探索順を使う。
+#   - 優先順位は CLI 引数 > TOML 設定ファイル > 既定値 (auto では CLI > TOML > 自動検出 > 既定)。
+#   - バックグラウンド常駐時の主たる設定手段は設定ファイル。CLI 上書きはプロセス起動時のみ
+#     (ダブルクリック起動は CLI 上書きの無い bare 起動。設定は config.toml に集約する)。
+#     スタートアップ登録 (トレイの「ログオン時に自動起動」) で焼き込めるのは --config のみ。
+#   - コメントアウトした項目は既定値が使われる。下記の値は概ね既定値。
+
+# ネットワークモード: "nat" / "mirrored" / "auto"。
+#   既定は "auto"。この行を書かない (または config.toml 自体が無い) 場合は auto で
+#   起動し、.wslconfig の networkingMode から NAT/Mirrored を判定する。
+#   固定したいときだけ "nat" / "mirrored" を明示する。
+#   mirrored: WSL から 127.0.0.1:<port> で到達。Windows 側は既定で 127.0.0.1 に bind。
+#   nat:      WSL から Windows GW IP:<port> で到達。listen_addr / allow_cidr を明示必須。
+#   auto:     .wslconfig の networkingMode から判定。省略時は常駐アプリを実行している
+#             ログインユーザーの %USERPROFILE%\.wslconfig を参照する。WSL 実行ユーザーと
+#             異なる場合は下記 wslconfig_path で参照先を明示する。
+network_mode = "auto"
+
+# --- NAT を明示する場合は network_mode を "nat" にして以下を実環境に合わせて明示する ---
+# listen_addr = "172.28.64.1"        # vEthernet(WSL) アダプタの Windows 側 IP
+# allow_cidr  = "172.28.64.0/20"     # WSL サブネット。広すぎる CIDR は避ける (listen_addr を含むこと)
+
+# --- auto を使う場合: モード判定に参照する .wslconfig のパス ---
+# 省略時は実行プロセス (ログインユーザー) の %USERPROFILE%\.wslconfig を参照する。
+# WSL 実行ユーザーと常駐アプリ実行ユーザーが異なる場合はここで明示する。
+# wslconfig_path = "C:\\Users\\<user>\\.wslconfig"
+
+# auto の再判定 / NAT 時の vEthernet 出現待ちのポーリング間隔 (ms。既定 5000)。
+# PC に負荷をかけない控えめな値にする。下限 1000ms (それ未満は既定 5000ms へ丸め)。
+# auto NAT で vEthernet がまだ無いとき (ログオン直後で WSL 未起動など) は致命終了せず、
+# この間隔でアダプタ出現を待つ (待機のみ・仮の listen はしない)。
+# auto_poll_interval_ms = 5000
+
+# auto NAT の listen_addr は検出した vEthernet ホスト IP を使い、明示 listen_addr は
+# 採用しない (実在しないアドレスへの bind を防ぐため)。固定したいときは network_mode = "nat" を明示する。
+# auto NAT で許可元を狭めたい場合のみ、検出サブネット内の部分集合を allow_cidr に書く
+# (検出網との積を採る。検出網を超える指定は無視され警告)。
+# allow_cidr = "172.28.72.0/24"
+
+# 待受ポート (既定 3128)。
+port = 3128
+
+# Mirrored では既定 true (loopback クライアントを許可)。NAT では既定 false。
+# allow_loopback_clients = true
+
+# 許可する宛先ポート。空にはできない。
+allow_dest_ports = [80, 443]
+
+# 内部 (プライベート/loopback/リンクローカル等) 宛先を拒否する。
+reject_private_destinations = true
+
+# reject_private_destinations=true でも例外的に許可する内部宛先。
+allow_private_dest_cidrs = []
+allow_private_dest_hosts = []
+
+# --- タイムアウト/上限 (ミリ秒。下記は既定値) ---
+# いずれの timeout も 0 (1ms 未満) は即時失敗になるため、指定すると既定へ丸めて警告する。
+connect_timeout_ms = 10000               # 1 接続試行のタイムアウト
+connect_attempt_total_timeout_ms = 15000 # 全 IP 試行の合計タイムアウト
+connect_probe_timeout_ms = 1000          # 候補 2 つ以上のとき、先に全候補を一巡する probe の 1 試行上限
+dns_timeout_ms = 5000                    # DNS 名前解決の上限。超過で 504
+max_resolved_ips_to_try = 4              # 名前解決後に試行する最大 IP 数。0 は「上限なし」ではなく
+                                         # 1 へ丸めて警告 (1 だと dual-stack のフォールバックが効かない)
+header_timeout_ms = 5000                 # リクエストヘッダの per-read 沈黙検知タイムアウト
+header_total_timeout_ms = 10000          # ヘッダ全体の総待ち時間 (slowloris 対策)。
+                                         # header_timeout_ms 未満を指定すると header_timeout_ms へ引き上げ
+connect_idle_timeout_ms = 1800000        # CONNECT トンネルのアイドル (既定 30 分)
+http_idle_timeout_ms = 300000            # v2 平文 HTTP のアイドル (既定 5 分)
+write_timeout_ms = 30000                 # 中継/応答の各書き込みの上限。送信が詰まった接続を打ち切る。
+                                         # アイドルとは独立 (アイドルが長くても 1 回の書き込みは短く制限する)
+shutdown_timeout_ms = 15000              # 安全に停止するまでの猶予 (処理中の接続を流しきる時間)
+max_header_bytes = 32768                 # ヘッダ合計の上限
+max_body_bytes = 104857600               # v2 平文 HTTP のボディ上限 (既定 100 MiB)
+max_connections = 256                    # 同時接続数の上限。0 は「上限なし」ではなく 1 へ丸めて警告
+
+# --- ログ出力先フォルダ。指定するのは「出力先フォルダ」1 つだけ ---
+# このフォルダ配下に、固定ファイル名で接続ログと動作ログを分離出力する:
+#   接続ログ connections.jsonl (type="connection"。1 接続 1 レコード・安定スキーマ。監査/集計向け)
+#   動作ログ events.jsonl      (type="event"。状態遷移・処理段階・判定根拠のイベント。診断向け)
+# ファイル名は固定で変更できない。利用者はフォルダだけ決めればよい。
+# 未指定時の既定:
+#   フォアグラウンド run : 画面に表示 (動作確認しやすいように)。
+#   バックグラウンド常駐 start : %APPDATA%\wslproxy 配下に 2 ファイル。
+# 相対指定はこの設定ファイルのあるディレクトリ基準で絶対化する。
+# log_dir = "C:\\Tools\\wslproxy\\logs"
+
+# 動作ログの粒度: off / info (既定) / debug。
+#   off  : 通常イベントを出さない (設定 / 待ち受けの致命的失敗は常に残す)。
+#   info : 起動・停止・設定・待ち受け・auto 判定・致命/警告のみ。
+#   debug: 接続ごとの段階イベント (接続受付・DNS 判定・upstream・relay・HTTP 転送) も出す。
+#          debug は情報量とログ量が増えるため、必要なときだけ有効化する (通信内容・query・body は記録しない)。
+# event_log_level = "info"
+
+# --- ログのサイズローテーション。既定 size (5MiB / 2 世代) ---
+# 24/7 常駐でログが無限成長してプロファイル disk を埋めるのを防ぐ。std のみの自前実装で、
+# 書込前に現在のログファイルの推定サイズが閾値を超えるならローテーションする (サイズのみ。日次は非対応)。
+# これらのキーを省略しても既定で size / 5MiB / 2 世代で回転する。明示的に止めるときだけ off を書く。
+#   off  : ローテーションしない (append のみ)。
+#   size : log_max_size_mb 超過でローテーションする (既定)。
+# ローテーション後名は拡張子の前に世代番号を挿入する (.1 が最新、数字が大きいほど古い)。
+#   connections.jsonl -> connections.1.jsonl -> connections.2.jsonl ...
+#   events.jsonl      -> events.1.jsonl      -> events.2.jsonl ...
+# 接続ログ / 動作ログはそれぞれ独立して、自分の閾値で個別に回転する (世代数も各々)。
+# log_max_files は現在のファイルを含まない保持世代数。フォアグラウンド run で画面出力の
+# ときはローテーションしない。設定は config.toml のみで指定できる (CLI からは指定できない)。
+# 既定値を明示したい場合のみアンコメントする (省略時も同値で動く)。
+# log_rotation = "size"   # off / size のいずれか (既定 size)。未知値は起動失敗。
+# log_max_size_mb = 5     # ローテーショントリガのサイズ閾値 (MiB、既定 5)。0 / 過大値 (byte 換算 overflow) は起動失敗。
+# log_max_files = 2       # 保持する rotated 世代数 (active を含まない、既定 2)。0 は起動失敗。
+
+# --- 常駐 daemon の低頻度ハートビート ---
+# 動作ログへ daemon.heartbeat (info) を定期記録し、非 graceful 終了 (ログオフによる kill /
+# クラッシュ / Task Manager での強制終了) 時に「最後に生きていた時刻」の下限をログから推定
+# できるようにする。既定 30 分。0 で無効化。設定は config.toml のみ (CLI からは指定できない)。
+# heartbeat_interval_min = 30
+
+# --- ライブトラフィック ---
+# 「WSL が今どこと話しているか」をブラウザでリアルタイム表示するローカルビュー。
+# 既定は有効 (true)。常駐 daemon 内に 127.0.0.1 限定 (固定。外へは開けない) の小さな
+# HTTP サーバが上がり、トレイの「ライブトラフィック」から
+# 開ける (URL は起動ごとに変わるランダムトークン付き)。listener は loopback 固定 +
+# 全ルートトークン必須のため、既定 ON でも露出はローカルに閉じる。
+# 無効化したいときだけ opt-out で live_traffic = false を明示する (トレイのライブトラフィック
+# 項目も出なくなる)。設定は config.toml のみ (CLI からは指定できない)。
+# live_traffic = false        # 無効化する場合のみ (既定は true)。
+# live_traffic_port = 0       # 0 = 空きポートを自動割当 (既定)。固定したい場合のみポート番号を書く (proxy の port とは別番号にする)。

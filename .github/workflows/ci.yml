@@ -1,0 +1,59 @@
+# CI: 引き渡し前の必須チェック (fmt / clippy / test) + リリースビルド確認。
+#
+# 本プロジェクトは windows-sys / tray-icon 等を cfg(windows) 前提で使う Windows 専用
+# クレートのため、ランナーは windows-latest 一択 (Linux/macOS ではコンパイル不可)。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+# CI は checkout (read) しか行わないため最小権限に絞る (最小権限の原則)。
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      # サプライチェーン対策で外部 Action は可変タグでなく commit SHA で固定する。
+      # 末尾コメントが human-readable なバージョン。更新は dependabot (github-actions) が PR 化する。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # extract-release-notes.ps1 は release.yml (タグ push 時) でしか動かないため、
+      # スクリプトや CHANGELOG 見出し形式の回帰を PR 時点で検出する。
+      # Rust 非依存のため toolchain 導入より前に置く。
+      - name: extract-release-notes 回帰チェック
+        run: ./scripts/test-extract-release-notes.ps1
+
+      - name: 配布 zip の検査ロジックをテスト
+        run: ./scripts/test-release-archive.ps1
+
+      # SHA ピン時は ref からチャネルを推定できないため toolchain を明示する (dtolnay/rust-toolchain の仕様)。
+      - name: Rust ツールチェーン (stable-msvc + clippy/rustfmt)
+        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
+        with:
+          toolchain: stable
+          components: clippy, rustfmt
+
+      - name: 依存ビルドキャッシュ
+        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # v2.9.1
+
+      # 引き渡し前の必須チェック (CLAUDE.md / AGENTS.md)。下の build と合わせて 4 点。
+      - name: fmt
+        run: cargo fmt --check
+
+      - name: clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: test
+        run: cargo test
+
+      # 配布バイナリ (wslproxy.exe) のリリースビルド確認。
+      - name: build (release)
+        run: cargo build --release --bins

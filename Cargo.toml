@@ -1,0 +1,119 @@
+[package]
+name = "wslproxy"
+version = "0.6.6"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/wslproxy/wslproxy"
+# 配布は GitHub Releases の zip で行う。crates.io へは公開しない (cargo publish を構造的に拒否)。
+# cargo-release もこれを尊重して publish 段階をスキップする。
+publish = false
+
+# 共通ロジックは lib クレートに集約し、常駐バイナリ (下の [[bin]]) と検証専用 runner
+# (examples/smoke-run.rs、配布物外) が依存する (FR-A14 / ADR-0014)。
+[lib]
+name = "wslproxy"
+path = "src/lib.rs"
+
+# GUI 常駐本体。`src/main.rs` 撤去と同一変更で追加するため自動 bin と衝突
+# しない。GUI サブシステムは bin 側 `#![windows_subsystem = "windows"]` で指定する。
+# 唯一の実行ファイル (GUI 常駐本体)。console CLI `wslproxyctl` は撤去した (ADR-0014)。
+# `path` を明示 claim することで `src/bin/gui.rs` が stem 名 `gui` で autobins されるのを防ぐ。
+[[bin]]
+name = "wslproxy"
+path = "src/bin/gui.rs"
+
+[dependencies]
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "net",
+    "io-util",
+    "time",
+    "signal",
+    "sync",
+    "macros",
+] }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+toml = "1.1"
+# 動作ログ (event log) の `fields` 直列化用。配列/null/ネストを
+# 安全に扱うため。接続ログ (conn log) は安定スキーマ維持のため手書き JSON のまま。
+serde_json = "1"
+# 接続ログ / 動作ログの `timestamp` を RFC 3339 (UTC, Z, ミリ秒 3 桁固定) で format/parse する
+#。閏年・月境界・parse の自前バグ面を排除し、pure-Rust・
+# C 依存なしで +crt-static と両立する。UTC のみ使うため `local-offset` は持たない。
+time = { version = "0.3", default-features = false, features = [
+    "std",
+    "formatting",
+    "parsing",
+    "macros",
+] }
+if-addrs = "0.15"
+# v2: 平文 HTTP のヘッダ構文解析と absolute-form URI 解析。
+httparse = "1"
+url = "2"
+# 接続ログ分析レポート (FR-R)。JSONL を gzip 圧縮して単一 HTML へ内蔵し、ブラウザの
+# DecompressionStream で展開する。圧縮のみに使う。Base64 は薄いため
+# 自前実装で依存を増やさない (report.rs)。
+flate2 = "1"
+
+# テスト専用: tokio の `test-util` で `#[tokio::test(start_paused = true)]` を使い、
+# DNS / write タイムアウト経路を実時間・実 DNS に依存せず決定論的に検証する。
+# 通常ビルド (`cargo build`) には含まれない (dev-dependencies のため)。
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+# 常駐アプリの Windows 連携 (コンソール CP / IPC ACL / 単一インスタンス /
+# スタートアップ登録 / トレイ) は Windows 限定。
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    # ログ出力先の hardlink 拒否。GetFileInformationByHandle / BY_HANDLE_FILE_INFORMATION の
+    # nNumberOfLinks で alias (複数名が同一実体を指す) を起動時に弾く。
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    # daemon.started の起動コンテキスト (FR-L8)。Toolhelp32 snapshot
+    # (CreateToolhelp32Snapshot / Process32FirstW/NextW) で親プロセス名を best-effort 取得する。
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    # ライブトラフィック token の CSPRNG (FR-D7)。ProcessPrng (CNG 由来。Rust std の
+    # 乱数源と同じ) で 128bit ランダム hex を生成する。
+    "Win32_Security_Cryptography",
+    # DNS 環境スナップショット (FR-L8)。GetAdaptersAddresses でアダプタごとの
+    # DNS サーバ / metric / suffix を取得する (dnsdiag.rs)。sockaddr の解釈に WinSock 型を使う。
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    # トレイ「状態」ダイアログ。TaskDialog (展開部) の型・定数と、comctl32 v6 を
+    # 静的 import せず動的解決するための LoadLibraryW/GetProcAddress、フォールバックの
+    # MessageBoxW を使う。TASKDIALOGCONFIG は WindowsAndMessaging feature にも依存する。
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Controls",
+    "Win32_UI_WindowsAndMessaging",
+    # ライブトラフィック URL のブラウザ起動 (FR-D7)。IPC 応答由来の URL を
+    # シェル (cmd /c start) 経由でなく ShellExecuteW へ単一引数で渡し、cmd メタ文字
+    # 経由のコマンドインジェクションを排除する (ADR-0010)。
+    "Win32_UI_Shell",
+    # 「バージョン情報」ダイアログの自アイコン HICON を実行時生成する (FR-A9)。埋め込み
+    # ブランド .ico を RGBA へ復号し、CreateDIBSection + CreateIconIndirect で HICON を作って
+    # TaskDialog の TDF_USE_HICON_MAIN に渡す (標準アイコンと違いシステム音を鳴らさない)。
+    # ICONINFO / CreateIconIndirect は windows-sys 0.59 でこの GDI feature にも cfg-gate される。
+    "Win32_Graphics_Gdi",
+] }
+# タスクトレイ UI (FR-A9/A10)。GUI イベントループは tokio とは別スレッドで回す。
+tray-icon = "0.24"
+tao = "0.36"
+# トレイ用にブランドアイコン (assets/wslproxy.ico) を RGBA へデコードし、状態色バッジを
+# 合成する (FR-A10)。埋め込み済みの .ico を include_bytes! で取り込んで復号する。
+ico = "0.5.0"
+
+# exe ファイルアイコン + manifest の埋め込み (build.rs)。GUI 常駐 exe (wslproxy.exe) にだけ
+# assets/wslproxy.ico / manifest を Windows リソースとして付与する。compile_for の per-bin リンク (rustc-link-arg-bin)
+# が必要なため winresource ではなく embed-resource を使う。
+[target.'cfg(windows)'.build-dependencies]
+embed-resource = "3.0.9"
+
+[profile.release]
+opt-level = 2

@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wslproxy ライブトラフィック</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<!-- ==== 2 画面共有の CSS 部品 (ADR-0016) ====================================
+     接続ログレポート (templates/conn-report.html) と共有する面は shared/ に 1 箇所だけ置き、
+     ここでは参照する。build.rs がビルド時に <style> へインライン展開するので、配信・
+     エクスポートされる HTML は外部参照ゼロ (CSP/オフライン)。このファイルを file:// で直接
+     開いたときは相対パスでそのまま読まれるので、外観の目視は従来どおりできる。
+     ページ側の <style> より前に置き、共有部品が基底・ページ側が上書きの順にする。 -->
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/vtabs.css">
+<link rel="stylesheet" href="shared/filter-chips.css">
+<!-- 量の表記と検索ヒットの走査は 2 画面共有。build.rs がインライン <script> へ
+     展開するので配信物は外部参照ゼロ。ページ側スクリプトより前に置くこと。 -->
+<script src="shared/format.js"></script>
+<script src="shared/highlight.js"></script>
+<style>
+  /* ダークな管制室トーン。ブランド紫 (report と同系) を識別色の芯に置き、
+     信号色 (ok/closed/rejected/error) は report と同じ意味で使う。共有トークンは
+     shared/tokens.css。ここに置くのはこのページでしか使わないものだけ。 */
+  :root{
+    /* ライブ側だけの沈んだ紫。ヒット地 (--hit) を導入した際に、明度の
+       比較基準として残っている。**現時点で参照はゼロ** — 使う予定が無いなら消してよい。 */
+    --brand-dim:#3d2c6b;
+  }
+  *{box-sizing:border-box}
+  /* ダークページ宣言。ブラウザがネイティブ UI (ページ縦スクロールバー等) をダークで描く。 */
+  /* scrollbar-gutter:stable でページ縦スクロールバー分の溝を常時予約する。ライブフィードが溜まって
+     ページがスクロール可能になった瞬間に古典スクロールバー (Windows Chromium/WebView2 ≈17px) が
+     出ると、中央寄せ (.wrap max-width:1380px/margin auto) のレイアウトの実効幅が縮み、左右パネルの
+     幅と仕切り位置が動いてしまう。溝を常時確保すれば空/満杯で幅が変わらない。 */
+  html{color-scheme:dark;scrollbar-gutter:stable}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.5;
+    background-image:radial-gradient(1100px 420px at 18% -12%, rgba(146,85,251,.16), transparent 60%),
+                     radial-gradient(900px 380px at 95% -18%, rgba(61,220,151,.05), transparent 55%);
+    background-repeat:no-repeat;-webkit-font-smoothing:antialiased;min-height:100vh;
+  }
+
+  /* ---- header ---- */
+  /* レポート (conn-report) と同じ「ブランド帯」をダークトーンで敷く: ブランド紫を低アルファで
+     重ねた半透明グラデーション (下地の暗色と body の radial glow が透けて、ガラスのような
+     透明感を出す) + 下辺の境界線。配置もレポートの原則に合わせ、最も背が高いブランド塊
+     (ロゴ + 表題) を基準に、右クラスタ (hright) を flex-end で表題の下辺へ揃える。クラスタ内部
+     の縦位置は hright 側で決める (CLEAR・ビーコンはメタの縦中央に乗せる)。 */
+  header{background:linear-gradient(120deg,rgba(83,28,191,.30) 0%,rgba(124,58,237,.20) 55%,rgba(146,85,251,.14) 100%);
+    border-bottom:1px solid rgba(146,85,251,.22);box-shadow:0 8px 24px rgba(20,8,50,.25)}
+  /* 左右ガター 20px・max-width 1380px・上下 padding 14px はいずれも接続ログレポート
+     (.hd / .wrap) と同値。2 ページを並べたときにヘッダーの内容 (アイコン・表題) の
+     左端と帯の高さ・下辺が一致する。ページ内では header・バナー・本文の 3 つが同じガターを
+     共有するので、ここを変えるときは .banners / .wrap も一緒に変える。 */
+  .hd{max-width:1380px;margin:0 auto;padding:14px 20px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .hd .brand{display:flex;align-items:center;gap:12px}
+  /* アイコンは後光 (halo) 付き: 白の縁ぼかし + ブランド紫のオーラを重ねる (レポートの
+     drop-shadow 方式。硬い 1px 枠はサブピクセル丸めで揺らぐため使わない)。白い輝きは
+     やや抑えめにして眩しさを下げる。 */
+  .hd .logobox{display:flex;margin-left:3px}
+  /* 表示サイズは 32px 固定。埋め込みアイコンは 64×64 の PNG なので、32px なら 2:1 の整数縮小に
+     なりピクセルが 4→1 に畳まれてシャープに出る (DPR 2 では原寸)。34px のような中途半端な倍率
+     は再サンプリングでエッジが half-pixel にまたがり、わずかに眠くなる。レポートも 32px。 */
+  .hd .logo{width:32px;height:32px;border-radius:8px;display:block;
+    filter:drop-shadow(0 0 1.5px rgba(255,255,255,.75)) drop-shadow(0 0 6px rgba(177,140,255,.8))
+           drop-shadow(0 0 16px rgba(146,85,251,.55))}
+  /* LIVE 時はドット (●) を廃し、ピル全体を明滅させて「稼働中」を示す (下の beacon-glow)。 */
+  /* 枠は 1px の単線。厚みは足さず、明滅 (枠色・文字色・グロー) だけで存在感を出す。
+     上下 padding は「行ボックス」ではなく「大文字のインク」がピル中央に来るよう実測で決める。
+     line-height:1 (11px) では baseline が content box 上端から 9.15px、大文字インクの高さは 7.1px
+     (Consolas 11px/700 実測) なので、インク中心は上端から 5.65px。上下 padding 計 12px を 6/6 に
+     割ると インク中心 = 11.65px ≒ ピル内寸 23px の中心 11.5px となり、上下の余白が揃う。
+     フォント (--mono) を変えたらこの値は測り直す: cap height が変わると上端側だけがずれる。 */
+  /* UPTIME との間隔は hmeta のセル間 (column-gap 26px) と揃える: .hd の gap 16px に 10px 足して
+     26px にすると、メタ内の「実行中 ↔ 02m30s」と同じ間隔になり、間の詰まりが解ける (実測)。 */
+  /* 本体は「消灯側」の静止画。明滅は下の ::before / ::after (点灯側の重ね描き) の opacity
+     クロスフェードだけで行う: 旧実装の box-shadow / text-shadow / color の
+     キーフレーム補間は非合成プロパティのため、無限ループが毎フレームの style recalc +
+     blur 再ラスタライズを強制し、ページがアイドルでも CPU を占有し続けた。opacity は
+     compositor 完結 (blur は層へ 1 度だけラスタライズされ、毎フレームは不透明度合成のみ)。
+     position:relative + z-index:0 で自前の stacking context を張り、点灯層 (z-index:-1) を
+     「本体の枠・背景の上、文字の下」に固定する。 */
+  /* ビーコンは状態表示と同時に PAUSE トグル (FR-D4 ⑥) でもある: クリックで受信を一時停止 /
+     再開する (専用ボタンは置かない)。押せることは cursor / hover の増光 / focus リングで示す。 */
+  .beacon{display:flex;align-items:center;margin-left:10px;position:relative;z-index:0;
+    font-family:var(--mono);font-size:11px;font-weight:700;line-height:1;
+    letter-spacing:.28em;color:rgba(61,220,151,.60);border:1px solid rgba(61,220,151,.45);
+    border-radius:999px;padding:6px 16px;background:rgba(61,220,151,.05);
+    box-shadow:0 0 4px rgba(61,220,151,.20),inset 0 0 5px rgba(61,220,151,.10);
+    cursor:pointer;user-select:none}
+  /* hover に filter (brightness) は使わない: filter の付け外しはピルを合成層ごと作り直し、
+     compositor で走行中の明滅 (beacon-glow) が一瞬止まって見える (実測)。そもそも明滅中の
+     一様な増光は明滅自体と区別がつかない。代わりに状態色のティントを一段濃くし、LIVE では
+     明滅を止めて点灯側を常時表示する (「息づき」→「点灯固定」が最も明確な hover 合図。
+     unhover で明滅は 0% = 消灯側から再開し、自然に息づきへ戻る)。prefers-reduced-motion 下でも
+     この :hover 規則が specificity で勝って点灯固定が効くが、これはアニメーションではなく
+     静的な状態変化なので許容する (むしろ動きなしで hover を示せる)。 */
+  .beacon:hover{border-color:rgba(61,220,151,.75);background:rgba(61,220,151,.12);
+    color:rgba(61,220,151,.85)}
+  .beacon:hover::before,.beacon:hover #beacon-t::after{animation:none;opacity:1}
+  /* down / paused は自状態色のまま濃くする (基底の :hover 緑を specificity で上書き)。sync は
+     基底と同じ緑なので個別規則は不要 (文字の明滅は hover 中も継続してよい)。 */
+  .beacon.down:hover{border-color:rgba(255,107,122,.6);background:rgba(255,107,122,.14)}
+  .beacon.paused:hover{border-color:rgba(255,180,84,.6);background:rgba(255,180,84,.14)}
+  /* 押下中はわずかに縮めて「押せた」ことを状態遷移と独立に示す (FR-D4 ⑥)。特に PAUSED→再開は
+     接続試行の結果待ちを挟むため、遷移だけに頼ると無反応に見える。 */
+  .beacon:active{transform:scale(.95)}
+  .beacon:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
+  /* 点灯側のピル (枠・背景・グロー)。inset:-1px で本体の border 面まで覆い、自前の 1px 枠を
+     同位置に重ねる。 */
+  .beacon::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:999px;
+    border:1px solid rgba(61,220,151,.80);background:rgba(61,220,151,.11);
+    box-shadow:0 0 7px rgba(61,220,151,.52),0 0 18px rgba(61,220,151,.32),
+               inset 0 0 9px rgba(61,220,151,.28);
+    opacity:0;animation:beacon-glow 1.8s ease-in-out infinite;pointer-events:none}
+  /* 横位置の 2 点補正 (いずれも実測で確認):
+     1) 幅の固定: LIVE / PAUSED / OFFLINE / SYNCING の文字数差でピル幅が変わるとヘッダーがずれる。
+        最長の OFFLINE / SYNCING (7 文字 + letter-spacing .28em×7 = 1.96em) に下の text-indent
+        (.28em) を足し、端数の余裕を見た 2.3em を min-width で確保して 4 状態とも同幅にする。
+     2) 光学中央: letter-spacing は最後の文字の後ろにも字間を足すため、中央揃えでは文字のインクが
+        字間の半分 (実測 1.54px) だけ左へ寄る。text-indent は中央揃え下では自身の半分だけ内容を
+        右へずらすので、letter-spacing と同値 (.28em) を与えるとインク中央がピル中央に一致する。 */
+  #beacon-t{display:inline-block;min-width:calc(7ch + 2.3em);text-align:center;text-indent:.28em;
+    position:relative}
+  /* 点灯側の文字 (明るいミント + 文字グロー)。data-t (JS が textContent と同時に設定) の
+     同一文字列を同一ボックスに重ね描きし、消灯側の文字と同位相で crossfade する。font /
+     letter-spacing / text-indent / text-align は #beacon-t から継承されるため字面は
+     ピクセル一致し、opacity 1 では点灯文字が消灯文字を覆う。 */
+  #beacon-t::after{content:attr(data-t);position:absolute;inset:0;
+    color:#8ef0c8;text-shadow:0 0 8px rgba(61,220,151,.55);
+    opacity:0;animation:beacon-glow 1.8s ease-in-out infinite;pointer-events:none}
+  /* ピルと文字の点灯層を 1.8s で一緒に息づかせる (「ネオン管が点灯する」見た目は旧実装と
+     同じ)。アニメーションするのは opacity のみ。 */
+  @keyframes beacon-glow{0%,100%{opacity:0}50%{opacity:1}}
+  /* 動きを抑える設定では明滅を止め、静的な緑ピルにする (点灯層は消したまま)。
+     ページ末尾の一括 *{animation:none} は擬似要素に効かないため、ここで個別に止める。 */
+  @media(prefers-reduced-motion:reduce){
+    .beacon::before,#beacon-t::after{animation:none;opacity:0}
+  }
+  /* down (切断) / paused / sync (接続試行中) はネオン明滅を止め、点灯層 (緑) は content:none で
+     描画ごと消す。down / paused は状態色 (赤 / 琥珀) のティントのみで静止表示する。 */
+  .beacon.down,.beacon.paused,.beacon.sync{box-shadow:none}
+  .beacon.down::before,.beacon.paused::before,.beacon.sync::before,
+  .beacon.down #beacon-t::after,.beacon.paused #beacon-t::after,.beacon.sync #beacon-t::after{content:none;animation:none}
+  .beacon.down{color:var(--error);border-color:rgba(255,107,122,.35);background:rgba(255,107,122,.07)}
+  .beacon.paused{color:var(--rejected);border-color:rgba(255,180,84,.35);background:rgba(255,180,84,.07)}
+  /* sync = 再開クリック / ページロード直後の接続試行中 (FR-D4 ⑥)。地は LIVE の消灯側と同じ淡緑の
+     まま、文字だけを速めに息づかせて「作業中」を示す (成功で LIVE、失敗で OFFLINE に落ち着く)。
+     アニメーションは opacity のみ = compositor 完結 (描画コストの制約に沿う)。reduced-motion では
+     ページ末尾の一括 *{animation:none} が実要素のこのアニメーションにも効くため個別指定は不要。 */
+  .beacon.sync #beacon-t{animation:sync-blink .9s ease-in-out infinite}
+  @keyframes sync-blink{0%,100%{opacity:.35}50%{opacity:1}}
+  /* text-indent は表題の字面を WSLPROXY と揃えるための補正。表題の先頭「ラ」(Noto Sans JP) は
+     左サイドベアリングが字面を右へ入らせるが、欧文の「W」(Consolas) は 0.13px しかない。
+     行の開始位置は同じでも見た目の頭がずれるため、eyebrow を同じ差分だけ右へ送る。
+     h1 の palt (下記) が「ラ」の左ベアリングを 2.13px→1.13px へ詰めるため、W との差は 1px。
+     表題の 1 文字目を変える / palt を外すとベアリングも変わるので、その際は測り直す。 */
+  .titles .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--brand2);font-weight:600;
+    text-indent:1px}
+  /* line-height は接続ログレポート (.hd h1) と同じ 1.2。body の 1.5 を継承すると半行分のリードが
+     eyebrow との間に乗り、WSLPROXY と表題の行間だけレポートより広く見える (実測 8.9px 対 6.2px)。 */
+  /* palt (プロポーショナルメトリクス) で全角カナを字ごとに詰める。カナは字面の幅に関わらず 1em の
+     全角ボディに載るため、「イ」「ト」「ィ」「ッ」のような細い字ほど左右に余白を抱えて字間が空いて
+     見える (実測: palt なしは全字ちょうど 1.000em)。palt は字ごとの最適量でサイドベアリングを削る
+     ので (実測: ト 0.839em / ィ 0.807em / ラ 0.915em、表題全体で 12.2% 圧縮)、負の letter-spacing で
+     一律に詰めるより字間が均等に見える。表題だけに効かせる: 等幅 (--mono) の桁揃えを崩さないため。
+     letter-spacing は元は欧文向けだが表題は全角カナのみで、実測の寄与は 0.34px/字 (全体 +3px) と
+     体感差がなく、palt の詰めを一律に戻してしまうため置かない。 */
+  .titles h1{margin:0;font-size:17px;font-weight:650;font-feature-settings:"palt" 1;line-height:1.2}
+  /* ビーコンは右クラスタの末尾 (ヘッダー最右端) に置く。状態表示 (LIVE/PAUSED/OFFLINE) を
+     右上の「ステータス隅」に固定する定石。メタの縦 2 段セルは flex-end (親) で表題下辺へ揃える。 */
+  /* 右クラスタは 操作(hctl) | 情報(hmeta) | 状態(beacon) の 3 塊。hmeta は枠なしのテキストなので、
+     操作 (CLEAR) との境に左の縦罫を 1 本だけ入れて情報帯を仕切る。ビーコン側 (右) はピル
+     形状が十分な区切りになるため罫線は置かない。帯の上では白極薄が沈まず自然。狭幅では外す。 */
+  /* 右クラスタ (操作 | 情報 | 状態) は 1 つの箱にまとめ、その中で上下中央に揃える。基準になる
+     のは最も背の高い hmeta (2 段: ラベル + 値) なので、CLEAR とビーコンは「STATE / 実行中」
+     の縦中央に乗る。箱自体は .hd の align-items:flex-end で従来どおり表題の下辺に揃うため、
+     ヘッダーの高さと底辺は変わらない。 */
+  .hright{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-left:auto}
+  .hmeta{display:flex;gap:8px 26px;flex-wrap:wrap;
+    border-left:1px solid rgba(255,255,255,.10);padding-left:18px}
+  @media(max-width:760px){.hmeta{border-left:0;padding-left:0}}
+  .hmeta .mi{display:flex;flex-direction:column;line-height:1.4;white-space:nowrap}
+  .hmeta .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink3);text-transform:uppercase}
+  .hmeta .v{font-family:var(--mono);font-size:13px;color:var(--ink)}
+
+  /* ---- header 操作 (CLEAR, FR-D4 ⑥) ----
+     右クラスタの先頭に置く操作クラスタ。margin-left:auto でブランド塊との間に余白を作り、
+     以降 メタ (Listen/State/Uptime) → ビーコンと右へ並べる。角丸長方形で押せるコントロール
+     と示し、高さはレポートの原則どおり表題の下辺 (flex-end) に揃える。
+     PAUSE はボタンではなくビーコン (状態ピル) 自体のクリックトグルへ移した (FR-D4 ⑥)。 */
+  .hctl{display:flex;gap:8px}
+  /* min-width は旧 PAUSE/RESUME ボタンと同じ幅 (最長 RESUME 基準の 6ch + 字間 + padding) を
+     維持する: ボタンが CLEAR 1 個になっても、右クラスタの塊の大きさ (メタとの間合い) を
+     変えないため。 */
+  .hbtn{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--brand2);
+    background:rgba(146,85,251,.12);border:1px solid rgba(146,85,251,.38);border-radius:8px;
+    padding:7px 14px;cursor:pointer;min-width:calc(6ch + 1.08em + 30px);text-align:center}
+  .hbtn:hover{background:rgba(146,85,251,.24);border-color:rgba(177,140,255,.65);color:#e6dbff}
+
+  /* 画面切り替えタブ (.vtabs / .vtab) は shared/vtabs.css。<head> の <link> で読み込む。 */
+
+  /* ---- banners (切断 / lagged) ---- */
+  .banners{max-width:1380px;margin:10px auto 0;padding:0 20px;display:flex;flex-direction:column;gap:8px}
+  .banner{border:1px solid;border-radius:9px;padding:9px 14px;font-size:12.5px;display:none}
+  .banner.show{display:block}
+  .banner.err{border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.09);color:#ffc9cf}
+  .banner.warn{border-color:rgba(255,180,84,.4);background:rgba(255,180,84,.08);color:#ffdcae}
+  .banner b{font-weight:650}
+  .banner code{font-family:var(--mono);font-size:11.5px;background:rgba(255,255,255,.07);border-radius:4px;padding:1px 5px}
+
+  /* ---- layout ---- */
+  /* カウンタ行と下段 (アクティブ接続一覧 + ライブフィード) は**同一の 9 カラムグリッド**を
+     共有する: 上段は アクティブ接続=3 / outcome ペイン=6、下段は 一覧=3 / フィード=6 (span)。
+     同じトラック定義・同じ gap なので、アクティブ接続タイルの右端と一覧ペインの右端
+     (= outcome ペインの左端と Live Feed の左端) が厳密に揃う。 */
+  .wrap{max-width:1380px;margin:0 auto;padding:14px 20px 46px}
+  .tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin-bottom:14px}
+  /* アクティブ接続タイルも outcome / 転送量と同じ「1 カード内の項目別セル」にする: アクティブ
+     接続数 / 送信速度 / 受信速度 の 3 セル。速度をここへ置くのは、下段のアクティブ接続一覧より
+     KPI 行のほうが「今の状態を表す数字」の置き場として自然なため。3 セルにするとセル内寸が
+     outcome (span4 の 4 セル) / 転送量 (span2 の 2 セル) と同じ約 117px に揃い、上段のセル幅が
+     全タイルで一致する。 */
+  .tiles .tile.gauge{grid-column:span 3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
+  .tile.gauge .oc+.oc{border-left:1px solid var(--line2);padding-left:14px}
+  .tiles .tile{grid-column:span 2}
+  /* outcome 4 値 (ok/closed/rejected/error) はレポート KPI と同じく 1 カード内 4 セル。
+     並びは「正常 → 意図した拒否 → 意図しない失敗」の重大度順で、色も 緑 → 青緑 → 琥珀 → 赤 と
+     単調に上がる。この順は KPI・フィルター (⑧)・表のバッジ・レポートの全パネルで共通
+     (画面をまたいでセルの位置が変わらないようにするため。詳細は SPEC FR-D4 ③)。
+     合算タイトルは付けず各セルが自分のラベルを持つ。セル間は細い区切り線。
+     上段 9 カラムの内訳は アクティブ接続数 3 / outcome 4 / 転送量 2 (outcome : 転送量 = 2:1)。 */
+  .tiles .tile.outcomes{grid-column:span 4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:14px}
+  /* 転送量も同じ作り (1 カード内の項目別セル)。Up / Down の 2 セル。2 セルしかないので、
+     4 セルの outcome より区切り (gap / padding) を少し詰める (1px 罫 + 10px 余白で十分に立つ)。 */
+  .tiles .tile.xfer{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+  .tile.outcomes .oc+.oc{border-left:1px solid var(--line2);padding-left:14px}
+  .tile.xfer .oc+.oc{border-left:1px solid var(--line2);padding-left:10px}
+  /* 上段の数字は 20px 固定 (自動縮小はしない)。その 20px で最長値がセルに収まらなくなる幅では
+     KPI 3 パネルを縦 3 行へ折り返す (各パネル全幅)。全幅なら余裕で 1 行に収まる。
+     閾値を決めるのは**最も横に長い値を持つセル**で、転送量の「1,023MB」(数字 5 桁 + 単位 2 字。
+     span2 の 2 セル。真の限界は約 1005px) ではなく、**速度の「1,023MB/s」**(単位が 2 字長い。
+     span3 の 3 セルなのでセル内寸は転送量とほぼ同じ約 117px)。速度セルの必要幅は
+     数字 5×11px + 単位 4×6.6px + margin 2 = 83.4px で、真の限界は約 1085px。
+     旧閾値 1100px では余裕が実測 -0.2px (1191px でも +5.5px) しかない。転送量セルと同程度の
+     余裕 (~14px) が残る 1250px へ上げる。1250px は Live Feed 見出し行の圧縮閾値 (下記) と同値に
+     して、覚える数を増やさない。代償として 1190〜1250px の窓では KPI 行が縦 3 段になり、ページが
+     少し縦スクロールする — 数字が枠へ迫るより、上段が 1 段増えるほうが実害が小さい。 */
+  @media(max-width:1250px){
+    .tiles{grid-template-columns:1fr}
+    .tiles .tile,.tiles .tile.gauge,.tiles .tile.outcomes,.tiles .tile.xfer{grid-column:auto}
+  }
+  /* さらに狭い実幅では outcome ペイン内部を 2×2 に折り返す (2 段目先頭の左区切りは外す)。 */
+  @media(max-width:860px){
+    .tiles .tile.outcomes{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+    .tile.outcomes .oc:nth-child(3){border-left:0;padding-left:0}
+  }
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+  /* タイルラベル (アクティブ接続 / OK / CLOSED / REJECTED / ERROR) は接続ログレポートの KPI
+     ラベル (.kpi .k) と同じ組版にする: sans (body 継承) / 11px / weight 400 /
+     letter-spacing .04em / ink2 / uppercase。mono・広い字送りは使わない。 */
+  .tile .k{font-size:11px;letter-spacing:.04em;color:var(--ink2);text-transform:uppercase}
+  /* 数字サイズは上段タイル (アクティブ接続 / outcome / 転送量) 共通の 20px。転送量 (Up / Down) は数字 + 単位で最も横に長い値なので、
+     ここが 1 行に収まる大きさの上限を握る。アクティブ接続 / outcome もこれに揃え、上段の数字が
+     同じ視覚的重みで並ぶようにする (サイズ差で優劣を付けない)。 */
+  .tile .v{font-family:var(--mono);font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.15}
+  .tile .s{font-size:11px;color:var(--ink3);margin-top:2px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .v.ok{color:var(--ok)} .tile .v.closed{color:var(--closed)} .tile .v.rejected{color:var(--rejected)} .tile .v.error{color:var(--error)}
+
+  /* 転送量タイル: outcome ペインと同じ「1 カード内の項目別セル」。Up / Down を 2 セルに分け、
+     セル間は同じ細い区切り線で仕切る (矢印やスラッシュでは区切らない)。値は数字 + 単位で、
+     単位だけ小さく描く。方向色はレポートと同義: up = ブランド紫系 / down = 対比の青。 */
+  .tile .v.up{color:var(--up)} .tile .v.dn{color:var(--dl)}
+  .tile .v .un{font-size:.6em;font-weight:650;margin-left:2px}
+
+  /* アクティブ接続タイルの 3 セルは、いずれも 現在値 + 補助ラベル「最大 …」(観測ピーク) という
+     同じ型にする (接続数は「最大 N 接続」、速度は「最大 N/s」)。他タイル (outcome / 転送量) と
+     同じ ラベル→数字→補助ラベル の 3 段組版。
+     旧実装のアクティブ接続数は観測ピーク比の水位バー (絶対上限が無い量なので自己スケール) を
+     敷いていたが、上段で 1 枚だけ図版を持つタイルになり、数字と小さな補助ラベルで揃えた他タイル
+     から浮いていた。ピーク比という情報自体もバーの長さより「最大 N 接続」の実数のほうが直接読める。
+     グローはアクティブ接続数のセルにだけ掛ける (速度セルは方向色 --up / --dl を持つため、
+     紫のグローが乗ると方向の読み取りを濁す)。 */
+  .tile.gauge .v.conns{color:var(--brand2);text-shadow:0 0 18px rgba(146,85,251,.35)}
+
+  /* 下段の 2 パネル (アクティブ接続一覧 / ライブフィード) は**中身なりに伸ばす**。
+     スクロールバーはドキュメント全体の 1 本だけにし、パネル内スクロールは持たない。
+     そのため align-items は start にする: 既定の stretch だと、伸び方が独立した 2 つのリスト
+     (フィードは 500 行リング = 最大 2 万 px 超 / 一覧は処理中の接続だけ) のうち高いほうに
+     もう一方が引き伸ばされ、短い側に数千 px の空白が残る。高さを揃えるにはパネルへ上限を
+     与えて内部スクロールさせるしかなく、それはスクロールバーを増やすので採らない
+     (揃うのは上端まで。下端は中身の量で異なる)。 */
+  .grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;align-items:start}
+  /* 静止時 (両方が空 / 数行) の高さを揃える下限。130px = 空表示時に高いほうだった p-aconn の
+     自然高 129.25px (padding+border 30 / 見出し 30 / 列見出し 27.25 / 空表示 42) の切り上げ。 */
+  .grid .p-aconn,.grid .p-feed{min-height:130px}
+  .grid .p-aconn{grid-column:span 3}
+  .grid .p-feed{grid-column:span 6}
+  @media(max-width:1020px){
+    .grid{grid-template-columns:1fr}
+    .grid .p-aconn,.grid .p-feed{grid-column:auto}
+  }
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+  /* パネルの見出し行。**見出しと、そのパネルに対する操作を 1 行に収める**: Live Feed は
+     見出し + 表示フィルター (⑧)、アクティブ接続一覧は見出しだけ。
+     こうする理由は「揃えるためのダミーを持たない」こと: フィルターを見出しの下の独立した帯に
+     置くと、その帯は Live Feed にしか無いので、左パネルは列見出しの位置を合わせるためだけの
+     空の帯 (36px) を抱えることになる。見出し行へ畳めば、左右とも 見出し行 → 列見出し → リスト
+     の同じ構造になり、**列見出しの罫は追加の帳尻合わせなしに揃う** (左右の列見出しは同じ組版で
+     同じ高さ 27.25px)。左に残る「合わせ代」は行の高さ 26px と見出しの字面 18px の差 = 上下 4px
+     ずつの見えない余白だけ。
+     行の高さ (--phead-h) を決めるのはフィルターのテキスト欄の実高 26px (font 12px +
+     padding 5px×2 + border 1px×2)。左パネルには何も無いので、この値がそのまま左右の同期点になる。 */
+  /* 見出しと操作の間隔は最小 24px。このページの間隔の梯子 (同種ボタン間 8 / 見出しと従属語 10 /
+     グリッド 12 / カード内セル 14 / ヘッダーの塊と塊 16 / 罫を挟む余白 18) の中で、塊内の最大
+     (8px) の 3 倍・塊と塊の間 (16px) より一段大きい値として置く: これ未満だと「見出し」と
+     「操作」が同じ塊に見える。余りは全部この間隔に渡す (操作は右端へ寄る)。 */
+  :root{--phead-h:26px}
+  .phead{display:flex;align-items:center;gap:24px;min-height:var(--phead-h);margin-bottom:12px}
+  /* 操作 (.fbar) は h2 の**中**ではなく兄弟に置く: 見出しのアクセシブル名にトグルの文字列が
+     混ざるのを避け、h2 の uppercase / 広い字送りが入力欄へ継承されるのも防ぐ。 */
+  .panel h2{flex:none;margin:0;font-family:var(--mono);font-size:12px;font-weight:650;letter-spacing:.2em;
+    color:var(--ink2);text-transform:uppercase;white-space:nowrap}
+  /* パネルは縦にスクロールしない (縦のスクロールバーはドキュメントの 1 本だけ)。残るのは
+     ライブフィード表が狭幅で横に溢れたときの**横スクロールバーだけ**で、その配色をダークに
+     合わせる (Windows の Chromium/WebView2 は既定でライト調になり暗いパネルから浮くため)。
+     標準プロパティ (Firefox / 新しめ Chromium) と WebKit 擬似要素の両方を置く。 */
+  .feedwrap{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .feedwrap::-webkit-scrollbar{height:10px}
+  .feedwrap::-webkit-scrollbar-track{background:transparent}
+  /* thumb は line 色。track (panel) と同色の border で内側に余白を作り細く見せる。 */
+  .feedwrap::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid var(--panel)}
+  .feedwrap::-webkit-scrollbar-thumb:hover{background:var(--ink3)}
+
+  /* ---- active connections (処理中の接続一覧, FR-D4 ④)。2 段行:
+     1 段目 = dest + 経過時間 / 2 段目 = 受付時刻 · method · ua + 転送中バイト ↑/↓ ---- */
+  /* 列見出し (Live Feed の thead と同じ組版)。1 段目と同じ 1fr auto フレックスで列を揃える。 */
+  .aconn-head{display:grid;grid-template-columns:1fr auto;gap:10px;padding:4px 8px 8px;
+    border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9.5px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+  .aconn-head span:last-child{text-align:right}
+  /* リスト本体は中身なりに伸びる (縦スクロールはドキュメント側に任せ、ここには持たせない)。
+     最後の行が leave で畳まれてから空プレースホルダを出すまでの瞬間も、空表示 1 行分の高さを
+     保つ (.empty: line-height 18px + padding 20px)。 */
+  #aconns{margin-top:4px;min-height:38px}
+  /* 区切りは Live Feed の行に合わせる (border-bottom var(--line2))。出現・消滅は max-height +
+     opacity + padding の遷移でふわっと (enter=畳んだ状態→展開しつつフェードイン、leave=畳みつつ
+     フェードアウト)。overflow:hidden で畳み時にクリップする。max-height は 2 段の自然高さ
+     (~46px) より十分大きい値に置く。 */
+  .aconn{display:block;padding:5px 8px;border-bottom:1px solid var(--line2);overflow:hidden;
+    max-height:72px;transition:opacity .26s ease, max-height .28s ease, padding .28s ease}
+  .aconn:hover{background:var(--panel2)}
+  .aconn.enter,.aconn.leave{opacity:0;max-height:0;padding-top:0;padding-bottom:0;border-bottom-color:transparent}
+  .aconn .al1,.aconn .al2{display:flex;align-items:baseline;gap:10px}
+  .aconn .al2{margin-top:1px}
+  .aconn .adest{flex:1;min-width:0;font-family:var(--mono);font-size:12px;color:var(--ink);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* dest 未確定 (head 解析前) は淡色の「接続中…」テキストのみで示す (装飾なし)。 */
+  .aconn .adest.pend{color:var(--ink3)}
+  .aconn .aelapsed{font-family:var(--mono);font-size:12px;color:var(--brand2);
+    font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  /* 2 段目 (meta): 受付時刻 · method · ua は淡色で省略表示、転送中バイトは右揃え。 */
+  .aconn .ameta{flex:1;min-width:0;font-family:var(--mono);font-size:10.5px;color:var(--ink3);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .aconn .abytes{font-family:var(--mono);font-size:10.5px;color:var(--ink2);
+    font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;
+    display:inline-flex;gap:6px}
+  /* ↑ / ↓ は別要素。stats でその向きの**表示バイト数が変わった側**だけを明滅させる (どちらに
+     流れているかが一目で分かる)。ピーク色は紫寄りの淡いオフホワイト: 隣接する経過時間の紫
+     (--brand2) と競合せず、純白より柔らかい。再発火は remove → reflow → add で行う。
+     減衰は steps(9) (100ms/段 = 10fps 相当): text-shadow/color は非合成プロパティで毎フレーム
+     style recalc + paint を強制するため、連続補間 (~54 フレーム) を 9 回の離散再描画に抑える
+     (可視タブの定常 CPU 対策)。段数は知覚とのトレード: 3 段 (3.3fps) は減衰の階段が
+     見えて違和感があった (実機フィードバック)。10fps 前後なら低コントラストのフェードは
+     滑らかに知覚され、paint 削減 (60fps 比 -83%) も保てる。 */
+  .aconn .abytes .bseg{display:inline-block}
+  .aconn .abytes .bseg.bump{animation:byte-bump .9s steps(9)}
+  @keyframes byte-bump{
+    0%{color:#f4f1ff;text-shadow:0 0 10px rgba(244,241,255,.75)}
+    100%{color:var(--ink2);text-shadow:none}
+  }
+  .aconn-more{margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--ink3);padding:0 8px}
+  .empty{color:var(--ink3);font-size:12px;padding:10px 6px;font-family:var(--mono)}
+
+  /* ---- feed filter (FR-D4 ⑧) ---- */
+  /* Live Feed の見出し行に同居する表示フィルター: outcome トグル + テキスト 1 欄 + リセット。
+     **ライブフィード (確定行) だけ**に作用し、アクティブ接続一覧・累計カウンタ・リング保持・
+     転送量・アクティブ接続数には影響しない。テキスト欄は dest / ua / reason / error を 1 欄に
+     束ね、入力欄を増やさない。
+     見出し行では**絶対に折り返さない** (flex-wrap:nowrap): 折り返すと Live Feed 側の見出し行
+     だけ背が伸び、左右の列見出しの罫がずれる。
+     **右寄せ + 動かない**: 塊は行の右端へ寄せ (justify-content:flex-end)、**塊の総幅を max-width で
+     固定する**。余りは見出しとの間隔になる。塊の中で伸縮するのはテキスト欄だけ (flex:1) なので、
+     **塊の左端・トグル 4 個の位置・塊の右端は中身に関わらず不動**になる。
+     **リセットはテキスト欄の右**に置く (絞り込み中だけ現れる)。作用対象 (トグル群 + テキスト欄) の
+     後ろに置くのが操作の順序として自然で、「入力したら欄の右にリセットが生える」と読める。
+     塊の総幅が固定されているため、リセットが現れると**その幅ぶんテキスト欄が狭まって場所を空ける**:
+     欄の左端も、トグルも、塊の右端も動かない。塊の総幅を固定しないと、余りがある幅では塊ごと
+     ~81px 左へずれ、余りが尽きた幅ではテキスト欄が縮む、と幅によって挙動が変わってしまう
+     (ずれ幅がトグル 1 個ぶんのピッチとほぼ同じなので、続けてトグルを押すと 2 回目が隣の outcome に
+     当たる = 最も質の悪い揺れ)。
+     **リセットの幅を数値で持たない**のが要点: 欄が明け渡す量はレイアウトが計算する。ラベルが和文で
+     --mono のフォールバックが環境ごとに Noto Sans JP / Yu Gothic UI / Meiryo へ分岐する
+     (Yu Gothic UI は仮名を詰めて組む) ため、実幅はマシンによって変わる。もし「欄を N px 狭める」と
+     書けば、その N は開発機でしか合わず「動かない」が環境依存で破れる。
+     下の max-width はテキスト欄の広さと見出しとの間隔を決めるだけの値で、多少ずれても
+     「動かない」性質には影響しない (影響するのは欄の幅だけ)。
+     塊の内部は 2 段のリズムにする: 同種のトグル間は 8px、意味の違う群の境目 (トグル群 ↔ テキスト欄 /
+     テキスト欄 ↔ リセット) は 16px = その 2 倍。右端に凝集した 6 個のコントロールが
+     「壁」に見えず、「outcome で絞る / 文字で絞る / 絞りを解く」の 3 群として読める。 */
+  /* 総幅 664px の内訳: トグル 4 個 (66 + 66 + 68.6 + 66 = 266.6 + 溝 8×3 = 290.6) + 16 +
+     テキスト欄 + 16 + リセット 64.6。テキスト欄が**絞り込み中**に placeholder
+     「dest / ua / reason / error で絞り込み」の全文 (実測 ~254px) + 余裕になるよう逆算した
+     (実測: 絞り込み中 276.9px / 絞り込んでいない間はリセットのぶん広がって 357.4px)。
+     max-width で頭打ちになったぶんの余りは margin-left:auto が左へ吸わせる = 塊は右端に張り付き、
+     余りは見出しとの間隔になる (flex の既定は余りを行末に置くので、これが無いと塊が左に寄って
+     右端に空きが出る)。 */
+  .fbar{flex:1;min-width:0;max-width:664px;margin-left:auto;
+    display:flex;gap:8px;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
+  /* outcome トグルは表のバッジと同じ組版・同じ配色 (ON) — バッジとフィルターの対応が色で
+     読める。OFF は色を抜いたゴースト (押せる形は保つ)。
+     高さは line-height で 20px に確定させる (2 + 14 + 2 + 枠 2 = 20)。既定の `normal` はフォント
+     メトリクス依存で環境ごとに 18〜19px と揺れる。接続ログレポート側のチップ (`.toggle button`)
+     はこの揺れが sticky なフィルタバーの丸めズレを生むため 20px へ固定した。
+     `.foc` は `.toggle button` と同組版の対なので、片方を変えたら必ずもう片方も直す。
+     ここは sticky ではないので (Live Feed の見出し行) 行の高さはテキスト欄が握り、変化しない。 */
+  .foc{font-family:var(--mono);font-size:10.5px;font-weight:650;letter-spacing:.06em;
+    text-transform:uppercase;min-width:66px;text-align:center;border:1px solid var(--line);
+    border-radius:5px;padding:2px 8px;line-height:14px;background:var(--panel2);color:var(--ink3);cursor:pointer}
+  /* ホバー / フォーカスの反応と単独絞り込みのプレビューは shared/filter-chips.css。 */
+  /* キーボードフォーカスの白リング。ダーク地ではブラウザ既定のリングが
+     沈むため、.beacon と接続ログレポート (.toggle button) に置いてあるのと同方式・同値の
+     リングをチップにも与える。**全 ON のプレビューをフォーカスでも出す**以上、
+     どのチップに居るのかが読めないとプレビューの意味が無い。 */
+  .foc:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
+  .foc.on[data-oc="ok"]{color:var(--ok);border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
+  .foc.on[data-oc="closed"]{color:var(--closed);border-color:rgba(63,198,212,.4);background:rgba(63,198,212,.08)}
+  .foc.on[data-oc="rejected"]{color:var(--rejected);border-color:rgba(255,180,84,.45);background:rgba(255,180,84,.1)}
+  .foc.on[data-oc="error"]{color:var(--error);border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.1)}
+  /* テキスト欄 + リセットの箱。**塊の中で唯一の伸縮担当**がこの箱で、トグルは flex:none。
+     頭打ち (max-width) は持たせない: 持たせると余りが塊の外へ出て、リセットの出し入れで塊ごと
+     横へずれてしまう。広さの上限は塊の max-width が握る。
+     テキスト欄とリセットを 1 階層でまとめる理由は狭幅の折り返しにある: 2 つを .fbar の直接の
+     子のままにすると、テキスト欄は flex:1 = flex-basis:0 なので折り返しの判定では幅 0 と
+     見なされ、**決して行頭へ落ちない**。溢れて折り返すのはリセットだけになり、リセットの
+     出し入れのたびに見出し行が 1 行ぶん伸縮して表全体が縦に跳ねる (「出現しても位置が
+     動かない」の縦版が破れる)。箱にまとめておけば狭幅では箱ごと 2 行目へ送れて (下の 720px
+     分岐)、リセットは常にテキスト欄と同じ行に留まる。 */
+  .ftail{flex:1;min-width:0;margin-left:8px;display:flex;align-items:center}
+  /* テキスト欄。type=search なのでブラウザ標準の × / Esc が「入力文字列の消去」を担う。
+     欄内にボタンは置かない (欄内ボタンは「その欄の内容に作用する」と読まれるため、フィルター
+     全体のリセットは欄の外 (.freset) に分けて置く)。箱の中で伸縮するのはこちら。 */
+  .ftext{flex:1;min-width:0;display:flex}
+  .foc,.freset{flex:none}
+  /* 箱の中には gap が無いので、群の境目 16px は margin で作る (.fbar の gap 8 + margin 8 と同値)。 */
+  .freset{margin-left:16px}
+  .ftext input{flex:1;font-family:var(--mono);font-size:12px;color:var(--ink);
+    background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+    padding:5px 10px;outline:none;min-width:0}
+  .ftext input::placeholder{color:var(--ink3)}
+  .ftext input:focus{border-color:rgba(146,85,251,.55)}
+  /* フィルターのリセット (FR-D4 ⑧)。フィルターが既定から外れているときだけ現れる。出現自体が
+     「絞り込み中」の合図。中立のゴースト配色 (outcome ピルの ON 色やヘッダ CLEAR の紫と
+     競合させない)。 */
+  .freset{font-family:var(--mono);font-size:10px;font-weight:650;letter-spacing:.08em;color:var(--ink2);
+    background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap}
+  .freset:hover{border-color:var(--ink3);color:var(--ink)}
+  /* 非表示は display:none = **席ごと畳む**。空いた席は同じ箱の中のテキスト欄 (箱で唯一の
+     伸縮担当) がそのまま吸収するので、箱の幅も塊の総幅も変わらず外側は動かない。display:none はフォーカス順にも
+     アクセシビリティツリーにも残らないので、見えないボタンに Tab が止まったり読み上げられたり
+     しない (opacity:0 は両方に残るうえ pointer-events:none でもキーボードでは発火するので使わない)。
+     出現は瞬時にする (フェードは付けない): prefers-reduced-motion で animation/transition を
+     一括停止しているため、動きに情報を載せるとその設定のユーザへ合図が届かない。 */
+  .freset.off{display:none}
+  /* フィルター除外行。DOM/リングには残す (解除で再表示)。 */
+  tbody.fhide{display:none}
+  /* テキストフィルターのヒット箇所 (FR-D4 ⑧)。絞り込むと**表示行はすべて一致行**になるので、
+     ハイライトが答えるのは「どの行か」ではなく「**行のどのフィールドのどこか**」— 省略表示の
+     長い dest や折り返した長い error の中の位置と、dest / ua / reason / error のどれに当たった
+     のかを示す。
+     **地を不透明にする**: ハイライトは新着行の流入フラッシュ (半透明の掃き。~1.1〜1.4s) の上に
+     載るため、半透明のティントだと減衰に合わせて見え方が動き、同じ一致箇所が行の新しさに
+     よって違って見える。不透明ならフラッシュ中も静止時も hover 中も同じ見えになる。
+     文字は一次階層 (--ink) へ上げる。meta 行の地は三次階層 (--ink3) なので、一致箇所だけ明度が
+     上がることが地色の変化と重なって二重に読める。
+     **文字送りを変えない**: 左右の padding は同値の負の margin で相殺する。dest 列は固定
+     レイアウトの省略表示なので、ハイライトの有無で送りが変わると省略位置 (…) が動いてしまう。
+     meta 行は折り返す (white-space:normal) ため、行をまたぐ一致は clone で両断片に地を出す
+     (既定の slice では 1 つの箱として塗られ、2 行目の断片に地が付かない)。
+     動き (フェード等) は付けない: prefers-reduced-motion で animation/transition を一括停止して
+     いるため、動きに情報を載せるとその設定のユーザへ届かない (.freset の出現と同じ判断)。 */
+  mark{background:var(--hit);color:var(--ink);border-radius:2px;padding:0 1px;margin:0 -1px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+  /* 見出し行は折り返さない (折り返すと罫がずれる) ので、幅が減るぶんはテキスト欄が縮んで
+     吸収する。それでもテキスト欄が placeholder を出せる幅を割る狭幅では、トグルの最小幅
+     (66px = 表のバッジと同寸) を外して内容幅にする (実測 266.6 → 203.8 = 計 −62.8px)。
+     バッジとの寸法一致は崩れるが、
+     配色による対応は保たれる。閾値 1250px は KPI 行の折り返しと同値にして覚える数を増やさない。
+     見出しが「Live Feed」だけになり (行数表示を廃止)、以前ここにあった第 2 段階の圧縮
+     (行数の注記を畳む) は恒久的に不要になった。 */
+  @media(max-width:1250px){ .foc{min-width:0} }
+  /* 下段が 1 カラムへ折り返す幅では、2 つのリストが縦に並ぶので**左右の見出し行の高さを揃える
+     理由が無くなる**。そこで見出し行の折り返しを解禁し、フィルターを 2 行目へ全幅で出す —
+     パネルが全幅になって横幅に余裕が戻るため、上の圧縮 (トグルの最小幅を外す) もテキスト欄の
+     頭打ちも解除して、パネル幅いっぱいの素直なフィルター行にする。折り返しの閾値は下段グリッドの
+     1 カラム化 (max-width:1020px) と同値にする: 「横に並んでいる間だけ揃える」が判定基準なので、
+     独立した閾値を持たせない。 */
+  @media(max-width:1020px){
+    .phead{flex-wrap:wrap;row-gap:10px}
+    .p-feed .fbar{flex-basis:100%;max-width:none;justify-content:flex-start}
+    .foc{min-width:66px}
+  }
+  /* ただし「1 カラム化 = 横幅に余裕がある」は**ビューポート自体が広い間しか成り立たない**。
+     ビューポート 375px ではパネルの内幅は 302px しかなく (ウィンドウ幅 − .wrap の余白 40 −
+     パネルの枠と余白 34)、1 行に置いたトグル帯 290.6 + 群の境目 16 + テキスト欄の物理下限
+     21.3 (input の padding 10×2 + border 1×2) だけで内幅を超える。テキスト欄は min-width:0 でも
+     0 にはならないので、**溢れた分はパネルの枠外へ描かれ**、リセットが出ればページ全体に横
+     スクロールバーが出る (`.phead` / `.panel` / `.wrap` はいずれも overflow:visible)。
+     そこで 1 行に収まらなくなる幅から、テキスト欄の箱を 2 行目へ全幅で出す。
+     閾値 720px の根拠は上の max-width:664px と同じ**「絞り込み中に placeholder の全文
+     (実測 254px) が出る」**: トグル帯 290.6 + 16 + 254 + 16 + リセット 64.5 = 641 に上記の
+     余白 74 を足して 715px が 1 行の下限なので、丸めて 720px を境にする。
+     1250px / 1020px と別の閾値を足すのは、判定している事柄が違うため — 1250 は「KPI 行が
+     折り返すか」、1020 は「左右の罫を揃える必要があるか」、720 は「1 行にテキスト欄が入るか」。
+     ここでトグルの最小幅も再び外す (ユーザ提案の「OK / ERROR の幅を詰める」): 内容幅なら
+     トグル帯は 227.8 に収まり、1 行目はビューポート 302px まで折り返さずに済む。表のバッジとの
+     寸法一致は崩れるが、そもそもこの幅では表が横スクロール内にあってバッジとトグルを同時に
+     見られないので、揃える意味が無い (対応は配色が担う)。 */
+  @media(max-width:720px){
+    .p-feed .fbar{flex-wrap:wrap}
+    .p-feed .ftail{flex-basis:100%;margin-left:0}
+    .foc{min-width:0}
+  }
+
+  /* ---- live feed ---- */
+  /* 表は中身なりに縦へ伸びる (縦スクロールはドキュメント側)。横だけは、狭幅で表の下限幅
+     (min-width 760px) を割ったときにここでスクロールへ縮退させる — パネルからはみ出させない
+     ため。overflow-x を指定すると overflow-y は auto へ計算されるが、高さの制約が無いので
+     縦のスクロールバーは出ない。 */
+  .feedwrap{overflow-x:auto}
+  /* 固定レイアウト: Dest 以外は固定幅、Dest が残り幅を取り省略表示で縮む。これにより
+     パネル幅に収まる限り Duration 列まで常に可視になる (Dest の長さで横に伸びない)。
+     固定幅は「実利用の典型値が短縮されない」幅に留めて Dest へ配分する: Time "23:59:59"
+     8 桁 / Client "172.29.208.123:54811" 20 桁 (NAT モードの WSL クライアント最長形。
+     loopback も収まる) / Method "UNKNOWN" 7 桁 / Bytes "↑1.5 MB ↓2.3 MB"
+     15 桁 / Duration "1440m0s" + 見出し "DURATION"。文字幅は ch でフォント追従させ、
+     + はセル左右 padding (20px) 分。Outcome は badge 実幅基準。
+     狭幅では min-width を下限に feedwrap の横スクロールへ縮退する。
+
+     **Bytes が 15 桁なのは表記統一 (`1.5MB` → `1.5 MB`) を織り込んだ実測値**。
+     セルは `↑<up> ↓<down>` で、`fmtBytes` は `1.5 MB` / `150 KB` / `1023 B` がいずれも 6 文字。
+     両方向とも 6 文字になるのは日常的な組み合わせで、そのとき 15 桁ちょうどになる。14 桁のままだと
+     `text-overflow:ellipsis` で**下り側が黙って切れる** — 旧表記の代表値 (`↑63.7KB ↓3.8KB`) は
+     新表記でも 14 桁に収まるため、目視の代表値では再現しない。 */
+  table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed;
+    font-family:var(--mono);font-size:12px}
+  col.c-time{width:calc(8ch + 20px)} col.c-client{width:calc(20ch + 20px)}
+  col.c-method{width:calc(7ch + 20px)} col.c-outcome{width:100px}
+  col.c-bytes{width:calc(15ch + 20px)} col.c-dur{width:calc(8ch + 20px)}
+  /* 見出し "DURATION" (tracking 込で ~60px) を詰めた列幅に収めるための左 padding 調整。 */
+  thead th:last-child{padding-left:4px}
+  thead th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:600;font-size:9.5px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);padding:4px 10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  /* 1 レコード = 1 tbody (主行 + 任意の meta 行, FR-D4 ①)。区切り線は tbody の最終行にだけ
+     引き、hover はレコード単位で当てる。固定レイアウトのため各セルは省略表示で収める。 */
+  /* 各レコード (tbody) に不透明な地色を敷く。連続流入時は行スライド (FLIP transform) で
+     行が隣接行の領域へ一時的に重なるが、透明地だと半透明フラッシュ背景 (sweep-*) の
+     アルファが重畳し、重なった帯だけ紫が濃く見えてしまう。地を不透明にすると上に描かれる
+     行が下の行を遮蔽するため重畳が起きない (静止時はパネル同色で見た目不変)。 */
+  tbody{background:var(--panel);--sep:var(--line2)}
+  tbody td{padding:4.5px 10px;white-space:nowrap;font-variant-numeric:tabular-nums;
+    overflow:hidden;text-overflow:ellipsis}
+  /* レコード区切りは **border ではなくセル内側の inset box-shadow** で描く。
+     border (border-collapse:collapse) を使うと、線が占める 1px の帯は**行の箱の外側 = 2 つの
+     レコードの境界グリッド線上**に置かれる。この帯は行の地色 (フラッシュ) では塗られず、
+     下にある tbody の不透明な地色がそのまま覗くため、**線の色を透明にしても暗い線が残る**
+     (実測: --sep = rgba(0,0,0,0) でも 4 倍拡大で明確に線が見えた。連続流入で色付きの行が
+     並ぶと、この「地色の覗き」が境目の線として立ち上がる = 今回の症状の正体)。
+     inset shadow なら帯がセルの箱の**内側**に入るので、行の地色がその下まで塗られ、色を透明に
+     すれば線は完全に消える。線を tr の border へ移す案も不可 (次のレコードの tbody 地色に
+     塗り潰されて、静止時ですら線が消える。実測)。
+     色は継承カスタムプロパティ --sep 越しに与える: **セルに描いたまま、色だけを tr の
+     フラッシュ (sweep-*) から動かす**ため (下の「区切り線の極性反転」を参照)。セルごとに
+     アニメーションを張ると 1 レコードあたりカラム数 (7 本) 増えて、詰めてきた描画コストの
+     制約に反するので、tr で動かした値を継承で降ろす。@property での登録は、カスタムプロパティを
+     色として補間させるために要る (未登録だと離散切替になり段階的に戻らない)。initial-value は
+     登録に必須で var() を書けないため --line2 の実値を複製しているが、実効値は下の tbody の
+     宣言が与える (正は --line2)。 */
+  @property --sep{syntax:'<color>';inherits:true;initial-value:#1e1836}
+  tbody tr:last-child td{box-shadow:inset 0 -1px 0 var(--sep)}
+  tbody:hover td{background:var(--panel2)}
+  /* meta 行 (ua / reason / error)。淡色・折り返し許可 (長い error で横スクロールさせない)。 */
+  tr.fmeta td{padding:0 10px 6px;font-size:11px;color:var(--ink3);
+    white-space:normal;word-break:break-word}
+  td.client-c{color:var(--ink2)}
+  td.num{text-align:right;color:var(--ink2)}
+  .m-connect{color:var(--brand2)} .m-http{color:#6fb7ff} .m-socks5{color:#7fd8c6} .m-unknown{color:var(--ink3)}
+  /* Outcome badge の自然な高さを Live Feed 1 行の基準にする。 */
+  .badge{display:inline-block;min-width:66px;text-align:center;border-radius:5px;padding:1px 8px;font-size:10.5px;
+    font-weight:650;letter-spacing:.06em;text-transform:uppercase;border:1px solid}
+  .badge.ok{color:var(--ok);border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
+  .badge.closed{color:var(--closed);border-color:rgba(63,198,212,.4);background:rgba(63,198,212,.08)}
+  .badge.rejected{color:var(--rejected);border-color:rgba(255,180,84,.45);background:rgba(255,180,84,.1)}
+  .badge.error{color:var(--error);border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.1)}
+  .badge.unknown{color:var(--ink2);border-color:var(--line);background:var(--panel2)}
+
+  /* シグネチャ: 新着行の流入フラッシュ。ok/closed (正常系) はブランド紫の掃き、
+     rejected/error は信号色で弾く。 */
+  /* 減衰は steps(14) (~80-100ms/段 = 10〜13fps 相当): background-color は非合成プロパティで、
+     全幅行 (主行 + meta 行) の毎フレーム補間は大面積 repaint になる。流入 ~1 件/秒では持続
+     (1.1〜1.4s) > 間隔となりフラッシュが途切れず、可視タブがほぼアイドルでも 60fps で再描画
+     し続けていた (実測: Rendering+Painting で 1 コアの 75%)。段数は知覚とのトレード:
+     6 段 (~5fps) は階段が見えて違和感があった (実機フィードバック)。10fps 超なら低アルファの
+     フェードは滑らかに知覚され、paint 削減 (60fps 比 -77%) も保てる。 */
+  /* 区切り線の極性反転への対処 (実測): レコード区切り (--line2 #1e1836) はパネル地
+     (--panel #141021) より**明るい**細線で、静止時のコントラストは 1.10 = ほぼ見えない。
+     ところがフラッシュが載ると行の側が線より明るくなり、線は「行より暗い線」へ**極性ごと
+     反転**する — 実測コントラストは ok/closed 1.27 / error 1.63 / rejected 2.02 で、静止時の
+     最大 1.8 倍。連続流入で色の付いた行が縦に並ぶと、それまで見えていなかった線が境目に
+     突然現れたように見える。
+     そこで**フラッシュ中は区切り線を消し、地の色が引くのと同じ歩調で戻す**: 各キーフレームで
+     --sep (区切り線の色を運ぶ継承カスタムプロパティ。上記 tbody tr:last-child td) を
+     transparent → --line2 へ動かす。既存のアニメーションに 1 プロパティ足すだけで済み、
+     アニメーションの本数は増えない (実測: 線色は 0 → .07 → .216 → … → 1.0 と 14 段で戻る)。
+     クラスはアニメーション終了後も行に残るが、静的な上書きではなくキーフレームで動かして
+     いるので、終了時点で基底の --line2 に戻る = 消えたまま固着しない。 */
+  tr.flash-ok,tr.flash-closed{animation:sweep-ok 1.1s steps(14)}
+  tr.flash-rejected{animation:sweep-rej 1.4s steps(14)}
+  tr.flash-error{animation:sweep-err 1.4s steps(14)}
+  @keyframes sweep-ok{
+    0%{background:rgba(146,85,251,.28);--sep:transparent}
+    100%{background:transparent;--sep:var(--line2)}
+  }
+  @keyframes sweep-rej{
+    0%{background:rgba(255,180,84,.34);--sep:transparent}
+    100%{background:transparent;--sep:var(--line2)}
+  }
+  @keyframes sweep-err{
+    0%{background:rgba(255,107,122,.34);--sep:transparent}
+    100%{background:transparent;--sep:var(--line2)}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<header>
+<div class="hd">
+  <div class="brand">
+    <span class="logobox"><img class="logo" src="data:image/png;base64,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" alt=""></span>
+    <div class="titles">
+      <div class="eyebrow">WSLPROXY</div>
+      <h1>ライブトラフィック</h1>
+    </div>
+  </div>
+  <!-- 画面切り替えタブ (FR-D2 相互ナビ)。JS が token を引き継いだ href を組んで表示する
+       (token 不在では hidden のまま = 403 になる死にリンクを出さない)。 -->
+  <nav class="vtabs" id="vtabs" aria-label="画面切り替え" hidden>
+    <span class="vtab on" aria-current="page">LIVE</span>
+    <a class="vtab" id="tab-report" href="#"
+      title="接続ログレポートを開く (このサーバがアクセス時点のログ全履歴から生成。リロードで最新化)">REPORT</a>
+  </nav>
+  <div class="hright">
+    <div class="hctl">
+      <button id="btn-clear" class="hbtn" type="button"
+        title="蓄積情報を初期化 (ライブフィード・累計カウンタ・ピーク)。アクティブ接続一覧とフィルターは保持">CLEAR</button>
+    </div>
+    <div class="hmeta">
+      <div class="mi"><span class="k">Listen</span><span class="v" id="m-listen">—</span></div>
+      <div class="mi"><span class="k">State</span><span class="v" id="m-state">—</span></div>
+      <div class="mi"><span class="k">Uptime</span><span class="v" id="m-uptime">—</span></div>
+    </div>
+    <!-- 初期値は接続試行中 (sync): JS の起動パス (connect / token なしの off) が即座に
+         上書きするが、その一瞬も未確定の LIVE を見せない。 -->
+    <div class="beacon sync" id="beacon" role="button" tabindex="0" aria-pressed="false"
+      title="接続中 — クリックで一時停止"><span id="beacon-t" data-t="SYNCING">SYNCING</span></div>
+  </div>
+</div>
+</header>
+
+<div class="banners">
+  <div class="banner err" id="bn-conn"></div>
+  <div class="banner warn" id="bn-lag"></div>
+</div>
+
+<main class="wrap">
+  <section class="tiles">
+    <div class="tile gauge">
+      <div class="oc" title="現在処理中の接続数 (下のアクティブ接続一覧の総数と一致)"><div class="k">アクティブ接続</div><div class="v conns" id="t-active">0</div><div class="s">最大 <span id="t-peak">0</span> 接続</div></div>
+      <div class="oc" title="送信速度 (クライアント → 上流)。直近 3 秒の平均 = 累計転送量の増分 ÷ 実測経過。転送が止まれば 0 に落ちる"><div class="k">送信速度</div><div class="v up"><span id="t-up-rate">0</span><span class="un" id="t-up-rate-u">B/s</span></div><div class="s">最大 <span id="t-up-rate-pk">0</span><span id="t-up-rate-pk-u">B/s</span></div></div>
+      <div class="oc" title="受信速度 (上流 → クライアント)。直近 3 秒の平均 = 累計転送量の増分 ÷ 実測経過。転送が止まれば 0 に落ちる"><div class="k">受信速度</div><div class="v dn"><span id="t-down-rate">0</span><span class="un" id="t-down-rate-u">B/s</span></div><div class="s">最大 <span id="t-down-rate-pk">0</span><span id="t-down-rate-pk-u">B/s</span></div></div>
+    </div>
+    <div class="tile outcomes" title="表示開始からの累計 (接続の終わり方の内訳)">
+      <div class="oc" title="正常に中継できた接続 (両側 EOF・アイドルタイムアウト・graceful shutdown を含む)"><div class="k">OK</div><div class="v ok" id="t-ok">0</div><div class="s">正常に中継</div></div>
+      <div class="oc" title="トンネル確立後に相手側 (クライアント / 上流) の reset・abort で終了した接続。中継自体は成立しており正常系として扱う"><div class="k">Closed</div><div class="v closed" id="t-closed">0</div><div class="s">相手側から切断</div></div>
+      <div class="oc" title="ポリシーにより拒否した接続 (許可外の接続元・宛先、同時接続数の上限超過など)"><div class="k">Rejected</div><div class="v rejected" id="t-rej">0</div><div class="s">フィルタ拒否</div></div>
+      <div class="oc" title="中継に失敗した接続 (DNS 解決失敗、上流への接続・送信失敗、中継中の転送失敗、不正・非対応のリクエスト)"><div class="k">Error</div><div class="v error" id="t-err">0</div><div class="s">接続 / 中継失敗</div></div>
+    </div>
+    <div class="tile xfer">
+      <div class="oc" title="送信バイト数 (クライアント → 上流)。転送中 (アクティブ接続) + 確定済み (ライブフィード) の合計"><div class="k">Up</div><div class="v up"><span id="t-up">0</span><span class="un" id="t-up-u">B</span></div><div class="s">送信</div></div>
+      <div class="oc" title="受信バイト数 (上流 → クライアント)。転送中 (アクティブ接続) + 確定済み (ライブフィード) の合計"><div class="k">Down</div><div class="v dn"><span id="t-down">0</span><span class="un" id="t-down-u">B</span></div><div class="s">受信</div></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel p-aconn">
+      <!-- 見出し行。Live Feed 側はここにフィルターが同居するため、左右の見出し行は同じ高さ
+           (--phead-h) になり、続く列見出しの罫が追加の帳尻合わせなしに揃う。 -->
+      <div class="phead"><h2>Active Connections</h2></div>
+      <div class="aconn-head"><span>Dest</span><span>Elapsed</span></div>
+      <div id="aconns"><div class="empty">アクティブな接続はありません</div></div>
+    </div>
+    <div class="panel p-feed">
+      <!-- 見出し行に表示フィルター (FR-D4 ⑧) を同居させる。確定行 (この表) だけに作用する。
+           outcome トグルは既定すべて ON。リセットはフィルターが既定から外れているときだけ
+           JS が表示する。見出しの中ではなく兄弟に置く (詳細は CSS の .phead)。 -->
+      <div class="phead">
+        <!-- 保持行数は見出しに出さない (表示行数 = 累計カウンタ 4 値の和で読める。フィルターは
+             表示のみに作用しリング保持数を減らさないため恒等的に成立する)。画面のどこにも
+             書かれていないリング上限だけ title に残す — 「500 行より古い接続は破棄済み」を
+             知らないと「記録されていない」と誤読するため。 -->
+        <h2 title="最新 500 件を保持します (超過分は古いものから破棄)。全履歴は接続ログレポートで参照してください">Live Feed</h2>
+        <div class="fbar" id="fbar" role="group" aria-label="表示フィルター" data-fchips>
+          <button type="button" class="foc on" data-oc="ok" aria-pressed="true">ok</button>
+          <button type="button" class="foc on" data-oc="closed" aria-pressed="true">closed</button>
+          <button type="button" class="foc on" data-oc="rejected" aria-pressed="true">rejected</button>
+          <button type="button" class="foc on" data-oc="error" aria-pressed="true">error</button>
+          <!-- テキスト欄とリセットは 1 つの箱 (.ftail) に入れる。狭幅でこの箱ごと 2 行目へ送る
+               ためで、別々の要素のままだと折り返しでリセットだけが 3 行目へ落ちる (詳細は CSS)。 -->
+          <div class="ftail">
+            <div class="ftext">
+              <input id="f-text" type="search" placeholder="dest / ua / reason / error で絞り込み"
+                spellcheck="false" autocomplete="off" aria-label="テキストフィルター (dest / ua / reason / error の部分一致)">
+            </div>
+            <button id="btn-freset" class="freset off" type="button"
+              title="フィルターを初期状態に戻す (すべての outcome を ON・テキストを消去)">リセット</button>
+          </div>
+        </div>
+      </div>
+      <div class="feedwrap">
+        <table id="feed-table">
+          <colgroup>
+            <col class="c-time"><col class="c-client"><col class="c-method"><col>
+            <col class="c-outcome"><col class="c-bytes"><col class="c-dur">
+          </colgroup>
+          <thead><tr>
+            <th>Time</th><th>Client</th><th>Method</th><th>Dest</th><th>Outcome</th><th>Bytes ↑/↓</th><th>Duration</th>
+          </tr></thead>
+          <tbody id="feed-empty"><tr><td colspan="7" class="empty">接続を待機しています…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var token = new URLSearchParams(location.search).get("token");
+
+  var FEED_MAX = 500;          // フィードのリング上限 (FR-D4 ①。1 レコード = 1 tbody)
+  var ACONN_MAX_ROWS = 500;    // アクティブ接続一覧の表示上限 (FR-D4 ④。超過分は件数表示)
+  var RETRY_GUIDE_THRESHOLD = 5; // 連続この回数失敗したらバナーを開き直し案内へ切替 (FR-D4)
+  var RETRY_DELAY_BASE_MS = 3000, RETRY_DELAY_MAX_MS = 30000; // 自前バックオフ (恒久継続)
+
+  // ---- 描画コアレスとアニメーション自動減衰 (FR-D4 高レート耐性) ----
+  // 可視タブで毎秒数十件の短命接続 (例: Windows Update Delivery Optimization のフラッド) を
+  // 受け続けると、イベント毎の同期描画 (強制 reflow・非コンポジット遷移・行スライド) が
+  // フレーム予算を超え、SSE バックログが積み上がる正帰還でレンダラが livelock する
+  // (非表示タブのメモリ枯渇と対になる可視タブ側の崩壊モード)。
+  // 対策: handle() は状態更新 (Map / カウンタ / 新着キュー) だけを行い、DOM への反映は
+  // 最短 RENDER_COALESCE_MS 間隔のフラッシュ 1 回にまとめる。直近フラッシュから間隔が
+  // 空いていれば即時に走るので、単発イベントの体感は従来どおり。
+  var RENDER_COALESCE_MS = 100;
+  // 自動減衰の閾値: 1 回のフラッシュ (レンダ) に載る対象がこれを超えたら装飾を省略して
+  // 挿入・更新のみ行う (低レートでは従来どおりの見た目)。転送中バイトの明滅だけは件数のみで
+  // 判定する (1 行内の色フェードで、消えても行の出入りのような視覚的断絶を生まない)。
+  var BUMP_MAX_PER_FLUSH = 40;      // 転送中バイト ↑/↓ の明滅再発火
+  // フィードの流入装飾 (流入フラッシュ / 行スライド / フェードイン) とアクティブ一覧の
+  // enter / leave フェードは、件数ではなく「バーストの持続」で減衰を決める: ページ
+  // ロード 1 回で 10〜20 本の開閉が同一フラッシュに乗るのは日常の単発バーストで、件数だけで
+  // 判定すると通常閲覧のたびに装飾が消え、行の出現・消滅が瞬間移動になる (単発接続との落差が
+  // ぎこちない)。装飾は約 0.3〜1.4s で終わる有界コストなので単発バーストは従来どおり装飾し、
+  // バースト (閾値超) が ANIM_BURST_SUSTAIN_MS 以内に連続する持続高レート (本来の
+  // 対象) だけ 2 フラッシュ目以降で装飾を落とす。ただし単発でも ANIM_BURST_HARD_MAX 超の
+  // 巨大バーストは初回から省略する (数百行の同時装飾に視覚的価値はない)。
+  // 持続は同種トラック (aconn の enter / leave は別トラック、feed は独立トラック) のバースト
+  // 連続で判定する: 短命接続のページロード 1 波は「開きバースト → 500ms 以内の対の閉じ
+  // バースト」の 2 連になるが、これは持続高レートではなく、開き波が対の閉じ波の leave
+  // フェードを踏み潰してはならない。
+  var FEED_ANIM_MAX_PER_FLUSH = 3;  // feed トラックでこれを超えたら「バースト」
+  var ACONN_ANIM_MAX_PER_FLUSH = 8; // aconn の enter / leave 各トラックでこれを超えたら「バースト」
+  var ANIM_BURST_SUSTAIN_MS = 500;  // 直前の同種バーストからこれ以内の再バースト = 持続高レート
+  var ANIM_BURST_HARD_MAX = 64;     // 単発バーストでも即座に装飾を省く上限
+  // トラックごとの「直近の閾値超バーストを載せたフラッシュ」の時刻。初期値 0 = 遠い過去
+  // (初回バーストを「持続」と誤判定しない)。
+  var lastBurstMs = { feed: 0, enter: 0, leave: 0 };
+  // kind トラックのバースト持続判定。count が閾値 (threshold) 超のバーストなら nowMs を記録
+  // したうえで、直前の同種バーストから ANIM_BURST_SUSTAIN_MS 以内 (持続高レート) か
+  // ANIM_BURST_HARD_MAX 超の巨大バーストのときだけ true (装飾省略) を返す。単発バーストは
+  // false = 従来どおり装飾する (設計メモは上の閾値定数に)。
+  function burstDegrade(count, threshold, kind, nowMs){
+    if (count <= threshold) return false;
+    var prev = lastBurstMs[kind];
+    lastBurstMs[kind] = nowMs;
+    return count > ANIM_BURST_HARD_MAX || nowMs - prev <= ANIM_BURST_SUSTAIN_MS;
+  }
+
+  // ---- 表示状態 (snapshot で再構築される。切断中の取りこぼしは補完しない) ----
+  var active = 0, peak = 0, sinceMs = 0;
+  // closed は正常系。outcome ペイン (1 カード 4 セル) の専用セルに表示する。
+  var counters = { ok:0, closed:0, rejected:0, error:0 };
+  // 転送量タイル: 確定済み (= 接続が終わりライブフィードへ載った分) の累計だけをここに積む。
+  // 表示値は これ + アクティブ接続の転送中バイト (activeConns から都度合計) とする。接続の終了時に
+  // activeConns から消えると同時に確定分へ移るので、両者を足しても二重計上にならない。
+  var doneXfer = { up:0, down:0 };
+  // アクティブ接続一覧 (FR-D4 ④): conn_id → { conn_id, ts_ms, client, dest, method }。
+  // snapshot の conns で初期化し、opened で追加・dest で更新・finished (接続ログ行) で削除。
+  // アクティブ接続数の減算 (finished 時) もこの Map の delete 成否で判定する。
+  var activeConns = new Map();
+  // 行 DOM のキー付きキャッシュ (conn_id → { el, destEl, elapsedEl })。renderConns は全消去
+  // 再構築ではなくこれを差分更新し、新規行は enter でフェードイン・消えた行は leave で
+  // フェードアウトさせる (毎レンダーで全行を作り直すとフェードが常時発火するため)。
+  var aconnRows = new Map();
+  var ACONN_LEAVE_MS = 300; // leave (フェードアウト) 後に DOM から外すまで (transition .28s + 余裕)
+  // 表示フィルター (FR-D4 ⑧)。**ライブフィード (確定行) の表示のみに作用**し、累計カウンタ・
+  // リング保持・転送量・アクティブ接続数・アクティブ接続一覧には影響しない (除外行は fhide で隠すだけで
+  // DOM/リングに残り、解除で再表示)。テキストは小文字化済みの部分一致 (対象 = dest / ua /
+  // reason / error)。
+  var filterOc = { ok:true, closed:true, rejected:true, error:true };
+  var filterText = "";
+  var laggedTotal = 0;
+  var fails = 0, connected = false, reconnectTimer = null;
+  var es = null;
+  var paused = false;      // PAUSE 中 (FR-D4 ⑥)。SSE を閉じて受信を止める。
+  var resumeSoft = false;  // RESUME 直後の snapshot はフィード/累計を保持して再同期だけ行う。
+  // 未描画の新着フィード (接続ログ行の生 JSON。最古→最新)。flushRender がまとめて DOM 化する。
+  // 非表示タブではタイマー間引きでフラッシュが最長 1 分待たされるため、表示リングと同じ上限
+  // (FEED_MAX) を超えては溜めない (超過は最古から捨てる = リング間引きと同じ意味論)。
+  var pendingFeed = [];
+  // フラッシュ待ちの描画対象 (イベントハンドラが立て、flushRender が消費する)。
+  var dirty = { counters:false, active:false, conns:false };
+  var flushTimer = null, lastFlushMs = 0;
+
+  // フィードの空プレースホルダ (1 tbody)。リセット/クリア時に置き直す。
+  function feedEmptyBody(){
+    var tb = document.createElement("tbody");
+    tb.id = "feed-empty";
+    var tr = document.createElement("tr");
+    var td = document.createElement("td");
+    td.colSpan = 7; td.className = "empty"; td.textContent = "接続を待機しています…";
+    tr.appendChild(td); tb.appendChild(tr);
+    return tb;
+  }
+  function clearFeedDom(){
+    var t = $("feed-table");
+    while (t.tBodies.length) t.removeChild(t.tBodies[0]);
+    t.appendChild(feedEmptyBody());
+  }
+
+  // ---- 表示フィルター (FR-D4 ⑧) ----
+  // 確定行 (tbody) がフィルターを通るか。outcome は dataset.outcome で判定 (トグル外の値 =
+  // unknown はテキストのみ適用)、テキストは dataset.search (小文字化済み) の部分一致。
+  function rowVisible(body){
+    var oc = body.dataset.outcome;
+    if (filterOc.hasOwnProperty(oc) && !filterOc[oc]) return false;
+    return !filterText || (body.dataset.search || "").indexOf(filterText) >= 0;
+  }
+  // ---- ヒット箇所のハイライト (FR-D4 ⑧) ----
+  // テキストが一致した箇所を <mark> で囲む。塗る対象はテキスト判定の対象と**厳密に同じ**
+  // dest / ua / reason / error の**値**だけで、buildFeedBody が `.hlt` を付けた要素 (dest セルと
+  // meta 行の値 span) がそれにあたる。ラベル ("ua: " 等)・区切り・meta 行の src (表示はするが
+  // 判定対象ではない)・値欠落のプレースホルダ "-" (判定キー dataset.search に入らない) には
+  // `.hlt` を付けない — 一致していない箇所が光ると「ハイライト = 一致箇所」が破れ、絞り込みの
+  // 対象範囲を誤って伝えてしまう。
+  // 原文は要素の textContent から取り直す: <mark> を挟んでも textContent は原文と一致するため、
+  // 原文を別に保持しなくてよい (500 行ぶんの二重保持を避ける)。
+  // 行の可否判定 (dataset.search) は 4 フィールドを空白で連結した 1 本の文字列に対して行うため、
+  // 空白を含む入力はフィールドを跨いで一致しうる。その行は表示されるがどの 1 フィールドにも
+  // 一致箇所が無いのでハイライトは出ない。判定を緩めてまで塗る箇所を作らない (塗るのは
+  // 「そのフィールドの中に実際にある文字列」だけ) 側に倒す。
+  // innerHTML は使わない (dest / ua / error は外部由来文字列。buildFeedBody と同じ方針)。
+  // **どこが一致か**は shared/highlight.js の `hlRanges` が決める (ADR-0016)。塗り方
+  // (DOM ノード組み立て) だけがここの責務で、report は同じ範囲を HTML 文字列で塗る。
+  function hlPaint(el){
+    var raw = el.textContent;
+    var ranges = hlRanges(raw, filterText);
+    if (!ranges.length){
+      // 一致なし = 素のテキスト 1 ノードへ戻す (前回の塗りが残っていれば剥がれる)。
+      if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) el.textContent = raw;
+      return;
+    }
+    var frag = document.createDocumentFragment(), pos = 0;
+    for (var i = 0; i < ranges.length; i++){
+      var s = ranges[i][0], e = ranges[i][1];
+      if (s > pos) frag.appendChild(document.createTextNode(raw.slice(pos, s)));
+      var mk = document.createElement("mark");
+      mk.textContent = raw.slice(s, e); // 原文の大文字小文字を保つ (判定だけ小文字化)。
+      frag.appendChild(mk);
+      pos = e;
+    }
+    if (pos < raw.length) frag.appendChild(document.createTextNode(raw.slice(pos)));
+    el.textContent = "";
+    el.appendChild(frag);
+  }
+  // 1 レコード (tbody) のハイライトを現在のテキストへ合わせる。同じテキストで塗り済みなら何も
+  // しない: outcome トグルだけを操作したときに 500 行を塗り直さないため。
+  function hlSync(body){
+    if (body.dataset.hl === filterText) return;
+    var t = body.querySelectorAll(".hlt");
+    for (var i = 0; i < t.length; i++) hlPaint(t[i]);
+    body.dataset.hl = filterText;
+  }
+  function applyRowFilter(body){
+    var hide = !rowVisible(body);
+    if (!hide){
+      if (body.classList.contains("fhide")){
+        // display:none が外れた要素は CSS アニメーションが最初から再生されるため、走行済みの
+        // 流入フラッシュを畳んでから再表示する (フィルター解除 = 新着ではない)。
+        for (var i = 0; i < body.rows.length; i++)
+          body.rows[i].classList.remove("flash-ok", "flash-closed", "flash-rejected", "flash-error");
+      }
+      // 塗るのは**表示する行だけ** (除外行は解除でここへ来たときに塗られる)。塗り直しは
+      // フィルター操作起点でリング上限 500 行に有界であり、SSE イベントレートには比例しない。
+      hlSync(body);
+    }
+    body.classList.toggle("fhide", hide);
+  }
+  // 全行が除外されたときだけ「一致なし」プレースホルダを末尾に出す (確定行が 1 件も
+  // ないときは通常の空表示が担うため対象外)。
+  function updateFilterEmpty(){
+    var t = $("feed-table");
+    var fe = $("feed-fempty");
+    var any = false, visible = false;
+    for (var i = 0; i < t.tBodies.length; i++){
+      var b = t.tBodies[i];
+      if (b.id === "feed-empty" || b.id === "feed-fempty") continue;
+      any = true;
+      if (!b.classList.contains("fhide")){ visible = true; break; }
+    }
+    if (any && !visible){
+      if (!fe){
+        fe = document.createElement("tbody");
+        fe.id = "feed-fempty";
+        var tr = document.createElement("tr");
+        var d = document.createElement("td");
+        d.colSpan = 7; d.className = "empty"; d.textContent = "フィルターに一致する行はありません";
+        tr.appendChild(d); fe.appendChild(tr);
+        t.appendChild(fe);
+      }
+    } else if (fe) fe.remove();
+  }
+  // フィルター条件の変更時に全行へ適用する (行数はリング上限 500 で有界。ユーザ操作起点なので
+  // イベントレートに比例しない)。
+  function applyAllFilters(){
+    var t = $("feed-table");
+    for (var i = 0; i < t.tBodies.length; i++){
+      var b = t.tBodies[i];
+      if (b.id !== "feed-empty" && b.id !== "feed-fempty") applyRowFilter(b);
+    }
+    updateFilterEmpty();
+  }
+
+  function resetView(){
+    active = 0; peak = 0;
+    counters = { ok:0, closed:0, rejected:0, error:0 };
+    doneXfer = { up:0, down:0 };
+    activeConns.clear();
+    pendingFeed = [];
+    clearFeedDom();
+    // 描画はここでは行わない: 呼び出し元 (snapshot) が新しい状態を入れてから counters / active /
+    // conns をまとめてフラッシュする (ここで空描画すると既存行が一旦フェードアウト→再フェードイン
+    // して再接続時にちらつくため)。activeConns は空になっているので差分が正しく効く。
+  }
+
+  // CLEAR (FR-D4 ⑥): 蓄積情報 (フィード / 累計カウンタ / lagged バナー / ピーク) を初期化する。
+  // アクティブ接続一覧とアクティブ接続数現在値は「今の状態」であり履歴ではないため消さない。
+  // ピークは 0 に戻し、直後の renderActive が現在のアクティブ数から再計測する。
+  function clearView(){
+    counters = { ok:0, closed:0, rejected:0, error:0 };
+    // 確定分だけ捨てる。アクティブ接続の転送中バイトは「今の状態」なので残り、直後の描画で
+    // 転送量タイルはアクティブ分だけの合計から再出発する (アクティブ接続数のピークと同じ扱い)。
+    doneXfer = { up:0, down:0 };
+    laggedTotal = 0;
+    $("bn-lag").classList.remove("show");
+    peak = 0;
+    // 速度のピークも蓄積情報なのでアクティブ接続数のピークと一緒に戻す (現在値 = 移動窓は
+    // 「今の状態」なので触らない。直後の renderXferRate が現在値から再計測を始める)。
+    ratePeak = { up:0, down:0 };
+    pendingFeed = [];
+    clearFeedDom();
+    renderCounters(); renderActive(); renderXferRate();
+  }
+
+  // ---- フォーマッタ ----
+  // fmtBytes / fmtInt / splitBytes / pad / hms は shared/format.js。
+  function fmtMs(n){
+    if (!isFinite(n) || n < 0) return "-";
+    if (n < 1000) return n + "ms";
+    if (n < 60000) return (n/1000).toFixed(1) + "s";
+    return Math.floor(n/60000) + "m" + Math.round((n%60000)/1000) + "s";
+  }
+  function fmtUptime(ms){
+    if (ms < 0) ms = 0;
+    var s = Math.floor(ms/1000);
+    var h = Math.floor(s/3600), m = Math.floor((s%3600)/60);
+    return (h>0 ? h+"h" : "") + pad(m) + "m" + pad(s%60) + "s";
+  }
+  // アクティブ接続の経過表示: 1 分未満は秒だけで軽く、以降は uptime と同形式。
+  function fmtElapsed(ms){
+    if (ms < 0) ms = 0;
+    if (ms < 60000) return Math.floor(ms/1000) + "s";
+    return fmtUptime(ms);
+  }
+
+  // ---- 描画 ----
+  function renderCounters(){
+    $("t-ok").textContent = fmtInt(counters.ok);
+    $("t-closed").textContent = fmtInt(counters.closed);
+    $("t-rej").textContent = fmtInt(counters.rejected);
+    $("t-err").textContent = fmtInt(counters.error);
+  }
+  // active の増加・再設定はここを通し、ピークを状態更新時に即時捕捉する (FR-D4 ②)。描画コアレス
+  // により renderActive はフラッシュ時にしか走らないため、フラッシュ前に開閉が完結する短命接続の
+  // 瞬間同時数はここで捕まえないとピークに残らない (旧コードは opened 毎の同期 renderActive が
+  // 担っていた)。減算 (接続完了) はピークを動かさないので直接 active-- でよい。
+  function setActive(n){
+    active = n;
+    if (active > peak) peak = active;
+  }
+  function renderActive(){
+    // ピークの正は setActive だが、CLEAR (peak=0 リセット後の再計測) と防御のためここでも取る。
+    if (active > peak) peak = active;
+    $("t-active").textContent = fmtInt(active);
+    $("t-peak").textContent = fmtInt(peak);
+    // 転送量はアクティブ接続の転送中バイトを含むので、アクティブ接続数が動く経路 (snapshot / opened /
+    // stats / connection / lagged / reset / clear) と完全に一致する。ここに相乗りさせて、
+    // 呼び忘れによる取り残しを防ぐ。
+    renderXfer();
+  }
+  // 転送量 = 確定分 (フィードへ載った接続の累計) + 転送中 (アクティブ接続の現在値)。後者は
+  // 都度合計し直す: 接続が終わると activeConns から消え、同じ値が確定分へ積まれるため、
+  // 合計は連続したまま二重計上にならない。
+  function totalXfer(){
+    var up = doneXfer.up, down = doneXfer.down;
+    activeConns.forEach(function(c){
+      up += Number(c.bytes_up) || 0;
+      down += Number(c.bytes_down) || 0;
+    });
+    return { up: up, down: down };
+  }
+  function renderXfer(){
+    var t = totalXfer();
+    var u = splitBytes(t.up), d = splitBytes(t.down);
+    $("t-up").textContent = u[0];       $("t-up-u").textContent = u[1];
+    $("t-down").textContent = d[0];     $("t-down-u").textContent = d[1];
+  }
+
+  // ---- 転送速度 (FR-D4 ④) ----
+  // 一覧の要約帯に出す「今どれだけ流れているか」。**累計 (確定済み + 転送中) の増分を実測
+  // 間隔で割る**方式にする。設計上の要点:
+  //   - 元にするのは累計であって「転送中バイトの合計」ではない: 後者は接続が終わるたびに
+  //     その分が抜けて減るため、増分が負に振れて速度にならない。累計は単調非減少で、接続
+  //     終了時も転送中→確定済みへ同じ値が移るだけなので増分が歪まない。
+  //   - 「接続開始からの総量 ÷ 経過時間」にはしない: 転送が止まっても分母だけが伸び続けて
+  //     数字がじりじり下がるだけの表示になり、今の流量を表さない。
+  //   - 1 秒の生の増分そのままだとバースト転送で 0 と大きな値が交互に出て落ち着かないため、
+  //     直近 XFER_RATE_WINDOW_MS の増分合計 ÷ 同区間の実測秒で均す。移動窓なので転送が
+  //     止まれば窓が空になり **ちょうど 0 へ落ちる** (指数移動平均のように尾を引かない)。
+  // dt は経過実測値を使う: 非表示タブではタイマーが間引かれて刻みが 1 秒より大きく空くため、
+  // 1 秒固定で割ると速度を過大表示する。
+  var XFER_RATE_WINDOW_MS = 3000;
+  var rateLast = null;    // 直近サンプル { ms, up, down }。初回は snapshot 反映後に張る
+  var rateSamples = [];   // 窓内の増分 { ms, dt, du, dd }
+  // 観測ピーク速度。アクティブ接続数のピークと同じ扱い: 「今の状態」ではなく蓄積情報なので
+  // CLEAR で 0 へ戻し、PAUSE では消さない (受信停止は蓄積の破棄ではない)。
+  var ratePeak = { up:0, down:0 };
+  function sampleXferRate(){
+    var now = Date.now();
+    var t = totalXfer();
+    // 初回 (と巻き戻し後) は基準を置くだけ。ページを開いた直後は snapshot の既存接続分が
+    // 一気に載るので、これを増分として速度に出さない。
+    if (rateLast){
+      var dt = (now - rateLast.ms) / 1000;
+      if (dt <= 0) return;
+      // CLEAR で確定分だけが 0 へ落ちて累計が巻き戻ったときは、増分を捨てて基準を取り直す。
+      // これは**減る向きしか吸収できない**ので、再接続 (resetView) のように累計が増える向きへ
+      // 飛ぶ経路は、ここではなく snapshot 側で resetXferRate() を呼んで塞ぐ。
+      var du = Math.max(0, t.up - rateLast.up), dd = Math.max(0, t.down - rateLast.down);
+      rateSamples.push({ ms: now, dt: dt, du: du, dd: dd });
+    }
+    rateLast = { ms: now, up: t.up, down: t.down };
+    while (rateSamples.length && rateSamples[0].ms <= now - XFER_RATE_WINDOW_MS) rateSamples.shift();
+    renderXferRate();
+  }
+  function renderXferRate(){
+    var du = 0, dd = 0, dt = 0;
+    for (var i = 0; i < rateSamples.length; i++){
+      du += rateSamples[i].du; dd += rateSamples[i].dd; dt += rateSamples[i].dt;
+    }
+    var up = dt > 0 ? Math.round(du / dt) : 0, down = dt > 0 ? Math.round(dd / dt) : 0;
+    if (up > ratePeak.up) ratePeak.up = up;
+    if (down > ratePeak.down) ratePeak.down = down;
+    setRateCells("t-up-rate", up);             setRateCells("t-down-rate", down);
+    setRateCells("t-up-rate-pk", ratePeak.up); setRateCells("t-down-rate-pk", ratePeak.down);
+  }
+  // 上段タイルの数字は「数値 + 小さい単位」の 2 要素構成 (転送量タイルと同じ)。単位に "/s" を
+  // 付けて速度であることを示す。
+  function setRateCells(id, bytesPerSec){
+    var p = splitBytes(bytesPerSec);
+    $(id).textContent = p[0];
+    $(id + "-u").textContent = p[1] + "/s";
+  }
+  // 受信が途切れる境目 (PAUSE / 再接続の snapshot) で呼ぶ。速度を凍結せず 0 へ落として窓を
+  // 捨てる: 受信が止まっているだけで実際の流量は不明なので、停止直前の値を出し続けると現在値と
+  // 誤読させる。再開後は基準を取り直して最初の刻みから積み直す (再開直後に snapshot の差分が
+  // まるごと 1 刻みの増分として出るのを防ぐ)。
+  function resetXferRate(){
+    rateLast = null;
+    rateSamples = [];
+    renderXferRate();
+  }
+  // アクティブ接続の空プレースホルダを (無ければ) 出す。leave 中の行が残っている間は出さない。
+  function showAconnEmptyIfIdle(box){
+    if (!box.querySelector(".aconn") && !box.querySelector(".empty")){
+      var d = document.createElement("div");
+      d.className = "empty"; d.textContent = "アクティブな接続はありません";
+      box.appendChild(d);
+    }
+  }
+  // 1 行 (2 段: dest + 経過時間 / 受付時刻 · method · ua + 転送中バイト) を作る。
+  // enter クラス付き (畳んだ状態) で返し、呼び出し側が次フレームで外す。
+  function makeAconnRow(){
+    var row = document.createElement("div");
+    row.className = "aconn enter";
+    var l1 = document.createElement("div");
+    l1.className = "al1";
+    var dest = document.createElement("span");
+    var elapsed = document.createElement("span");
+    elapsed.className = "aelapsed";
+    l1.appendChild(dest); l1.appendChild(elapsed);
+    var l2 = document.createElement("div");
+    l2.className = "al2";
+    var meta = document.createElement("span");
+    meta.className = "ameta";
+    var bytes = document.createElement("span");
+    bytes.className = "abytes";
+    var up = document.createElement("span");
+    up.className = "bseg";
+    var down = document.createElement("span");
+    down.className = "bseg";
+    bytes.appendChild(up); bytes.appendChild(down);
+    l2.appendChild(meta); l2.appendChild(bytes);
+    row.appendChild(l1); row.appendChild(l2);
+    // up/down: null = 初回描画前 (初回は明滅させない)。明滅判定自体は表示文字列で行う。
+    return { el: row, destEl: dest, elapsedEl: elapsed, metaEl: meta,
+             upEl: up, downEl: down, up: null, down: null };
+  }
+  // ↑/↓ の片方を更新する。明滅の再発火は**表示文字列が変わったときだけ**: 旧実装は生値の変化で
+  // 判定していたため、テレメトリ系トンネルの毎秒の微増 (丸め表示 "63.7KB" は不変) でも stats
+  // (1Hz) ごとに全トンネル分の text-shadow アニメが恒久再発火し、可視タブがほぼアイドルでも
+  // 毎フレーム再描画で 1 コア近くを食い続けていた (実測)。表示が動かない明滅は情報を
+  // 運ばないので、表示変化時のみで意図 (どちらに流れているか) は保たれる。ここでは bump を
+  // 外して pending へ積むだけにし、再発火に要る reflow は renderConns がコンテナで 1 回にまとめる
+  // (要素ごとに offsetWidth を読むと最大 500 行 × 2 向き = 1000 回/レンダの同期レイアウトになる)。
+  function setByteSeg(el, text, allowBump, pending){
+    var changed = el.textContent !== text;
+    if (changed) el.textContent = text;
+    if (!allowBump || !changed) return;
+    el.classList.remove("bump");
+    pending.push(el);
+  }
+  // 既存行を in-place 更新する (再生成しないのでフェードが再発火しない)。値は textContent 挿入
+  // (dest / ua は外部由来文字列。innerHTML を使わない)。
+  function updateAconnRow(rec, c, now, pending){
+    var d = rec.destEl;
+    if (c.dest){
+      if (d.className !== "adest") d.className = "adest";
+      if (d.textContent !== c.dest){ d.textContent = c.dest; d.title = c.dest; }
+    } else {
+      if (d.className !== "adest pend"){ d.className = "adest pend"; d.removeAttribute("title"); }
+      if (d.textContent !== "接続中…") d.textContent = "接続中…";
+    }
+    var t = fmtElapsed(now - (Number(c.ts_ms) || now));
+    if (rec.elapsedEl.textContent !== t) rec.elapsedEl.textContent = t;
+    // 2 段目: 受付時刻 · method · ua · src (FR-D4 ④)。ts_ms は接続ごとに不変なので実質 1 回だけ
+    // 変わる。src (接続元プロセス) はホスト発接続のみ載る。
+    var meta = hms(new Date(Number(c.ts_ms) || now)) +
+      " · " + (c.method || "—") + (c.ua ? " · " + c.ua : "") +
+      (c.src_process ? " · " + c.src_process : "");
+    if (rec.metaEl.textContent !== meta){
+      rec.metaEl.textContent = meta;
+      var metaTitle = [c.ua, c.src_process].filter(Boolean).join(" · ");
+      if (metaTitle) rec.metaEl.title = metaTitle; else rec.metaEl.removeAttribute("title");
+    }
+    // 転送中バイト (FR-D3 ⑥ stats で更新)。未受信 (接続直後) は 0 扱い。表示が動いた向きだけ
+    // 明滅させる (判定は setByteSeg が表示文字列で行う)。初回描画 (rec.up === null) は光らせない。
+    var up = Number(c.bytes_up) || 0, down = Number(c.bytes_down) || 0;
+    setByteSeg(rec.upEl, "↑" + fmtBytes(up), rec.up !== null, pending);
+    setByteSeg(rec.downEl, "↓" + fmtBytes(down), rec.down !== null, pending);
+    rec.up = up; rec.down = down;
+  }
+  // 行をフェードアウトさせ、遷移後に DOM から外す (その場で畳むので下の行がふわっと詰まる)。
+  // immediate = true は高レート時の自動減衰: 遷移も滞留タイマーも積まず、その場で外す。
+  function leaveAconnRow(rec, immediate){
+    var el = rec.el;
+    if (el.__leaving) return;
+    el.__leaving = true;
+    // 非表示タブではフェードは見えず、バックグラウンドのタイマー間引き (Chrome の intensive
+    // throttling は最長 1 分に 1 回) の間 leave 待ちの行が DOM に溜まり続けるため、即時に外す。
+    if (document.hidden || immediate){
+      var box0 = el.parentNode;
+      if (box0){
+        box0.removeChild(el);
+        if (activeConns.size === 0) showAconnEmptyIfIdle(box0);
+      }
+      return;
+    }
+    el.classList.remove("enter");
+    el.classList.add("leave");
+    setTimeout(function(){
+      var box = el.parentNode;
+      if (box) box.removeChild(el);
+      // 最後の行が消え切ったら空プレースホルダを出す (interval は size>0 でしか回らないため)。
+      if (box && activeConns.size === 0) showAconnEmptyIfIdle(box);
+    }, ACONN_LEAVE_MS);
+  }
+
+  // アクティブ接続一覧 (FR-D4 ④)。受付が古い順 (長生きのトンネルが上)。全消去再構築ではなく
+  // aconnRows を差分更新する: 消えた行は leave (フェードアウト)、新規行は enter (フェードイン)、
+  // 既存行は in-place 更新。ts_ms は接続ごとに不変なので既存行の相対順序は変わらず、新規/新たに
+  // 表示枠入りした行は必ず最大 ts = 末尾のため、append で正しい並びが保たれる。
+  // 直近レンダ時刻は 1 秒 interval (経過時間の刻み) がフラッシュ経由のレンダと重複しないための目印。
+  var lastConnsRenderMs = 0;
+  function renderConns(){
+    lastConnsRenderMs = Date.now();
+    var list = Array.from(activeConns.values())
+      .sort(function(a,b){ return (a.ts_ms - b.ts_ms) || (a.conn_id - b.conn_id); });
+    var shown = list.slice(0, ACONN_MAX_ROWS);
+    var box = $("aconns");
+    var now = Date.now();
+
+    var shownIds = {};
+    shown.forEach(function(c){ shownIds[c.conn_id] = true; });
+    // 表示外になった行はフェードアウト (map から外し、DOM は遷移後に leave が外す)。
+    // 自動減衰は leave トラックのバースト持続で判定: 持続高レート / 巨大バーストの
+    // ときだけ遷移と滞留タイマーを積まず即時に外す (単発バーストは従来どおりフェード)。
+    var leaving = [];
+    aconnRows.forEach(function(rec, id){
+      if (!shownIds[id]){ leaving.push(rec); aconnRows.delete(id); }
+    });
+    var leaveDegrade = burstDegrade(leaving.length, ACONN_ANIM_MAX_PER_FLUSH, "leave", lastConnsRenderMs);
+    leaving.forEach(function(rec){ leaveAconnRow(rec, leaveDegrade); });
+
+    if (shown.length === 0){
+      var more0 = box.querySelector(".aconn-more"); if (more0) more0.remove();
+      showAconnEmptyIfIdle(box);
+      return;
+    }
+    var empty = box.querySelector(".empty"); if (empty) empty.remove();
+    // .more を末尾に保つため一旦外す (新規行を append した後に付け直す)。
+    var more = box.querySelector(".aconn-more"); if (more) more.remove();
+
+    // このサイクルでバイトが動いた segment を集める。setByteSeg は bump を外して push するだけで
+    // reflow は強制しない (下でコンテナ 1 回にまとめる)。
+    var bumped = [];
+    // このレンダで新規追加した行 (enter 解除 = 展開+フェードインの起動をレンダ単位でまとめる)。
+    var entered = [];
+    shown.forEach(function(c){
+      var rec = aconnRows.get(c.conn_id);
+      if (!rec){
+        rec = makeAconnRow();
+        aconnRows.set(c.conn_id, rec);
+        box.appendChild(rec.el);
+        entered.push(rec.el);
+      }
+      updateAconnRow(rec, c, now, bumped);
+    });
+    // enter の解除。非表示タブでは rAF コールバックが発火せず**積もる一方**になる (HTML 仕様:
+    // rendering opportunity のある document でしか走らない)。行ごとに rAF を積むと、開きっぱなしの
+    // バックグラウンドタブでは接続 1 本につき 1 個のコールバックが際限なく滞留し、クロージャが
+    // 行 DOM を握るため leave 済みの行も解放されない = タブが丸一日でメモリ枯渇して死ぬ。
+    // 非表示中は遷移が見えないので同期で外し、可視時もレンダ単位の 1 rAF にまとめる
+    // (畳んだ状態を 1 度描画させてから外すことで展開+フェードインが起きるのは従来どおり)。
+    // 自動減衰 (enter トラックのバースト持続判定) もフェードの価値がないため同期で外す。
+    if (entered.length){
+      if (document.hidden || burstDegrade(entered.length, ACONN_ANIM_MAX_PER_FLUSH, "enter", lastConnsRenderMs)){
+        entered.forEach(function(el){ el.classList.remove("enter"); });
+      } else {
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            entered.forEach(function(el){ el.classList.remove("enter"); });
+          });
+        });
+      }
+    }
+
+    if (list.length > ACONN_MAX_ROWS){
+      var mm = document.createElement("div");
+      mm.className = "aconn-more";
+      mm.textContent = "他 " + (list.length - ACONN_MAX_ROWS) + " 件";
+      box.appendChild(mm);
+    }
+
+    // 明滅の再発火: 集めた segment は既に bump を外してある。コンテナ (#aconns) の offsetWidth を
+    // 1 回だけ読んでクラス除去を確定させ (強制 reflow は 1 レンダ 1 回。offsetWidth はレイアウトを
+    // 文書全体で flush するため全 segment の除去状態がこの 1 読みで確定する)、その後まとめて bump を
+    // 付け直すと、同名クラス再付与でアニメが再生される。空振り (0 件) では 1 回も読まない。
+    // 1 レンダで大量に明滅する高レート時は再発火ごと省略する (最大 500 行 × 2 向きの text-shadow
+    // アニメは可視タブの repaint を圧迫する。クラスは除去済みなので静止表示になるだけ)。
+    if (bumped.length && bumped.length <= BUMP_MAX_PER_FLUSH){
+      void box.offsetWidth;
+      for (var i = 0; i < bumped.length; i++) bumped[i].classList.add("bump");
+    }
+  }
+
+  function td(text, cls){
+    var c = document.createElement("td");
+    c.textContent = text;
+    if (cls) c.className = cls;
+    return c;
+  }
+  // meta 行 (FR-D4 ①) の 1 項目を組む。ラベルと区切りは地のテキストノード、値だけを span へ
+  // 入れ、ハイライト対象 (⑧) にするかを hit で決める。2 項目目以降は区切りを前置する (td が
+  // 空かどうかで判定するので、呼び出し側は並べる順だけ守ればよい)。
+  // 区切りの前後を 2 空白にしてあるのは従来の join と同じ。white-space:normal のセルなので
+  // 連続空白は 1 つに畳まれ、テキストノードへ分割しても見た目は変わらない。
+  function metaPart(mtd, label, value, hit){
+    if (mtd.childNodes.length) mtd.appendChild(document.createTextNode("  ·  "));
+    mtd.appendChild(document.createTextNode(label + ": "));
+    var s = document.createElement("span");
+    if (hit) s.className = "hlt";
+    s.textContent = value;
+    mtd.appendChild(s);
+  }
+  // 接続ログ行 (FR-L1 v=1 を無加工受信) から 1 レコード分の tbody を作る。1 レコード = 1 tbody
+  // (主行 + 任意の meta 行 = ua / reason / error, FR-D4 ①)。値はすべて textContent で
+  // 挿入する (dest / ua / error は外部由来文字列。innerHTML を使わない)。withFlash = false は
+  // 高レート時の自動減衰 (流入フラッシュのクラスを付けず静かに挿入する)。
+  function buildFeedBody(m, withFlash){
+    var tr = document.createElement("tr");
+    var outcome = typeof m.outcome === "string" ? m.outcome : "unknown";
+    var okCls = (outcome === "ok" || outcome === "closed" || outcome === "rejected" || outcome === "error") ? outcome : "unknown";
+    var flashCls = withFlash ? "flash-" + (okCls === "unknown" ? "ok" : okCls) : "";
+    if (flashCls) tr.className = flashCls;
+    var t = m.timestamp ? new Date(m.timestamp) : new Date();
+    tr.appendChild(td(isNaN(t) ? "—" : hms(t)));
+    // Client 列は NAT の WSL クライアント最長形 (20 桁) 基準。それを超える稀な値
+    // (IPv6 リテラル等) は省略表示になるためホバーで全文を出す。
+    var ctd = td(m.client || "-", "client-c");
+    if (m.client) ctd.title = m.client;
+    tr.appendChild(ctd);
+    var method = m.method || "UNKNOWN";
+    var mCls = method === "CONNECT" ? "m-connect"
+             : method === "HTTP" ? "m-http"
+             : method === "SOCKS5" ? "m-socks5"
+             : "m-unknown";
+    tr.appendChild(td(method, mCls));
+    // Dest は固定レイアウトの伸縮列 (省略表示)。切れた値はホバーで全文を出す。
+    // 値があるときだけハイライト対象 (⑧) にする: 欠落時の "-" は判定キー (dataset.search) に
+    // 入らないため、"-" で絞り込んだときにここが光ると一致していない箇所を光らせることになる。
+    var dtd = td(m.dest || "-", m.dest ? "dest-c hlt" : "dest-c");
+    if (m.dest) dtd.title = m.dest;
+    tr.appendChild(dtd);
+    var oc = document.createElement("td");
+    var badge = document.createElement("span");
+    badge.className = "badge " + okCls;
+    badge.textContent = outcome;
+    oc.appendChild(badge);
+    tr.appendChild(oc);
+    // `|0` (ToInt32) は 2GB 超で折り返すため使わない (u64 バイト数の 32bit 切り詰め。
+    // docker/apt 等の大転送が「-」/「0B」に見える)。
+    tr.appendChild(td("↑" + fmtBytes(Number(m.bytes_up) || 0) + " ↓" + fmtBytes(Number(m.bytes_down) || 0), "num"));
+    tr.appendChild(td(fmtMs(Number(m.duration_ms) || 0), "num"));
+    var body = document.createElement("tbody");
+    body.appendChild(tr);
+    // meta 行 (FR-D4 ①): 常時出す (全行 2 段で行高を揃える)。ua は欠落時も "ua: -"、
+    // src (接続元プロセス。ホスト発のみ) / reason / error は存在するときだけ併記する。
+    // 値はハイライト対象 (⑧) の span へ入れ、ラベルと区切りは地のテキストにする。
+    // **src だけ hit=false** にする: 表示はするがテキストフィルターの判定対象 (dest / ua /
+    // reason / error) ではないため、光らせると「一致していないのに光る」ことになる。
+    // ua は m.ua の有無で判断する ("-" も値として来れば判定キーに入るので塗る対象。欠落時に
+    // 出す "-" は判定キーに入らないので塗らない)。
+    var mtr = document.createElement("tr");
+    mtr.className = flashCls ? "fmeta " + flashCls : "fmeta";
+    var mtd = document.createElement("td");
+    mtd.colSpan = 7;
+    metaPart(mtd, "ua", (m.ua && m.ua !== "-") ? m.ua : "-", !!m.ua);
+    if (m.src_process) metaPart(mtd, "src", m.src_process, false);
+    if (m.reason) metaPart(mtd, "reason", m.reason, true);
+    if (m.error) metaPart(mtd, "error", m.error, true);
+    mtr.appendChild(mtd);
+    body.appendChild(mtr);
+    // status はカラム/ meta に出さない (outcome と重複しがち)。従来どおりホバーで補足する。
+    if (m.status != null) tr.title = "status: " + m.status;
+    // 表示フィルター (⑧) の判定キーを載せ、挿入前に適用する (フィルター中の新着は隠れたまま
+    // 入り、行スライドの高さ計算 (offsetHeight=0) にも自然に乗らない)。
+    body.dataset.outcome = okCls;
+    body.dataset.search = [m.dest, m.ua, m.reason, m.error].filter(Boolean).join(" ").toLowerCase();
+    applyRowFilter(body);
+    return body;
+  }
+
+  // 1 フラッシュ分の新着 (最古→最新) をまとめてフィードへ流入させる。各レコードを先頭へ
+  // 順に挿入するので最新が先頭に来る。自動減衰 (feed トラックのバースト持続判定) では
+  // 装飾 (流入フラッシュ / 行スライド / フェードイン) を省略し、挿入とリング間引きだけを行う
+  // (単発バーストは従来どおり装飾する)。
+  function appendFeedBatch(batch){
+    var table = $("feed-table");
+    var emptyBody = $("feed-empty");
+    if (emptyBody) emptyBody.remove();
+    // フィルターの「一致なし」プレースホルダは一旦外す (末尾恒常のため、挿入・間引きの
+    // 計算に混ぜない)。要否は挿入後に再評価する。
+    var fe = $("feed-fempty"); if (fe) fe.remove();
+    var animate = !document.hidden &&
+      !burstDegrade(batch.length, FEED_ANIM_MAX_PER_FLUSH, "feed", lastFlushMs);
+    var inserted = [];
+    for (var i = 0; i < batch.length; i++){
+      var body = buildFeedBody(batch[i], animate);
+      table.insertBefore(body, table.tBodies[0] || null);
+      inserted.push(body);
+    }
+    while (table.tBodies.length > FEED_MAX) table.removeChild(table.tBodies[table.tBodies.length - 1]);
+    updateFilterEmpty();
+    if (animate) slideFeedDown(table, inserted);
+    else clearFeedFlashes(table);
+  }
+  // 無装飾挿入 (自動減衰 / 非表示) の回は、掃き途中の流入フラッシュも畳む: フラッシュなしの
+  // 新着が上へ積まれると、走行中のグラデーションが「最新ではない行」に取り残されて誤った
+  // 強調に見える。クラス除去でアニメーションを止める (フラッシュのクラスは
+  // buildFeedBody が新規行にしか付けないため、単純除去で足りる)。
+  function clearFeedFlashes(table){
+    var lit = table.querySelectorAll('tr[class*="flash-"]');
+    for (var i = 0; i < lit.length; i++)
+      lit[i].classList.remove("flash-ok", "flash-closed", "flash-rejected", "flash-error");
+  }
+
+  // 新着レコードの流入で既存行が「すっ」と下へずれる FLIP アニメーション。挿入直後 (既に
+  // 新位置へレイアウト済み) の既存 tbody を、Web Animations API (element.animate) で
+  // 旧位置 (新着分の高さぶん上) → 自然位置へ動かし、新着自身はフェードインさせる。
+  // WAAPI を使う理由:
+  //   - fill を持たないため終了/cancel 後に何も残らない = 連続流入・描画停止 (タブ非表示 /
+  //     画面キャプチャ) でも中間状態が残留しない (インラインの transform / opacity を書かない)。
+  //   - `prefers-reduced-motion` の一括 `animation:none!important` (CSS アニメーション/遷移が
+  //     対象) の影響を受けない。この行スライドは「どこに行が入ったか」を追うための機能的
+  //     モーション (FR-D4 明示要望) のため、装飾アニメーションとは別扱いで常時再生する。
+  // 進行中のアニメがある要素は getComputedStyle の現在オフセットから継続する (位置が飛ばない)。
+  // 対象は先頭側の一部だけに限定する (残りは画面外が前提。500 件全部へ毎回アニメを張らない)。
+  var FEED_SLIDE_ROWS = 60;
+  var FEED_SLIDE_MS = 280;
+  function currentTranslateY(el){
+    var t = getComputedStyle(el).transform;
+    if (!t || t === "none") return 0;
+    var m = t.match(/matrix\(([^)]+)\)/);
+    return m ? (parseFloat(m[1].split(",")[5]) || 0) : 0;
+  }
+  function slideFeedDown(table, insertedList){
+    // 非表示中は省略する (アニメーションタイムラインが止まる環境でキューを溜めない)。
+    if (document.hidden || !insertedList[0].animate) return;
+    var bodies = table.tBodies;
+    if (bodies.length <= insertedList.length) return; // 動かす既存行がない。
+    // 既存行は挿入分の合計高さぶん上から自然位置へ動かす (バッチでもスライドは 1 回)。
+    var h = 0;
+    for (var j = 0; j < insertedList.length; j++) h += insertedList[j].offsetHeight;
+    if (!h) return;
+    var n = Math.min(bodies.length, insertedList.length + FEED_SLIDE_ROWS);
+    for (var i = insertedList.length; i < n; i++){
+      var el = bodies[i];
+      var ty = currentTranslateY(el); // 進行中のアニメは現在位置から継続する。
+      if (el.__slideAnim) el.__slideAnim.cancel();
+      el.__slideAnim = el.animate(
+        [{ transform: "translateY(" + (ty - h) + "px)" }, { transform: "translateY(0px)" }],
+        { duration: FEED_SLIDE_MS, easing: "ease" }
+      );
+    }
+    for (var k = 0; k < insertedList.length; k++)
+      insertedList[k].animate([{ opacity: "0" }, { opacity: "1" }],
+        { duration: FEED_SLIDE_MS, easing: "ease" });
+  }
+
+  // ---- バナー ----
+  function showConnBanner(html){ var b = $("bn-conn"); b.textContent = ""; b.appendChild(html); b.classList.add("show"); }
+  function hideConnBanner(){ $("bn-conn").classList.remove("show"); }
+  function frag(parts){
+    var f = document.createDocumentFragment();
+    parts.forEach(function(p){
+      if (typeof p === "string"){ f.appendChild(document.createTextNode(p)); return; }
+      var el = document.createElement(p.tag); el.textContent = p.text; f.appendChild(el);
+    });
+    return f;
+  }
+  function showLagged(){
+    var b = $("bn-lag");
+    b.textContent = "イベントの取りこぼしが発生しました (表示が実際より少ない可能性): 累積 " +
+      laggedTotal + " 件。集計の正は接続ログ / レポートです。";
+    b.classList.add("show");
+  }
+  // ビーコン 4 状態: "live" / "off" (切断) / "paused" (PAUSE 中) / "sync" (接続試行中, FR-D4 ⑥)。
+  // "sync" はユーザ起点の接続試行 (再開クリック / ページロード) の結果待ちにだけ使う。自動
+  // 再接続の試行ごとには出さない: バックオフ中に OFFLINE ↔ SYNCING が明滅してうるさいため。
+  // ビーコンは PAUSE トグル (クリック) を兼ねるため、次のクリックが何をするかを title で示す。
+  function setBeacon(mode){
+    var bc = $("beacon");
+    bc.classList.toggle("down", mode === "off");
+    bc.classList.toggle("paused", mode === "paused");
+    bc.classList.toggle("sync", mode === "sync");
+    bc.title = mode === "paused" ? "クリックで受信を再開"
+             : mode === "sync" ? "接続中 — クリックで一時停止"
+             : "クリックで受信を一時停止";
+    var t = mode === "live" ? "LIVE"
+          : mode === "paused" ? "PAUSED"
+          : mode === "sync" ? "SYNCING"
+          : "OFFLINE";
+    var el = $("beacon-t");
+    el.textContent = t;
+    // 点灯側の文字 (::after の content:attr(data-t)) も同じ文字列に揃える。
+    el.setAttribute("data-t", t);
+  }
+
+  // ---- 描画フラッシュ (コアレス。FR-D4 高レート耐性) ----
+  // イベントハンドラ (handle) は dirty を立てて schedule するだけで、DOM への反映はここで
+  // RENDER_COALESCE_MS 間隔にまとめる。直近フラッシュから間隔が空いていれば即時 (timeout 0) に
+  // 走るので、単発イベントの体感は従来どおり。rAF ではなく setTimeout を使う: 非表示タブでは
+  // rAF が発火せずコールバックが積もるのに対し、timeout はタイマー間引き (最長 1 分) で
+  // 遅れるだけで必ず走り、見えない画面への反映は遅れてよい (再表示時は visibilitychange が
+  // 即時フラッシュする)。
+  function scheduleFlush(d){
+    if (d.counters) dirty.counters = true;
+    if (d.active) dirty.active = true;
+    if (d.conns) dirty.conns = true;
+    if (flushTimer !== null) return;
+    var wait = Math.max(0, lastFlushMs + RENDER_COALESCE_MS - Date.now());
+    flushTimer = setTimeout(flushRender, wait);
+  }
+  function flushRender(){
+    flushTimer = null;
+    lastFlushMs = Date.now();
+    var batch = pendingFeed;
+    pendingFeed = [];
+    // 描画例外でフラッシュ機構ごと止めない (旧 onmessage 内レンダと同じ防御)。例外時は当該
+    // フラッシュの表示だけを失い、後続イベント / 次の snapshot (再接続/RESUME) で自己修復する。
+    try {
+      if (batch.length) appendFeedBatch(batch);
+      if (dirty.counters){ dirty.counters = false; renderCounters(); }
+      if (dirty.active){ dirty.active = false; renderActive(); }
+      if (dirty.conns){ dirty.conns = false; renderConns(); }
+    } catch (e) {
+      console.error("live_traffic: 描画フラッシュに失敗", e);
+    }
+  }
+
+  // ---- イベント処理 ----
+  function handle(m){
+    if (m.type === "snapshot"){
+      // 速度のサンプラは**経路に依らず**基準ごと捨てる。snapshot は「受信が途切れていた間の
+      // 空白を跨いでサーバ真値へ組み直す」点が共通で、空白の間に流れた量は観測できていない。
+      // 1 秒刻みの sampleXferRate は paused しか見ておらず、切断中も RESUME 後の接続待ちの
+      // 間も回り続けて**古い累計のまま rateLast を張り直している**ため、ここで累計がサーバ
+      // 真値へ飛ぶと、その差 (空白の間に進んだ全転送量) が次の刻みで約 1 秒ぶんの増分として
+      // 計上され、現在速度と最大速度がスパイクする。sampleXferRate の Math.max(0, …) は累計が
+      // **減る**向きしか吸収できず、この向きは素通りする。塞ぐべき経路は 3 つあり、いずれも
+      // 「snapshot を受けた」で一括して捕まる:
+      //   - 再接続 (hard snapshot): resetView が doneXfer を 0 へ戻して conns で組み直す。
+      //   - RESUME (resumeSoft): PAUSE 時の resetXferRate は効かない。paused が false へ戻った
+      //     時点で刻みが再開し、snapshot 到着が 1 秒以上遅れると停止前の累計で基準が張り直る。
+      //   - 初回接続がバックオフで 1 秒以上遅れた場合: 基準 0 に対し既存接続分が丸ごと乗る。
+      resetXferRate();
+      if (resumeSoft){
+        // RESUME 直後 (FR-D4 ⑥): フィード / 累計は保持し、サーバ真値 (active / conns) だけ
+        // 再同期する (停止中のイベントは補完しない = 過少はユーザが選んだ結果)。
+        resumeSoft = false;
+        activeConns.clear();
+      } else {
+        resetView();
+      }
+      setActive(Number(m.active) || 0);
+      sinceMs = Number(m.since_ms) || Date.now();
+      $("m-state").textContent = m.state || "—";
+      $("m-listen").textContent = m.listen || "—";
+      // 既存アクティブ接続の一覧 (途中参加 / 再接続でもゼロから始めない, FR-D3 ①)。
+      (m.conns || []).forEach(function(c){
+        if (c && typeof c.conn_id === "number") activeConns.set(c.conn_id, c);
+      });
+      scheduleFlush({ counters:true, active:true, conns:true });
+      return;
+    }
+    if (m.type === "opened"){
+      // conn_id で冪等マージする (置換しない)。snapshot が dest 確定済みの接続を載せた後に
+      // バッファ済みの opened が届いても、確定済み dest/method/ua/bytes を潰さない (置換すると
+      // 「接続中…」へ逆戻りし、後続 dest が Lagged 窓で失われると固着する)。
+      var prev = activeConns.get(m.conn_id);
+      activeConns.set(m.conn_id, {
+        conn_id: m.conn_id, ts_ms: m.ts_ms, client: m.client,
+        dest: prev ? prev.dest : null,
+        method: prev ? prev.method : null,
+        ua: prev ? prev.ua : null,
+        src_process: m.src_process || (prev ? prev.src_process : null),
+        bytes_up: prev ? prev.bytes_up : 0,
+        bytes_down: prev ? prev.bytes_down : 0
+      });
+      setActive((typeof m.active === "number") ? m.active : active + 1);
+      scheduleFlush({ active:true, conns:true });
+      return;
+    }
+    if (m.type === "dest"){
+      // 宛先確定: 一覧の「接続中…」を host:port へ更新する (snapshot/opened 前後の重複は
+      // conn_id で冪等)。未知の conn_id は無視する (Lagged で opened を失った稀ケース)。
+      var entry = activeConns.get(m.conn_id);
+      if (entry){
+        entry.dest = m.dest;
+        entry.method = m.method;
+        entry.ua = m.ua || null;
+        scheduleFlush({ conns:true });
+      }
+      return;
+    }
+    if (m.type === "stats"){
+      // 転送中バイトのライブ増分 (FR-D3 ⑥)。既知の conn_id だけ更新する (一覧の増減は
+      // opened / dest / finished が担う)。active の相乗りでアクティブ接続数も定期再同期する。
+      (m.conns || []).forEach(function(s){
+        var e = activeConns.get(s.conn_id);
+        if (e){ e.bytes_up = s.bytes_up; e.bytes_down = s.bytes_down; }
+      });
+      if (typeof m.active === "number") setActive(m.active);
+      scheduleFlush({ active:true, conns:true });
+      return;
+    }
+    if (m.type === "lagged"){
+      laggedTotal += (Number(m.count) || 0);
+      showLagged();
+      // 取りこぼしに finished が含まれると、一覧/アクティブ接続数に終了済み接続が残留する (アクティブ接続数は
+      // catch-up 中に一時的な過少にもなりうる)。相乗りしてきた現在の正 (active=アクティブ接続数 /
+      // conns=一覧) で両者を再同期し自己修復する。累計カウンタ / フィードは取りこぼし分を
+      // 補正できず過少のまま = バナーが示す。
+      if (m.conns){
+        activeConns.clear();
+        m.conns.forEach(function(c){
+          if (c && typeof c.conn_id === "number") activeConns.set(c.conn_id, c);
+        });
+        setActive(Number(m.active) || 0);
+        scheduleFlush({ active:true, conns:true });
+      }
+      return;
+    }
+    if (m.type === "connection" || m.v === 1){
+      // 接続完了 (整形済み接続ログ行)。フィルタ拒否は Opened を伴わないため、
+      // 一覧から delete できたときだけアクティブ接続数を減らす。
+      if (activeConns.delete(m.conn_id) && active > 0) active--;
+      var outcome = m.outcome;
+      if (outcome === "ok" || outcome === "closed" || outcome === "rejected" || outcome === "error") counters[outcome]++;
+      // 転送量の確定: この接続はもう activeConns に居ないので、接続ログ行の最終バイト数
+      // (転送中の値ではなく確定値) を確定分へ積む。rejected は Opened を伴わず一覧にも
+      // 居ないが、バイト数は 0 なので同じ経路で足して差し支えない。
+      doneXfer.up += Number(m.bytes_up) || 0;
+      doneXfer.down += Number(m.bytes_down) || 0;
+      // フィードへの DOM 化はフラッシュへ委ねる (生 JSON をキューに積むだけ。表示リングと同じ
+      // 上限で最古から捨てるので、フラッシュが間引かれる非表示タブでも滞留は有界)。
+      pendingFeed.push(m);
+      if (pendingFeed.length > FEED_MAX) pendingFeed.shift();
+      scheduleFlush({ counters:true, active:true, conns:true });
+    }
+  }
+
+  // ---- 接続と再接続 (FR-D4 切断 UX) ----
+  // ブラウザ既定の固定 ~3 秒リトライではなく自前バックオフ (3s→6s→…→上限 30s) で
+  // **恒久に再接続を続ける**: 打ち切らないことで pause の長さに関わらず start 後の
+  // 無操作復帰 (FR-D6) が成立する (サーバは要求単位のログを出さない
+  // ため低頻度リトライは無害)。連続 RETRY_GUIDE_THRESHOLD 回失敗した時点でバナーだけ
+  // 「開き直し案内」へ切り替える (daemon 再起動 = token/ポート変更の可能性を案内)。
+  function scheduleReconnect(){
+    if (reconnectTimer || paused) return; // PAUSE 中は再接続しない (FR-D4 ⑥)。
+    var delay = Math.min(RETRY_DELAY_BASE_MS * Math.pow(2, Math.max(0, fails - 1)), RETRY_DELAY_MAX_MS);
+    reconnectTimer = setTimeout(function(){ reconnectTimer = null; connect(); }, delay);
+  }
+  function connect(){
+    if (es) es.close();
+    es = new EventSource("/live/events?token=" + encodeURIComponent(token));
+    es.onopen = function(){
+      connected = true; fails = 0;
+      hideConnBanner(); setBeacon("live");
+    };
+    es.onmessage = function(ev){
+      // SSE の JSON はサーバ生成のため、parse 失敗はサーバ側のバグ/フレーム破損を意味する。
+      // ストリームは殺さず継続するが、手掛かりゼロの無音にはしない (console へ残す)。
+      var m;
+      try { m = JSON.parse(ev.data); }
+      catch (e) { console.warn("live_traffic: SSE data の parse に失敗", e, ev.data); return; }
+      // handle 内の描画例外 (DOM/アニメ) で EventSource ごと死なせない。例外時は当該
+      // イベントの適用だけを失い、次の snapshot (再接続/RESUME) で自己修復する。
+      try { handle(m); }
+      catch (e) { console.error("live_traffic: イベント適用に失敗", m && m.type, e); }
+    };
+    es.onerror = function(){
+      connected = false;
+      setBeacon("off");
+      es.close(); // 再接続は scheduleReconnect が管理する (既定の固定間隔リトライを使わない)。
+      fails++;
+      if (fails >= RETRY_GUIDE_THRESHOLD){
+        showConnBanner(frag([
+          "接続できません。低頻度で自動再接続を続けます。daemon が再起動された場合は URL が変わっているため、トレイの「ライブトラフィック」から開き直してください。"
+        ]));
+      } else {
+        showConnBanner(frag([
+          "daemon に接続できません (停止中 / 一時停止中の可能性)。自動再接続します… (",
+          String(fails), " 回目)"
+        ]));
+      }
+      scheduleReconnect();
+    };
+  }
+  // タブ再表示では、非表示中にタイマー間引きで滞留した未描画分を即時フラッシュし、切断中なら
+  // 待ちをスキップして即時再試行する (バックオフ上限 30s を体感させない)。
+  // PAUSE 中はユーザの明示停止を尊重して再接続しない。
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) return;
+    if (flushTimer !== null){ clearTimeout(flushTimer); flushTimer = null; }
+    flushRender();
+    if (!connected && !paused && token){
+      if (reconnectTimer){ clearTimeout(reconnectTimer); reconnectTimer = null; }
+      connect();
+    }
+  });
+
+  // ---- PAUSE / CLEAR (FR-D4 ⑥) ----
+  // PAUSE はビーコン (状態ピル) 自体のクリックトグル (専用ボタンなし): LIVE / OFFLINE 中の
+  // クリックで EventSource を閉じて受信そのものを止める (クライアント側で溜めない。OFFLINE 中は
+  // 自動再接続の停止)。PAUSED 中のクリックで再接続し、直後の snapshot はフィード / 累計を保持
+  // したままアクティブ一覧とアクティブ接続数だけをサーバ真値へ再同期する (resumeSoft)。ビーコンは接続の
+  // 成否に応じて LIVE / OFFLINE へ戻る。停止中のイベントは補完しない (切断と同じ意味論)。
+  function setPaused(p){
+    paused = p;
+    $("beacon").setAttribute("aria-pressed", p ? "true" : "false");
+    if (p){
+      if (reconnectTimer){ clearTimeout(reconnectTimer); reconnectTimer = null; }
+      if (es){ es.close(); es = null; }
+      connected = false;
+      hideConnBanner();
+      setBeacon("paused");
+      resetXferRate(); // 受信が止まっている間の速度は不明。凍結表示にせず 0 へ落とす。
+    } else if (token){
+      resumeSoft = true;
+      // 結果待ちの間 PAUSED のまま無反応に見せない: 即時に SYNCING へ切り替えてから接続を
+      // 試みる (daemon 停止中はローカルでも onerror 確定まで間がある)。成否は onopen (LIVE) /
+      // onerror (OFFLINE) が上書きする。SYNCING 中の再クリックは上の p=true 分岐 = 試行の
+      // 取り消し (PAUSED へ戻る) として自然に機能する。
+      setBeacon("sync");
+      connect();
+    } else {
+      setBeacon("off");
+    }
+  }
+  $("beacon").addEventListener("click", function(){ setPaused(!paused); });
+  // role="button" の div はキーボード発火が自前 (Enter / Space)。
+  $("beacon").addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); setPaused(!paused); }
+  });
+  $("btn-clear").addEventListener("click", clearView);
+
+  // ---- 表示フィルター (FR-D4 ⑧) ----
+  // outcome トグル: クリックで ON/OFF。テキスト: input のたびに全行へ再適用する (行数有界の
+  // ユーザ操作起点なので debounce 不要)。入力文字列の消去は type=search 標準の × / Esc が担う。
+  // リセットボタンはフィルターが既定から外れているときだけ出す (出現 = 絞り込み中の合図)。
+  // 表示の正はここ 1 箇所。DOM の初期状態もマークアップとの二重管理にせず、起動時にこの関数を
+  // 1 度呼んで filterOc / filterText から導出する。
+  function updateFilterReset(){
+    var on = !!filterText;
+    for (var k in filterOc) if (!filterOc[k]) on = true;
+    $("btn-freset").classList.toggle("off", !on);
+  }
+  // outcome トグルの選択規則 (FR-D4 ⑧)。3 つの分岐はどれも「1 種類だけ見たい」を
+  // 最短手数にするためにある:
+  //   (a) 全 ON でクリック  → その候補だけ ON (ワンクリック単独絞り込み)
+  //   (b) 単独選択で当の候補をクリック → 全 ON へ戻す (絞りの解除が同じボタンで完結する)
+  //   (c) それ以外          → 従来どおり個別トグル
+  // 素朴な個別トグルだけだと (a) が「クリックした候補が消える」= 意図と逆に働き、目的の
+  // 1 種類に絞るのに「候補数 − 1」回のクリックを要求する。
+  var focBtns = Array.prototype.slice.call(document.querySelectorAll(".foc"));
+  function setFoc(btn, on){
+    filterOc[btn.dataset.oc] = on;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  // 全 ON の間だけ群へ目印を付ける。プレビュー (shared/filter-chips.css) の発動条件が
+  // これで、DOM とフィルター状態の二重管理にしないよう**必ずここから導出する**。
+  function syncFocGroup(){
+    var allOn = focBtns.every(function(b){ return filterOc[b.dataset.oc]; });
+    $("fbar").toggleAttribute("data-all-on", allOn);
+  }
+  // 押した直後のチップに .held を付ける。**その上に居る間はプレビューを出さない**ための印で、
+  // 規則 (b) で全 ON へ戻した瞬間に「たった今 ON にした候補が沈んで見える」のを避ける
+  // (詳細は shared/filter-chips.css)。ポインタ / フォーカスが離れたら消す。
+  function holdPreview(btn){
+    focBtns.forEach(function(b){ b.classList.toggle("held", b === btn); });
+    var clear = function(){ btn.classList.remove("held"); };
+    btn.addEventListener("mouseleave", clear, { once:true });
+    btn.addEventListener("blur", clear, { once:true });
+  }
+  focBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var on = function(b){ return filterOc[b.dataset.oc]; };
+      var allOn = focBtns.every(on);
+      var soloSelf = on(btn) && focBtns.filter(on).length === 1;
+      if (allOn || soloSelf){
+        focBtns.forEach(function(b){ setFoc(b, allOn ? b === btn : true); });
+      } else {
+        setFoc(btn, !on(btn));
+      }
+      syncFocGroup();
+      holdPreview(btn);
+      applyAllFilters();
+      updateFilterReset();
+    });
+  });
+  $("f-text").addEventListener("input", function(){
+    filterText = this.value.trim().toLowerCase();
+    applyAllFilters();
+    updateFilterReset();
+  });
+  $("btn-freset").addEventListener("click", function(){
+    filterText = "";
+    $("f-text").value = "";
+    focBtns.forEach(function(btn){ setFoc(btn, true); });
+    syncFocGroup();
+    applyAllFilters();
+    updateFilterReset();
+  });
+  // 起動時の目印もマークアップに焼かず、ここで 1 度導出する (初期状態は全 ON)。
+  syncFocGroup();
+
+  // ---- 相互ナビ (FR-D2) ----
+  // 画面切り替えタブ。同一オリジンの /report (接続ログレポートのサーバ配信) へ token を
+  // 引き継いで遷移する。token 不在ではタブごと hidden のまま (押すと 403 になる死にリンクを
+  // 出さない)。/report はテンプレートだけを即返し、重いデータは遷移後にレポート側が
+  // /report/data から取るので、クリックから遷移までは待たされない。
+  if (token){
+    $("tab-report").href = "/report?token=" + encodeURIComponent(token);
+    $("vtabs").hidden = false;
+  }
+
+  // ---- 起動 ----
+  updateFilterReset();
+  if (!token){
+    setBeacon("off");
+    showConnBanner(frag([
+      "URL に token がありません。トレイの「ライブトラフィック」から開いてください。"
+    ]));
+  } else {
+    // 初回接続も結果待ちを SYNCING で示す (静的マークアップの初期値と同じ。daemon 停止中に
+    // 開いたとき LIVE を経由せず SYNCING → OFFLINE と自然に落ちる)。
+    setBeacon("sync");
+    connect();
+  }
+
+  // uptime とアクティブ接続の経過時間を 1 秒間隔で進める。PAUSE 中は表示を凍結する
+  // (データ受信も止まっているため、経過時間だけ進めると鮮度を誤認させる)。
+  setInterval(function(){
+    if (paused) return;
+    if (sinceMs > 0 && connected) $("m-uptime").textContent = fmtUptime(Date.now() - sinceMs);
+    // 転送速度の刻み (FR-D4 ④)。アクティブ接続の有無に関わらず毎秒サンプルする: 接続が
+    // 終わっても窓が空になるまで刻み続けないと 0 へ落ちない。DOM 書き換えは 2 セルの
+    // textContent だけなので、描画フラッシュ (構造変更) を通さずここで直接行う (uptime と同じ)。
+    sampleXferRate();
+    // stats (1 Hz) が直近にレンダ済みなら経過時間の刻みは不要 (二重駆動でレンダを毎秒 2 回
+    // にしない)。stats が止まっている間 (アイドル/切断) はこの interval が刻みを引き継ぐ。
+    if (activeConns.size > 0 && Date.now() - lastConnsRenderMs >= 900) renderConns();
+  }, 1000);
+})();
+</script>
+</body>
+</html>

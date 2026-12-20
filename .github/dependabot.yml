@@ -1,0 +1,13 @@
+# 外部 Action を commit SHA で固定しているため、その更新を自動 PR 化して維持コストを相殺する。
+# あわせて Cargo 依存も監視する。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly

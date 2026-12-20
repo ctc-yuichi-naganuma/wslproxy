@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>接続ログレポート — wslproxy</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<!-- ==== 2 画面共有の CSS 部品 (ADR-0016) ====================================
+     このページの外観は **ライブトラフィック (templates/live_traffic.html) を基準**にする。
+     2 画面を行き来しても同じデザイン言語で読めるよう、ダークトーン・信号色・階層色・
+     ブランド色を共有する。共有する面は shared/ に 1 箇所だけ置き、ここでは参照する。
+     build.rs がビルド時に <style> へインライン展開するので、配信・エクスポートされる HTML は
+     外部参照ゼロ (CSP/オフライン)。このファイルを file:// で直接開いたときは相対パスでそのまま
+     読まれるので、外観の目視は従来どおりできる。
+     ページ側の <style> より前に置き、共有部品が基底・ページ側が上書きの順にする。 -->
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/vtabs.css">
+<link rel="stylesheet" href="shared/filter-chips.css">
+<!-- 量の表記と検索ヒットの走査は 2 画面共有。build.rs がインライン <script> へ
+     展開するので配信物は外部参照ゼロ。ページ側スクリプトより前に置くこと。 -->
+<script src="shared/format.js"></script>
+<script src="shared/highlight.js"></script>
+<style>
+  /* 共有トークンは shared/tokens.css。ここに置くのはこのページでしか使わないものだけ。 */
+  :root{
+    /* unknown (灰) は重大度の階段の外の残余。live の .m-unknown が使う灰 (--ink3) を、
+       チャートの塗り (棒・ドーナツ弧・凡例) にも使えるよう別名で持つ。 */
+    --unknown:var(--ink3);
+    /* method 色は live_traffic の .m-* と同義。フィルタトグルと method ミニ棒で共有する。 */
+    --m-connect:var(--brand2); --m-http:var(--dl); --m-socks5:#7fd8c6; --m-unknown:var(--ink3);
+  }
+  *{box-sizing:border-box}
+  /* ダークページ宣言。ブラウザがネイティブ UI (ページ縦スクロールバー・日付ピッカー・
+     select のドロップダウン等) をダークで描く (live_traffic と同じ)。 */
+  /* scrollbar-gutter:stable でページ縦スクロールバー分の溝を常時予約する。初期表示 (データ描画前) は
+     ページが縦スクロール不要で、レコード描画後に古典スクロールバー (Windows Chromium/WebView2 ≈17px)
+     が現れる。中央寄せ (.wrap max-width:1380px/margin auto) のため実効幅が縮み、コンテンツ全体が
+     左へずれて見える。溝を常時確保すれば描画前後で幅が変わらない。 */
+  html{color-scheme:dark;scrollbar-gutter:stable}
+  html,body{margin:0;padding:0}
+  /* 地は暗色 + 紫/緑の radial glow 2 枚 (live_traffic と同じ管制室トーン)。 */
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.5;
+    background-image:radial-gradient(1100px 420px at 18% -12%, rgba(146,85,251,.16), transparent 60%),
+                     radial-gradient(900px 380px at 95% -18%, rgba(61,220,151,.05), transparent 55%);
+    background-repeat:no-repeat;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:var(--brand2)}
+  /* 左右ガター 20px・max-width 1380px は live_traffic (.hd / .wrap) と同値。2 ページを並べた
+     ときにヘッダーの内容 (アイコン・表題) の左端と本文の左右端が一致する。 */
+  .wrap{max-width:1380px;margin:0 auto;padding:0 20px 64px}
+
+  /* header */
+  /* ブランド帯は live_traffic と同じ「ガラス調」: ブランド紫を低アルファで重ねた半透明
+     グラデーション (下地の暗色と body の radial glow が透ける) + 下辺の境界線 + 影。
+     不透明のベタ塗りにはしない (2 画面で帯の質感が変わる)。 */
+  header{background:linear-gradient(120deg,rgba(83,28,191,.30) 0%,rgba(124,58,237,.20) 55%,rgba(146,85,251,.14) 100%);
+    border-bottom:1px solid rgba(146,85,251,.22);box-shadow:0 8px 24px rgba(20,8,50,.25)}
+  /* brand は最も背が高く、対称パディング (14px) で上下中央に来る。メタ (ログ情報) は flex-end で
+     brand の箱の底 = 表題「接続ログレポート」の下辺に揃える。パディングは live_traffic (.hd) と
+     同値にして、2 ページを並べたときにヘッダー帯の高さと下辺も一致させる。 */
+  .hd{max-width:1380px;margin:0 auto;padding:14px 20px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .hd .brand{display:flex;align-items:center;gap:12px}
+  /* アイコンは後光 (halo) 付き: 白の縁ぼかし + ブランド紫のオーラを重ねる (live_traffic と同じ)。
+     1px の硬い枠はリサイズ時のサブピクセル丸めで辺ごとに線幅が揺らぐため使わず、にじませた
+     レイヤー (drop-shadow) で包む。拡散エッジなので原理的に揺らがない。 */
+  /* アイコンのぼかし (drop-shadow ~3px) が左へはみ出し、box は KPI ペイン左端に揃っていても
+     glow がペインより外に見える。ぼかし分 (3px) だけ右へ寄せ、glow の左端をペイン左端に合わせる
+     (右のメタも同じ 3px 左へ寄せて左右対称にする, .hd .meta)。 */
+  .hd .logobox{display:flex;margin-left:3px}
+  /* 角丸 8px・32px 固定は live_traffic と同値 (64×64 の PNG を 2:1 の整数縮小で描く)。 */
+  .hd .logo{width:32px;height:32px;border-radius:8px;display:block;
+    filter:drop-shadow(0 0 1.5px rgba(255,255,255,.75)) drop-shadow(0 0 6px rgba(177,140,255,.8))
+           drop-shadow(0 0 16px rgba(146,85,251,.55))}
+  /* WSLPROXY (source/generated と同じ淡色) を表題の上に小さく添え、2 行を上下中央に */
+  /* margin-left はアイコンとの「見た目の」間隔をライブトラフィックと揃えるための補正 (実測)。
+     要素間の gap はどちらも 12px だが、表題の先頭字の左サイドベアリングが違うため、素のままだと
+     字面がアイコンへ近づいて見える。こちらの「接」は 0.25px、ライブの「ラ」は h1 の palt 適用後で
+     1.13px (palt は漢字の字送り・ベアリングを変えないため「接」側は不変)。差は 1px。
+     表題の 1 文字目を変える / どちらかの palt を外すとベアリングも変わるので、その際は測り直す。
+     h1 の実寸を 16px→17px (live と同値) にしても「接」のベアリングは 0.27px で差は 1px のまま。 */
+  .hd .titles{display:flex;flex-direction:column;justify-content:center;margin-left:1px}
+  /* 字送り .34em / --brand2 / 600 は live_traffic (.titles .eyebrow) と同値。text-indent は
+     置かない: live 側の 1px は表題「ラ」の左ベアリング補正で、こちらの「接」には不要 (実測差
+     0.1px 未満)。 */
+  .hd .eyebrow{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.34em;color:var(--brand2);line-height:1.5}
+  /* palt はライブトラフィックの表題 (.titles h1) と同じ意図: 全角カナが字面によらず 1em ボディに
+     載って字間が空いて見えるのを、字ごとの最適量で詰める。この表題は漢字 + カナの混植で、実測でも
+     「接」は不変・「ロ」は 1.000em→0.976em と、詰まるのはカナ側だけ (表題全体で 6.5% 圧縮)。
+     letter-spacing は palt の詰めを一律に戻すため置かない (ライブ側と同じ理由)。 */
+  .hd h1{font-size:17px;font-weight:650;margin:0;font-feature-settings:"palt" 1;line-height:1.2}
+  /* 右クラスタ: メタ帯 + EXPORT。live_traffic の .hright (Listen/State/Uptime + CLEAR)
+     と同じ位置づけで、.hd の align-items:flex-end により箱の底は表題の下辺に揃う。
+     min-width:0 が要点 — 中のメタ帯を「行内で唯一の縮む担当」にし、条件付きセルが増えても
+     .hd の折り返し状態がデータ到着で変わらない (ヘッダの垂直不変を flex 縮小で構造保証)。 */
+  .hright{display:flex;align-items:flex-end;gap:16px;margin-left:auto;flex:1 1 0;
+    min-width:0;justify-content:flex-end}
+  /* メタ帯 (ヘッダ右クラスタ。uptime 方式)。
+     「小ラベル (上) ＋値 (下)」の縦 2 段セルを横並びにし、冗長な内訳は値に出さず title (ホバー)
+     へ退避する (組み立て JS 側)。**折り返さず外形高を固定**: 条件付きセル (世代 / generated /
+     期間 / skipped 等) の増減は帯内の横方向にのみ現れ、ヘッダの寸法を動かさない (AC-D6)。
+     溢れは行内の横スクロールに逃がし、height はスクロールバーの出現分まで含めて予約する
+     (auto だとスクロールバーが要る幅でだけ帯が太る)。セルは align-items:flex-start で帯の
+     上端に固定 — スクロールバーは下端の余白に現れるだけで、出現してもセルが動かない。
+     **セルの組版は live_traffic の .hmeta と同値にする** (フォントサイズ・
+     行間・字間・gap が違うと 2 画面で縦位置が揃って見えない。:root トークンと同じ手動同期
+     原則で、live 側 (.hmeta .mi / .k / .v) を変えたらここも揃える)。
+     **下 14px (= .hd の下 padding と同値) のスクロールバー予約帯は負 margin でヘッダの
+     padding へ重ねる**: セル本体の下辺が .hd の flex-end 基準線 = 表題の下辺に揃い、live の
+     Listen/State/Uptime と同じ縦位置になる。height はセル組版の定数から導出する:
+     k (9.5px × 1.4 = 13.3) + v (13px × 1.4 = 18.2) + 予約 14 = 45.5px (glyph 実寸ではなく
+     CSS の used line-height なので決定論)。
+     予約 14px が足りるかは headless で実測済み: `scrollbar-width:thin` のスクロールバーは
+     9.5px で、セル実高 31.48px に対し内容領域 36px = **4.52px の余裕**。帯が横溢れしても
+     (最大 9 セル = 自然幅 1093px) 縦は動かない。 */
+  .metastrip{display:flex;gap:0 26px;align-items:flex-start;flex-wrap:nowrap;overflow-x:auto;
+    height:45.5px;box-sizing:border-box;margin:0 0 -14px;min-width:0;flex:0 1 auto;scrollbar-width:thin}
+  .metastrip .mi{display:flex;flex-direction:column;line-height:1.4;white-space:nowrap}
+  .metastrip .mi .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+  .metastrip .mi .v{font-family:var(--mono);font-size:13px;color:var(--ink)}
+  /* 注意系 (skip/coerce) は琥珀、エラー系 (読込不可/未知版) は赤で他のセルから色分けする。
+     いずれも信号色トークン (rejected/error) をそのまま使い、帯の中に独自色を作らない。
+     階層 (ラベル→値) は色ではなく組版 (9.5px 全大文字 ↔ 12.5px) が担う。 */
+  .metastrip .mi.warn .v{color:var(--rejected)}
+  .metastrip .mi.err .k{color:var(--error)} .metastrip .mi.err .v{color:var(--error)}
+  /* 画面切り替えタブ (.vtabs / .vtab) は shared/vtabs.css。<head> の <link> で読み込む。 */
+  /* エクスポート (FR-D2)。live_traffic の .hbtn と同じ mono ゴーストの掛け金で、ヘッダ
+     右端に置く。サーバ配信 + token 有のときだけ JS が表示する (vtabs と同じ判定 = 初期ペイントで
+     確定するクロームで、ヘッダ不変と両立し以後変形しない)。データ内蔵 HTML (静的生成物・
+     エクスポート成果物自身) では hidden のまま = 再エクスポートの死に導線を出さない。 */
+  .hbtn{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;
+    color:var(--brand2);background:rgba(146,85,251,.12);border:1px solid rgba(146,85,251,.38);
+    border-radius:8px;padding:7px 14px;text-decoration:none;white-space:nowrap;text-align:center}
+  .hbtn:hover{background:rgba(146,85,251,.24);border-color:rgba(177,140,255,.65);color:#e6dbff}
+  .hbtn[hidden]{display:none}
+  a.hbtn:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
+
+  /* kpi */
+  /* KPI 行は 総接続数 / outcome 4 分割ペイン / ユニーク宛先 / 転送量 の 4 カード固定。
+     各カードの最小幅は「日付範囲 (総接続数)」「outcome 4 列」「↑x / ↓y (転送量)」が
+     1 行で収まる値に取り、改行を構造的に防ぐ。最小幅の合計 (約 1030px + 余白) を
+     下回る幅では横スクロールにせず段階的に組み替える:
+     ≤1120px = 小カード 3 枚を 1 段 + outcome ペインを全幅 (内部 4 列のまま)、
+     ≤680px  = 全カード縦積み + outcome 2×2。 */
+  .kpis{display:grid;grid-template-columns:minmax(215px,1.1fr) minmax(400px,2fr) minmax(130px,.7fr) minmax(250px,1.2fr);gap:12px;margin:20px 0}
+  /* カード地・罫・角丸 (12px) は live_traffic の .tile / .panel と同値。 */
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+  .kpi .k{font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+  .kpi .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px;font-family:var(--mono)}
+  /* 補足行 (日付範囲 / % / host) は 1 行固定。カード最小幅で収まる前提の安全弁に ellipsis。 */
+  .kpi .s{font-size:11px;color:var(--ink3);margin-top:2px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* outcome 4 値 (ok/closed/rejected/error) は 1 カード内 4 列。合算タイトルは付けず、
+     各セルが自分のラベルを持つ。狭幅は 2×2 (media query)。セル間は細い区切り線。 */
+  .kpi.kpi-outcomes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:14px}
+  .kpi.kpi-outcomes .oc+.oc{border-left:1px solid var(--line2);padding-left:14px}
+  @media(max-width:1120px){
+    /* 中間幅: 総接続数 / ユニーク宛先 / 転送量 を 1 段に、outcome ペインは全幅の 2 段目へ。 */
+    .kpis{grid-template-columns:minmax(215px,1.1fr) minmax(130px,.7fr) minmax(250px,1.2fr)}
+    .kpi.kpi-outcomes{grid-column:1 / -1;order:1}
+  }
+  @media(max-width:680px){
+    .kpis{grid-template-columns:1fr}
+    /* 縦積みでは DOM 順 (総接続数 → outcome → …) に戻す。 */
+    .kpi.kpi-outcomes{grid-column:auto;order:0;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+    /* 2×2 では 3 番目 (2 段目の先頭) の左区切りを外す。 */
+    .kpi.kpi-outcomes .oc:nth-child(3){border-left:0;padding-left:0}
+  }
+  .kpi .v.ok{color:var(--ok)} .kpi .v.closed{color:var(--closed)} .kpi .v.error{color:var(--error)} .kpi .v.rejected{color:var(--rejected)}
+  /* 転送量: 1 カードに ↑/↓ を横並び。数字は他カードと同 24px、単位/矢印 0.6em・"/" 0.7em。
+     カード最小幅 250px で最大 4 桁値 (1023 MB 級) の両方向も 1 行に収まるため折り返さない
+     (狭幅は .kpis が縦積みになりカードは全幅を得る)。 */
+  .kpi .v.xfer{display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;font-size:24px;column-gap:0;line-height:1.1;padding:5px 0}
+  .kpi .v.xfer .grp{display:inline-flex;align-items:baseline}
+  /* 方向色は grp にまとめ、矢印・数字・単位が同色を継承する */
+  .kpi .v.xfer .grp.up{color:var(--up)} .kpi .v.xfer .grp.dn{color:var(--dl)}
+  .kpi .v.xfer .byt{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+  .kpi .v.xfer .un{font-family:var(--mono);font-weight:600;font-size:.6em;margin-left:2px}
+  .kpi .v.xfer .ar{font-family:var(--sans);font-size:.6em;font-weight:700;line-height:1;margin-right:2px}
+  .kpi .v.xfer .sep{font-family:var(--sans);font-size:.7em;font-weight:300;color:var(--ink3);margin:0 4px}
+
+  /* filter bar */
+  .filters{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:20px;position:sticky;top:0;z-index:5}
+  .fgrp{display:flex;align-items:center;gap:8px}
+  /* ラベルは縮ませない・折り返さない (伸縮で潰れて「検/索」の縦組みになるのを防ぐ)。 */
+  .fgrp label{font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;flex:none}
+  /* 入力欄の高さは **30px に固定**する。フィルタバーは `position:sticky` なので、
+     固定されると合成レイヤへ昇格してレイヤ原点が整数へスナップされる (`.filters` のページ座標は
+     ヘッダー/KPI のフォントメトリクス由来で 209.78125 = 小数)。このとき、バー内の縦オフセットが
+     小数の要素だけ丸めが 1px 飛び、先頭へ戻してもズレが残る。オフセットは
+     `border 1 + padding-top 12 + (行の高さ − 要素の高さ)/2` なので、**行の高さ (= 最も高い要素
+     である入力欄) と要素の高さの差を偶数に保つ**必要がある。既定の高さはフォントメトリクス依存で
+     環境により偶奇が変わるため、入力欄側を 30px に、チップ側を 20px (下記 `.toggle button`) に
+     固定して差を 10 = 偶数にし、オフセットを整数 (18px) に確定させる。 */
+  .filters input[type=date],.filters input[type=search],.filters select{font-family:var(--sans);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;height:30px;background:var(--panel2);color:var(--ink)}
+  .filters input::placeholder{color:var(--ink3)}
+  .filters input:focus,.filters select:focus{border-color:rgba(146,85,251,.55);outline:none}
+  /* 検索とリセットを 1 ユニット (.search-reset) にまとめ、1 行に収まらないときは両者をセットで
+     次行へ折り返す (リセットはユニット内で margin-left:auto により右寄せ=常に右端に残る)。検索は
+     残り幅を埋め、input に usable な min-width を与えることで、収まらなくなった時点でユニットごと
+     折り返す (input が 0 幅へ潰れてラベルが縦組みになるのを防ぐ)。 */
+  .search-reset{display:flex;align-items:center;gap:14px;flex:1 1 auto}
+  .fgrp-search{flex:1 1 auto;min-width:0}
+  .fgrp-search input[type=search]{flex:1 1 auto;min-width:140px;width:auto}
+  /* トグルは live_traffic の .foc と同じ「枠付きゴーストのバッジ」型。ON は明細表の
+     バッジ (.badge) と同組版・同配色にして、**トグルとバッジの対応が色で読める**ようにする。
+     OFF は色を抜いたゴースト (押せる形は保つ)。旧セグメント型 (ベタ塗り + 白文字) は、ライブ側に
+     対応物が無く、塗り分けの意味もバッジと食い違っていたため廃止した。 */
+  .toggle{display:inline-flex;gap:6px}
+  /* 高さは line-height で 20px に確定させる (2 + 14 + 2 + 枠 2 = 20)。既定の `normal` はフォント
+     メトリクス依存で 19px にも 18px にもなり、そのままだと入力欄 (30px) との差が奇数になって
+     sticky 昇格でチップだけ 1px 飛ぶ (上の `.filters input` のコメント参照)。
+     live の `.foc` は同組版の対なので同じ 20px へ揃える (片方を変えたら必ずもう片方も直す)。
+     明細の `.badge` (行の基準高さを担うので自然な高さのまま = 約 19.75px) との差は 0.25px で、
+     固定前 (約 0.75px) より縮む。トグル=バッジの対応 (組版・配色・min-width 66px) は不変。 */
+  .toggle button{font-family:var(--mono);font-size:10.5px;font-weight:650;letter-spacing:.06em;
+    text-transform:uppercase;min-width:66px;text-align:center;border:1px solid var(--line);
+    border-radius:5px;padding:2px 8px;line-height:14px;background:var(--panel2);color:var(--ink3);cursor:pointer}
+  /* ホバー / フォーカスの反応と単独絞り込みのプレビューは shared/filter-chips.css。 */
+  .toggle button.on[data-k=ok]{color:var(--ok);border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
+  .toggle button.on[data-k=closed]{color:var(--closed);border-color:rgba(63,198,212,.4);background:rgba(63,198,212,.08)}
+  .toggle button.on[data-k=rejected]{color:var(--rejected);border-color:rgba(255,180,84,.45);background:rgba(255,180,84,.1)}
+  .toggle button.on[data-k=error]{color:var(--error);border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.1)}
+  /* unknown は信号色を持たない灰のまま、他トグルと同じ式 (文字=トークン色 + rgba の枠/地) で
+     ON を一段持ち上げる (rgba の基色は --ink2 = #a099c2)。OFF (--panel2 地 + --line 枠 +
+     --ink3 文字) と枠・地の両方で区別する — 文字の ink3→ink2 だけでは ON/OFF が読めない。
+     バッジ (.badge.unknown) と同値を保つこと (トグル=バッジ対応の不変条件)。 */
+  .toggle button.on[data-k=unknown]{color:var(--ink2);border-color:rgba(160,153,194,.45);background:rgba(160,153,194,.1)}
+  /* method トグルは live_traffic の method 色 (.m-*) を流用する。 */
+  .toggle button.on[data-m=CONNECT]{color:var(--m-connect);border-color:rgba(177,140,255,.4);background:rgba(177,140,255,.08)}
+  .toggle button.on[data-m=HTTP]{color:var(--m-http);border-color:rgba(111,183,255,.4);background:rgba(111,183,255,.08)}
+  .toggle button.on[data-m=SOCKS5]{color:var(--m-socks5);border-color:rgba(127,216,198,.4);background:rgba(127,216,198,.08)}
+  .toggle button.on[data-m=UNKNOWN]{color:var(--ink2);border-color:rgba(160,153,194,.45);background:rgba(160,153,194,.1)}
+  /* リセットは live_traffic の .freset と同組版。中立のゴースト配色 (トグルの ON 色と競合させない)。
+     レポートでは常時表示する (ライブと違いフィルタの既定=全件表示が期間で変わりうるため)。 */
+  .btn-reset{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:650;letter-spacing:.08em;
+    color:var(--ink2);background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+    padding:3px 10px;cursor:pointer;white-space:nowrap}
+  .btn-reset:hover{border-color:var(--ink3);color:var(--ink)}
+  /* 狭幅ではバッジの最小幅 (66px = 明細表のバッジと同寸) を外して内容幅にする (live の 1250px
+     分岐と同じ考え方)。outcome は 5 ボタンで最も横に長いので、ここが折り返しの下限を握る。
+     同詳細度のため、必ず上の `.toggle button` より後ろに置くこと。 */
+  @media(max-width:1250px){
+    .toggle button{min-width:0}
+  }
+  @media(max-width:680px){
+    .toggle button{padding:2px 6px;letter-spacing:.04em}
+  }
+
+  /* grid + cards */
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+  .card h2{font-size:12px;font-weight:600;margin:0 0 14px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+  .card h2 .n{margin-left:auto;font-family:var(--mono);color:var(--ink3);font-weight:400;text-transform:none;letter-spacing:0}
+  .col-12{grid-column:span 12}.col-8{grid-column:span 8}.col-6{grid-column:span 6}.col-4{grid-column:span 4}.col-3{grid-column:span 3}
+  @media(max-width:900px){.col-8,.col-6,.col-4,.col-3{grid-column:span 12}}
+
+  /* charts */
+  svg{display:block;width:100%;overflow:visible}
+  .axis{font-size:10px;fill:var(--ink3);font-family:var(--mono)}
+  /* ダーク地では --line2 (パネル地との対比 1.10) は「ほぼ見えない仕切り」用の値で、目盛線には
+     弱すぎる。構造として読ませたい線 (目盛・棒の下地・ヒートマップの 0 件セル) は --line を使う。 */
+  .gridline{stroke:var(--line);stroke-width:1}
+  .bar-ok{fill:var(--ok)} .bar-closed{fill:var(--closed)} .bar-error{fill:var(--error)} .bar-rejected{fill:var(--rejected)} .bar-unknown{fill:var(--unknown)}
+  .bar:hover{opacity:.82;cursor:default}
+
+  /* legend */
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--ink2);margin-top:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px}
+
+  /* heatmap */
+  .heat{display:grid;grid-template-columns:auto repeat(24,1fr);gap:2px;font-family:var(--mono);font-size:9px}
+  .heat .hh{color:var(--ink3);text-align:center}
+  .heat .hd2{color:var(--ink2);padding-right:6px;text-align:right;line-height:13px}
+  /* 0 件セルは地 (--line)。件数のあるセルは JS が background-image でブランド紫のティントを
+     この地の**上に**重ねる (renderHeat)。地は class 側に残すので、塗りの濃さ 0 付近でも
+     セルの存在が読める。 */
+  .heat .cell{height:13px;border-radius:2px;background:var(--line)}
+
+  /* domain rows */
+  .domains{display:flex;flex-direction:column;gap:1px}
+  /* 宛先名は上段に独立、棒グラフと件数/転送量は 2 段目で中央揃え (Y 軸を一致させる) */
+  .drow{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;row-gap:1px;padding:2px 6px;border-radius:6px;cursor:pointer}
+  .drow .dname{grid-column:1 / -1;min-width:0;line-height:1.25}
+  .drow:hover{background:var(--panel2)}
+  .dmore-wrap{display:flex;gap:8px;margin-top:7px}
+  .dmore{flex:1;padding:7px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--brand2);cursor:pointer;border:1px dashed var(--line);border-radius:6px}
+  .dmore:hover{background:rgba(146,85,251,.10);border-color:var(--brand)}
+  .drow.sel{background:rgba(146,85,251,.12);outline:1px solid var(--brand)}
+  .dname{font-family:var(--mono);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dbarwrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;display:flex}
+  .dbarwrap span{height:100%}
+  .dcount{font-family:var(--mono);font-size:11px;color:var(--ink2);white-space:nowrap;text-align:right}
+  .dcount .up{color:var(--up)} .dcount .dn{color:var(--dl)} /* 転送量の方向色を KPI と統一 */
+
+  /* donut */
+  .card-chart{display:flex;flex-direction:column}
+  .card-chart .donut-wrap,.card-chart #methodMini{flex:1}
+  /* 狭幅で凡例 (ラベル+件数+比率) が円の横に収まらないと溢れるため、flex-wrap で凡例を円の下へ
+     回り込ませ全幅を使う (flex-basis/min-width 140px が回り込み閾値)。広幅は従来どおり横並び。
+     円の各セグメントは <title> で「ok · 203 (80.6%)」をホバー表示する (renderDonut)。 */
+  .donut-wrap{display:flex;align-items:center;justify-content:center;gap:10px 12px;flex-wrap:wrap}
+  .donut-wrap>#chDonut{flex:0 0 auto}
+  .donut-legend{display:flex;flex-direction:column;gap:9px;font-family:var(--mono);font-size:12px;flex:1 1 120px;min-width:120px}
+  .donut-legend .li{display:flex;align-items:center;gap:6px}
+  .donut-legend .li b{font-weight:600} .donut-legend .li .pc{margin-left:auto;color:var(--ink3);padding-left:6px}
+  .donut-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:0 0 auto}
+  #chDonut circle:hover{opacity:.82}
+  /* 中心の合計/単位。インラインの font/fill を持たせずクラスへ寄せる (テーマ変更の漏れ防止)。 */
+  .donut-c{font:600 20px var(--mono);fill:var(--ink)}
+  .donut-s{font:11px var(--mono);fill:var(--ink3)}
+  #methodMini{display:flex;flex-direction:column;justify-content:flex-start;gap:7px;padding-top:6px}
+  /* method ミニ棒。旧実装は行スタイルが全てインライン記述でテーマ変更の漏れ点だったのでクラス化し、
+     棒の色は live_traffic の method 色 (.m-*) と揃える (フィルタトグルの ON 色とも一致する)。 */
+  .mrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px}
+  .mrow .mk{width:64px;color:var(--ink2)}
+  .mrow .mbar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+  .mrow .mbar span{display:block;height:100%}
+  .mrow .mv{width:58px;text-align:right}
+  .m-CONNECT{background:var(--m-connect)} .m-HTTP{background:var(--m-http)}
+  .m-SOCKS5{background:var(--m-socks5)} .m-UNKNOWN{background:var(--m-unknown)}
+
+  /* table */
+  .tbar{display:flex;gap:14px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .tbar .sp{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+  /* 1 ページ表示件数。フィルタバーの入力欄と同じ組版にする (旧実装はブラウザ既定のままで、
+     ライトテーマ前提の見た目がダーク地に残っていた)。 */
+  .tbar select{font-family:var(--sans);font-size:12px;border:1px solid var(--line);border-radius:8px;
+    padding:5px 8px;height:30px;background:var(--panel2);color:var(--ink)}
+  .tbar select:focus{border-color:rgba(146,85,251,.55);outline:none}
+  .pager{margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+  .pager #pgInfo{min-width:200px;text-align:center}
+  .pager button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:4px 11px;font-size:11.5px;cursor:pointer;color:var(--ink2);font-family:var(--sans)}
+  .pager button:hover:not(:disabled){border-color:var(--ink3);color:var(--ink)}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .tscroll{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:560px}
+  /* 明細は .tscroll 内でスクロールする唯一の箱。Windows の Chromium/WebView2 は既定でライト調の
+     スクロールバーを描き暗いパネルから浮くため、live_traffic (.feedwrap) と同じ方式で配色する。
+     標準プロパティ (Firefox / 新しめ Chromium) と WebKit 擬似要素の両方を置く。 */
+  .tscroll{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .tscroll::-webkit-scrollbar{width:10px;height:10px}
+  .tscroll::-webkit-scrollbar-track{background:transparent}
+  .tscroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid var(--panel)}
+  .tscroll::-webkit-scrollbar-thumb:hover{background:var(--ink3)}
+  table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+  /* 列見出しは live_traffic の thead と同組版 (9.5px / .16em / 全大文字 / --ink3 / パネル地)。
+     和文の見出し (時刻) は uppercase の影響を受けない。 */
+  thead th{position:sticky;top:0;background:var(--panel);color:var(--ink3);text-align:left;padding:7px 10px;
+    border-bottom:1px solid var(--line);font-weight:600;font-size:9.5px;letter-spacing:.16em;
+    text-transform:uppercase;cursor:pointer;user-select:none}
+  thead th:hover{color:var(--ink)}
+  thead th .ar{color:var(--brand2)}
+  tbody td{padding:6px 10px;border-bottom:1px solid var(--line2);color:var(--ink)}
+  tbody tr:hover{background:var(--panel2)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  td.dest{max-width:280px;overflow:hidden;text-overflow:ellipsis}
+  /* ua / src (接続元プロセス) は同種の補助メタデータとして同じ淡色・省略表示に揃える */
+  td.ua,td.src{max-width:200px;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+  td.err{max-width:240px;overflow:hidden;text-overflow:ellipsis;color:var(--error)}
+  /* バッジは live_traffic と同じ「枠付きゴースト」(文字=トークン色 + rgba の枠/地)。淡背景 +
+     濃文字の塗りピルは暗い地では読めないので使わない。min-width 66px はフィルタトグルと同寸。 */
+  .badge{display:inline-block;min-width:66px;text-align:center;border-radius:5px;padding:1px 8px;font-size:10.5px;
+    font-weight:650;letter-spacing:.06em;text-transform:uppercase;border:1px solid}
+  .badge.ok{color:var(--ok);border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
+  .badge.closed{color:var(--closed);border-color:rgba(63,198,212,.4);background:rgba(63,198,212,.08)}
+  .badge.rejected{color:var(--rejected);border-color:rgba(255,180,84,.45);background:rgba(255,180,84,.1)}
+  .badge.error{color:var(--error);border-color:rgba(255,107,122,.45);background:rgba(255,107,122,.1)}
+  .badge.unknown{color:var(--ink2);border-color:rgba(160,153,194,.45);background:rgba(160,153,194,.1)} /* フィルタトグルの ON (data-k=unknown) と同値を保つ */
+  .mut{color:var(--ink3)}
+  /* 検索ヒット箇所 (FR-R3)。live_traffic と同じ mark + --hit 方式。
+     **地は不透明**にして行ホバー (--panel2) の上でも見えを変えない。文字は一次階層 (--ink) へ
+     上げる: ua / src 列の地は二次階層 (--ink2) なので、一致箇所だけ明度が上がることが
+     地色の変化と重なって二重に読める。
+     **文字送りを変えない**: 左右の padding は同値の負の margin で相殺する。dest / ua / src /
+     error は省略表示 (text-overflow) なので、ハイライトの有無で送りが変わると省略位置 (…) が
+     動いてしまう。 */
+  mark{background:var(--hit);color:var(--ink);border-radius:2px;padding:0 1px;margin:0 -1px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+  /* キーボード操作の可視化。ダーク地ではブラウザ既定のフォーカスリングが沈むため、
+     live_traffic (.beacon:focus-visible) と同方式の白半透明リングを置く。
+     **対象はボタン系・見出し・行だけに限る**。`:focus-visible` は仕様上「テキスト
+     入力を受け付けるコントロール」ではマウスクリックでも常にマッチするため、テキスト欄・日付欄・
+     件数 select へ付けると、クリックしただけで紫枠 (`:focus`) と白リングが二重に出る。これらの
+     欄は `:focus` の紫枠 (下記 .filters / .tbar の規則) がマウス・キーボードの双方で出るので、
+     白リングを外してもフォーカス指標は失われない。live_traffic 側もテキスト欄には紫枠しか
+     与えていない (`:483`) ので、基準への追従にもなる。 */
+  .toggle button:focus-visible,.btn-reset:focus-visible,.pager button:focus-visible,
+  thead th:focus-visible,.drow:focus-visible,.dmore:focus-visible{
+    outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
+
+  .note{font-size:11px;color:var(--ink3);font-family:var(--mono);margin:14px 0 0}
+  #loading{padding:80px 20px;text-align:center;color:var(--ink2)}
+  /* ==== プレースホルダ (サーバ配信 = データ後追いのときだけ出る) ==================
+     データ (`/report/data`) は世代横断読込 + gzip で数秒かかるので、その間 **最終レイアウトの
+     まま**中身だけを箱で埋めておく (中央のテキスト 1 行から完成形へ飛ばない)。
+     動かすのは opacity だけ: 明滅は数秒間ずっと走るため、background-position や box-shadow の
+     連続補間だと非合成プロパティの再ペイントを毎フレーム強制する (ライブトラフィックで実測した
+     恒久コストと同じ轍)。opacity なら合成のみで完結する。 */
+  .sk{display:block;background:var(--line);border-radius:6px;animation:skpulse 1.8s ease-in-out infinite}
+  @keyframes skpulse{0%,100%{opacity:.5}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.sk{animation:none;opacity:.7}}
+  /* KPI は**実物と同じ markup** (renderKpis を 0 件で呼ぶ) を出し、CSS で文字を伏せて箱にする。
+     独自のダミー markup を組むと行の高さが実物と一致せず、データ到着でカードの背が変わって
+     レイアウトが跳ねる (実測: 独自 markup では KPI 帯だけで 171px ずれた)。文字が入ったままなら
+     行ボックスの寸法は実物と同一になる。
+     帯は**要素の地ではなく `::after` で描く**: 地を敷くと帯がカード幅いっぱいに伸び、KPI の
+     カード幅が列ごとに違う (`.kpis` の grid は minmax) ため帯の長さが揃わず不格好になる。
+     絶対配置の `::after` ならレイアウトに関与しないので行の高さは実物のままで、幅は行の種類
+     (ラベル / 数値 / 補足) ごとに固定でき、カード幅に依らず**全カードで帯の長さが揃う**。 */
+  #app.skel .kpi .k,#app.skel .kpi .v,#app.skel .kpi .s{color:transparent;position:relative}
+  #app.skel .kpi .k::after,#app.skel .kpi .v::after,#app.skel .kpi .s::after{
+    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    background:var(--line);border-radius:6px;animation:skpulse 1.8s ease-in-out infinite}
+  #app.skel .kpi .k::after{width:56px;height:10px}
+  #app.skel .kpi .v::after{width:88px;height:20px}
+  #app.skel .kpi .s::after{width:64px;height:10px}
+  #app.skel .kpi .v.xfer *{color:transparent}
+  /* メタ行も同じ扱い (伏せ字の付け外しは fill 側の className 差し替えと
+     揃えるため専用クラスにする)。こちらは値のダミー文字列の幅で帯の長さが決まる (実物のメタも
+     項目ごとに長さが違うので揃える必要がない)。 */
+  #hmeta.sk-meta .k,#hmeta.sk-meta .v{color:transparent;background:var(--line);border-radius:6px;
+    animation:skpulse 1.8s ease-in-out infinite}
+  /* 空の補助行 (総接続数の期間表示は 0 件では空文字) も実物と同じ 1 行分を占めさせる。 */
+  #app.skel .kpi .s:empty::before{content:"\00a0"}
+  /* 待機中は淡色化して「まだ使えない」ことを示す。操作の遮断そのものは `inert` (JS 側) が
+     担う — `pointer-events:none` はマウスしか止められず、Tab では触れてしまう。 */
+  #app.skel .filters,#app.skel .tbar{opacity:.55}
+  /* 上位宛先のプレースホルダ行 (実物と同じ .drow を文字だけ伏せて並べる)。 */
+  #app.skel .drow .dname,#app.skel .drow .dcount{color:transparent;background:var(--line);border-radius:6px;
+    animation:skpulse 1.8s ease-in-out infinite}
+  #app.skel .drow{cursor:default}
+  /* 明滅は `skpulse` を使うすべての箇所で止める (KPI の疑似要素・メタ行・宛先行・`.sk`)。
+     どれか 1 つでも漏らすと、動きを減らす設定の利用者に明滅が残る。 */
+  @media (prefers-reduced-motion:reduce){
+    #app.skel .kpi .k::after,#app.skel .kpi .v::after,#app.skel .kpi .s::after,
+    #hmeta.sk-meta .k,#hmeta.sk-meta .v,
+    #app.skel .drow .dname,#app.skel .drow .dcount{animation:none;opacity:.7}}
+  /* 待機中であることを支援技術へ伝える読み上げ専用テキスト (視覚的には出さない)。 */
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap;border:0}
+  /* 待機スピナー: サーバ配信の生成待ちにスケルトンへ重ねる視覚インジケータ。回転は
+     transform の CSS アニメーション = compositor 完結で、メインスレッドが塞がる状況 (拡張の
+     ブロック等) でも回り続け「固まった」と誤認させない (合成専念の原則)。支援技術には
+     #loading (sr-only + role=status) が既に伝えるため aria-hidden の飾りとする。 */
+  #spin{position:fixed;top:176px;left:50%;transform:translateX(-50%);z-index:60;
+    display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;
+    background:rgba(20,16,33,.92);border:1px solid rgba(146,85,251,.38);color:var(--ink2);
+    font-size:12.5px;pointer-events:none;box-shadow:0 8px 24px rgba(20,8,50,.35)}
+  #spin[hidden]{display:none}
+  #spin .ring{width:16px;height:16px;border-radius:50%;flex:none;box-sizing:border-box;
+    border:2px solid rgba(146,85,251,.25);border-top-color:var(--brand2);
+    animation:spinring .8s linear infinite;will-change:transform}
+  @keyframes spinring{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){#spin .ring{animation:none}}
+  #err{display:none;padding:24px;margin:24px 0;border:1px solid rgba(255,107,122,.45);background:rgba(255,107,122,.09);color:var(--error);border-radius:12px;font-family:var(--mono);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="brand"><span class="logobox"><img class="logo" src="data:image/png;base64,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" alt="" width="32" height="32"></span><div class="titles"><span class="eyebrow">WSLPROXY</span><h1>接続ログレポート</h1></div></div>
+    <!-- 画面切り替えタブ (FR-D2 相互ナビ)。JS が token を引き継いだ href を組んで表示する
+         (静的生成物 = file:// では hidden のまま)。 -->
+    <nav class="vtabs" id="vtabs" aria-label="画面切り替え" hidden>
+      <a class="vtab" id="tab-live" href="#"
+        title="ライブトラフィックへ (今この瞬間の接続を見る)">LIVE</a>
+      <span class="vtab on" aria-current="page">REPORT</span>
+    </nav>
+    <!-- 右クラスタ: メタ帯 (uptime 方式で
+         領域予約 + 帯内横スクロールにより、データ到着でヘッダの寸法を変えない) + エクスポート
+         (サーバ配信 + token 有のときだけ JS が表示する = vtabs と同じ判定)。 -->
+    <div class="hright">
+      <div class="metastrip" id="hmeta"></div>
+      <a class="hbtn" id="exportBtn" href="#" hidden
+        title="全期間の自己完結 HTML をダウンロード (静的生成物と同一。ネットワーク遮断環境でも開ける)">EXPORT</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="err"></div>
+  <div id="loading">ログを展開・解析しています…</div>
+  <!-- 待機スピナー。showSkeleton で表示・endSkeleton (成功/失敗の両経路) で隠す。
+       データ内蔵の静的生成物はスケルトン経路を通らないため出ない。 -->
+  <div id="spin" hidden aria-hidden="true"><span class="ring"></span>レポートを生成しています…</div>
+  <div id="app" style="display:none">
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="filters">
+      <div class="fgrp"><label>期間</label>
+        <input type="date" id="fFrom"><span class="mut">–</span><input type="date" id="fTo">
+      </div>
+      <div class="fgrp"><label>結果</label>
+        <div class="toggle" id="fOutcome" data-fchips>
+          <button data-k="ok" class="on" aria-pressed="true" title="正常に中継できた接続 (両側 EOF・アイドルタイムアウト・graceful shutdown による終了を含む)。">ok</button>
+          <button data-k="closed" class="on" aria-pressed="true" title="CONNECT トンネル確立 (200 送信) 後に、相手側 (クライアント / 上流) の TCP reset・abort で終了した接続。中継自体は成立しており、正常系として扱う。">closed</button>
+          <button data-k="rejected" class="on" aria-pressed="true" title="ポリシーにより拒否した接続。許可外の接続元、内部レンジ/許可外ポートの宛先、同時接続数の上限超過、ボディサイズ超過。">rejected</button>
+          <button data-k="error" class="on" aria-pressed="true" title="中継に失敗した接続。DNS 解決失敗、上流への接続・送信失敗、中継中の転送失敗 (トンネル確立後の相手側 reset/abort は closed に分類)、または不正・非対応のリクエスト (HTTP/2・Upgrade・chunked ボディ・解析不能な行/ヘッダなど)。">error</button>
+          <button data-k="unknown" class="on" aria-pressed="true" title="通常は発生しない。ログの結果値が欠落・不正なレコードをまとめた区分。">unknown</button>
+        </div>
+      </div>
+      <div class="fgrp"><label>方式</label>
+        <div class="toggle" id="fMethod" data-fchips>
+          <button data-m="CONNECT" class="on" aria-pressed="true" title="HTTPS などのトンネル要求 (CONNECT メソッド)。クライアントと宛先の間に TCP トンネルを張り、通信をそのまま中継する。">CONNECT</button>
+          <button data-m="HTTP" class="on" aria-pressed="true" title="平文 HTTP のプロキシ要求 (GET/POST など)。上流へ転送しレスポンスを中継する。">HTTP</button>
+          <button data-m="SOCKS5" class="on" aria-pressed="true" title="SOCKS5 の CONNECT 要求。ALL_PROXY / SOCKS しか喋らないツールのトンネルを中継する。UA と HTTP ステータスは持たない (ua は - / status は null)。">SOCKS5</button>
+          <button data-m="UNKNOWN" class="on" aria-pressed="true" title="メソッドを判別する前に終わった接続。接続元フィルタ拒否、同時接続数の上限拒否、ヘッダ受信タイムアウト・サイズ超過・読取失敗、リクエスト行の解析失敗など。">UNKNOWN</button>
+        </div>
+      </div>
+      <div class="search-reset">
+        <div class="fgrp fgrp-search"><label>検索</label>
+          <input type="search" id="fSearch" placeholder="dest / ua / src / error 部分一致">
+        </div>
+        <button class="btn-reset" id="fReset">リセット</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card col-12"><h2>日次接続数 <span class="n" id="nDate"></span></h2><div id="chDate"></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>ok</span><span><i style="background:var(--closed)"></i>closed</span><span><i style="background:var(--rejected)"></i>rejected</span><span><i style="background:var(--error)"></i>error</span></div>
+      </div>
+
+      <div class="card col-6"><h2>時間帯別 (0–23時)</h2><div id="chHour"></div></div>
+      <div class="card col-6"><h2>曜日別</h2><div id="chWeek"></div></div>
+
+      <div class="card col-6"><h2>曜日 × 時間 ヒートマップ <span class="n">接続数</span></h2><div id="chHeat"></div></div>
+      <div class="card col-3 card-chart"><h2>outcome</h2>
+        <div class="donut-wrap"><div id="chDonut"></div><div class="donut-legend" id="donutLegend"></div></div>
+      </div>
+      <div class="card col-3 card-chart"><h2>method</h2>
+        <div id="methodMini"></div>
+      </div>
+
+      <div class="card col-12"><h2>上位宛先 <span class="n" id="nDom"></span></h2>
+        <div class="domains" id="chDomains"></div>
+      </div>
+
+      <div class="card col-12">
+        <h2>明細 <span class="n" id="nTable"></span></h2>
+        <div class="tbar">
+          <div class="fgrp"><label style="font-size:11px;color:var(--ink2)">1ページ表示</label>
+            <select id="tLimit"><option>50</option><option selected>200</option><option>500</option><option>1000</option></select>
+          </div>
+          <div class="pager">
+            <button id="pgPrev">‹ 前へ</button>
+            <span id="pgInfo"></span>
+            <button id="pgNext">次へ ›</button>
+          </div>
+        </div>
+        <div class="tscroll"><table id="tbl">
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 内蔵メタ + ログデータ (gzip→base64)。DOM テキストノードに置き JS リテラル化しない -->
+<script id="meta" type="application/json">__WSLPROXY_META_JSON__</script>
+<script id="logdata" type="text/plain">__WSLPROXY_LOGDATA__</script>
+
+<script>
+"use strict";
+// 並びは「正常 (ok/closed) → 意図した拒否 (rejected) → 意図しない失敗 (error)」の重大度順で、
+// 色も 緑 → 青緑 → 琥珀 → 赤 と単調に上がる。unknown (灰) は階段の外の残余なので末尾。
+// この配列が積み上げ棒の積み順・ドーナツの弧順・その凡例を支配する (KPI / トグル / 静的凡例 /
+// ドメイン別横棒はハードコードなので、変えるときは一緒に直すこと)。
+const OUTCOMES = ["ok","closed","rejected","error","unknown"]; // closed は正常系 (ok と同系色)
+const METHODS  = ["CONNECT","HTTP","SOCKS5","UNKNOWN"]; // schema.rs の ConnMethod と揃える (SOCKS5 は FR-P9)
+// SVG の stroke/fill・凡例スウォッチ・ドメイン棒はスタイルシートのクラスでは塗れない
+// (値ごとに動的生成するため) ので JS から色を与える。値は**書かずに CSS トークンから読む**:
+// 旧実装は :root と同じ色を第 2 のパレットとして二重定義しており、テーマ変更の漏れ点だった。
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = Object.fromEntries(OUTCOMES.map(k=>[k, cssVar("--"+k)]));
+// ヒートマップの塗り (renderHeat) 用に、ブランド色を "r,g,b" 形式で持つ。トークンは #rrggbb。
+const rgbOf = hex => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if(!m) return "146,85,251"; // トークンが読めない環境の退避値 (--brand の実値)
+  const n = parseInt(m[1],16);
+  return `${(n>>16)&255},${(n>>8)&255},${n&255}`;
+};
+const BRAND_RGB = rgbOf(cssVar("--brand"));
+// outcome 別カウンタの初期値 (OUTCOMES + total)。unknown は coerce バケツ。
+const zeroOutcomes = () => { const o={total:0}; for(const k of OUTCOMES) o[k]=0; return o; };
+const sumOutcomes = c => OUTCOMES.reduce((s,k)=>s+(c[k]||0),0);
+const WD_JP = ["日","月","火","水","木","金","土"];
+const WD_ORDER = [1,2,3,4,5,6,0]; // 月→日表示
+
+const $ = s => document.querySelector(s);
+// button 以外の押せる要素 (ソート可能な th / 宛先行 / さらに表示) をキーボードからも操作できる
+// ようにする。tabindex は生成側の HTML が持ち、ここは発火だけを担う。Space は
+// 既定のページスクロールを止める (押した要素が動くと押下点を見失う)。
+function onActivate(el, fn){
+  el.onclick = fn;
+  el.onkeydown = e => {
+    if(e.key!=="Enter" && e.key!==" ") return;
+    e.preventDefault();
+    fn();
+  };
+}
+
+// ---- 相互ナビ (FR-D2) ----
+// 画面切り替えタブ。サーバ配信 (live_traffic の GET /report) で開かれたときだけ、同じ token で
+// ライブトラフィック (同一オリジンの `/live`) へ戻るタブを出す。静的生成物 (file:// で開く) では
+// 遷移先 URL (token 込み) が存在しないためタブごと hidden のまま (死にリンクを出さない,
+// AC-D6)。データ読込の成否と独立に配線する (読込エラー画面からでもライブへ戻れる)。
+if(location.protocol === "http:" || location.protocol === "https:"){
+  const tok = new URLSearchParams(location.search).get("token");
+  if(tok){
+    $("#tab-live").href = "/live?token=" + encodeURIComponent(tok);
+    $("#vtabs").hidden = false;
+    // エクスポート (自己完結 HTML のダウンロード)。location.search を素通しするので、
+    // URL に since/until が付いていれば範囲つきエクスポートになる。その場合は tooltip を
+    // 差し替える — 範囲つき URL で「全期間」と言わない (静的 title は既定 = 全期間の文言)。
+    const expQ = new URLSearchParams(location.search);
+    if(expQ.has("since") || expQ.has("until")){
+      $("#exportBtn").title = "URL の期間指定 (since/until) を適用した自己完結 HTML をダウンロード (全期間ではありません)";
+    }
+    $("#exportBtn").href = "/report/export" + location.search;
+    $("#exportBtn").hidden = false;
+  }
+}
+// pad / fmtInt / fmtBytes / splitBytes / hms は shared/format.js。
+// 集計・表示はすべて閲覧端末のローカル時刻で行う。ログの保存値 (timestamp_ms = UTC epoch ms) は
+// 不変で、ここで Date の get* (getUTC* ではない) を使い表示・集計をローカル化する。ブラウザの
+// Date は OS の tzdata で DST・端末 TZ を吸収するため、ローカル offset 計算を自前で持たない。
+const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtTs = d => `${dateKey(d)} ${hms(d)}`;
+// その日時のローカル TZ ラベル。Intl で `JST` のような英字略称が取れればそれだけを返す (オフセット
+// 併記は冗長なので付けない)。略称が取れない環境 (ブラウザ依存で `GMT+9` 等の非英字になる) は数値
+// オフセット (例 `UTC+09:00`) に一本化する。getTimezoneOffset は東を負で返すので符号反転し、その
+// 瞬間の DST を反映する。
+const tzLabel = d => {
+  try{
+    const nm = new Intl.DateTimeFormat(undefined,{timeZoneName:"short"})
+      .formatToParts(d).find(p=>p.type==="timeZoneName")?.value;
+    if(nm && /^[A-Za-z]{2,5}$/.test(nm)) return nm;
+  }catch{}
+  const off = -d.getTimezoneOffset(), a = Math.abs(off);
+  return `UTC${off<0?"-":"+"}${pad(Math.floor(a/60))}:${pad(a%60)}`;
+};
+// `YYYY-MM-DD` をローカル日として Date 化する (末尾 Z を付けず local parse させる)。
+const dayStartLocal = ymd => new Date(ymd+"T00:00:00");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// ---- 検索ヒット箇所のハイライト (FR-R3) ----
+// 検索語に一致した箇所を <mark> で囲んだ **エスケープ済み HTML** を返す。ライブトラフィック
+// の hlPaint と同じ意味論をレポートの明細テーブルへ移したもの。
+// 塗る対象は applyFilters がテキスト判定に使うフィールドの**値だけ**に厳密に一致させる:
+// 列見出し・区切り (reason の括弧)・値が無いときのプレースホルダ "—" は塗らない — 一致して
+// いない箇所が光ると「ハイライト = 一致箇所」が破れ、絞り込みの対象範囲を誤って伝える。
+// ライブとの違いが 1 点ある: レポートの dest / ua は欠落時に値そのものが "-" へ正規化され
+// (parse の str())、その "-" が判定対象に入る。したがって検索語 "-" はその行に**実際に一致
+// している**ので塗る (ライブの "-" は判定キーに入らないプレースホルダなので塗らない)。
+// 逆に、値はあるが列に出さないもの (reason が空で dns_error_kind だけがある行) は塗る先が
+// 無いので塗らない。判定を緩めてまで塗る箇所を作らない側に倒す。
+// 塗り直しは render / ページ送りのたびに走るが、対象は表示中の 1 ページ (最大 1000 行) に
+// 有界で、全件 (最大 30 万行) には比例しない。
+// innerHTML へ挿す文字列なので、原文の断片は必ず esc() を通す (dest / ua / error は外部由来)。
+// 一致箇所の走査は shared/highlight.js (2 画面共通)。ここが持つのは**塗り方**だけ —
+// レポートはセルを HTML 文字列で組むため、エスケープ済みの文字列を返す。
+function hl(s){
+  const raw = String(s);
+  const ranges = hlRanges(raw, STATE.q.toLowerCase());
+  if(!ranges.length) return esc(raw);
+  let out = "", pos = 0;
+  for(const [at, end] of ranges){
+    if(at > pos) out += esc(raw.slice(pos, at));
+    out += `<mark>${esc(raw.slice(at, end))}</mark>`; // 原文の大文字小文字を保つ
+    pos = end;
+  }
+  if(pos < raw.length) out += esc(raw.slice(pos));
+  return out;
+}
+const hostOf = dest => {
+  if(!dest||dest==="-") return "-";
+  const i = dest.lastIndexOf(":");
+  return i>0 ? dest.slice(0,i) : dest;
+};
+
+let ALL = [];          // 全レコード (派生フィールド付き)
+let MIN_DAY="", MAX_DAY="";
+const DOM_TOP=20, DOM_STEP=20; // 宛先: 既定20件 + 「さらに20件」段階展開 (案A)
+let STATE = { outcomes:new Set(OUTCOMES), methods:new Set(METHODS), from:"", to:"", q:"", limit:200, sortKey:"ts", sortDir:-1, domain:null, domainsShown:DOM_TOP, page:1 };
+let skipped = 0;
+
+// b64 は内蔵 (`#logdata`) のみから来る (サーバ配信は gzip 転送で Base64 を通らない)。
+// 復号は新 API Uint8Array.fromBase64 (実測 4 MB で 365ms → 3.6ms) を優先し、非対応ブラウザは
+// data: URL の fetch (同 160ms)、それも通らなければ従来の atob へ落とす (結果は三者同一)。
+async function b64bytes(b64){
+  if(typeof Uint8Array.fromBase64 === "function") return Uint8Array.fromBase64(b64);
+  try{
+    const r = await fetch("data:application/octet-stream;base64," + b64);
+    return new Uint8Array(await r.arrayBuffer());
+  }catch{
+    return Uint8Array.from(atob(b64), c=>c.charCodeAt(0));
+  }
+}
+async function decode(b64){
+  if(!b64) throw new Error("ログデータが空です。");
+  const bin = await b64bytes(b64);
+  // 内蔵は常に gzip (生 NDJSON を受ける分岐は持たない)。形式が違えば下の展開が失敗し、その理由がそのまま出る。
+  if(!("DecompressionStream" in window))
+    throw new Error("このブラウザは DecompressionStream に未対応です。新しいブラウザで開いてください。");
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return await new Response(stream).text();
+}
+
+function parse(text){
+  const recs=[];
+  for(const line of text.split("\n")){
+    if(!line) continue;
+    let o; try{ o=JSON.parse(line); }catch{ skipped++; continue; }
+    // Rust が正規化・版選別済みの接続レコードのみが内蔵される。念のため event / 非
+    // connection は除外する (skipped には数えない)。version (o.v) の検査は viewer では行わない。
+    if((o.type && o.type!=="connection") || o.event!==undefined) continue;
+    // 時刻計算は Rust が正規化した timestamp_ms (UTC epoch ms) を使う (browser の RFC 3339 parser に
+    // lenient 文字列を食わせない)。欠落は内蔵バグなので skip。
+    if(typeof o.timestamp_ms!=="number"){ skipped++; continue; }
+    const d=new Date(o.timestamp_ms);
+    // 文字列フィールドは型を強制する。改ざん/インポートで非文字列 (数値/オブジェクト) が来ても
+    // hostOf の lastIndexOf や applyFilters の toLowerCase が throw してレポート全体が表示エラーに
+    // ならないようにする。空・未定義は既存どおり "-" / ""。集計・日付境界はローカル時刻 (get*)。
+    const str=(v,dflt)=>(v==null||v==="")?dflt:String(v);
+    const dest=str(o.dest,"-");
+    recs.push({
+      ts:o.timestamp_ms, d, day:dateKey(d), hour:d.getHours(), wd:d.getDay(),
+      conn_id:o.conn_id, client:str(o.client,"-"),
+      method:METHODS.includes(o.method)?o.method:"UNKNOWN",
+      dest, host:hostOf(dest),
+      ua:str(o.ua,"-"),
+      outcome:OUTCOMES.includes(o.outcome)?o.outcome:"unknown",
+      status:(typeof o.status==="number")?o.status:null,
+      reason:(o.reason==null||o.reason==="")?"":String(o.reason),
+      dnsk:(o.dns_error_kind==null||o.dns_error_kind==="")?"":String(o.dns_error_kind),
+      src:(o.src_process==null||o.src_process==="")?"":String(o.src_process),
+      up:Number(o.bytes_up)||0, down:Number(o.bytes_down)||0, dur:Number(o.duration_ms)||0,
+      error:str(o.error,"")
+    });
+  }
+  return recs;
+}
+
+function applyFilters(){
+  const q = STATE.q.toLowerCase();
+  return ALL.filter(r=>{
+    if(!STATE.outcomes.has(r.outcome)) return false;
+    if(!STATE.methods.has(r.method)) return false;
+    if(STATE.from && r.day < STATE.from) return false;
+    if(STATE.to && r.day > STATE.to) return false;
+    if(STATE.domain && r.host !== STATE.domain) return false;
+    if(q && !(r.dest.toLowerCase().includes(q) || r.ua.toLowerCase().includes(q) || r.error.toLowerCase().includes(q) || r.reason.toLowerCase().includes(q) || r.dnsk.toLowerCase().includes(q) || r.src.toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+
+/* ---- stacked vertical bar chart (SVG) ---- */
+function stackedBars(el, cats, opts={}){
+  const W=opts.w||720, H=opts.h||200, padL=38, padB=opts.padB||30, padT=8, padR=6;
+  const iw=W-padL-padR, ih=H-padT-padB;
+  const max=Math.max(1,...cats.map(c=>sumOutcomes(c)));
+  const ticks=4, n=cats.length;
+  const bw=Math.max(1, iw/n*0.74), step=iw/n;
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" height="${H}">`;
+  for(let t=0;t<=ticks;t++){
+    const v=Math.round(max*t/ticks), y=padT+ih-ih*t/ticks;
+    s+=`<line class="gridline" x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}"/>`;
+    s+=`<text class="axis" x="${padL-5}" y="${(y+3).toFixed(1)}" text-anchor="end">${fmtInt(v)}</text>`;
+  }
+  cats.forEach((c,i)=>{
+    const x=padL+step*i+(step-bw)/2; let y=padT+ih;
+    for(const k of OUTCOMES){
+      const h=ih*(c[k]/max); if(h<=0) continue; y-=h;
+      s+=`<rect class="bar bar-${k}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}"><title>${esc(c.label)} · ${k}: ${fmtInt(c[k])}</title></rect>`;
+    }
+    if(c.tick!==undefined && (n<=14 || i%Math.ceil(n/12)===0)){
+      const cx=padL+step*i+step/2;
+      s+=`<text class="axis" x="${cx.toFixed(1)}" y="${H-padB+14}" text-anchor="middle">${esc(c.tick)}</text>`;
+    }
+  });
+  s+=`</svg>`; el.innerHTML=s;
+}
+
+function aggBy(rows, keyFn){
+  const m=new Map();
+  for(const r of rows){
+    const k=keyFn(r);
+    let o=m.get(k); if(!o){o=zeroOutcomes(); m.set(k,o);}
+    o[r.outcome]=(o[r.outcome]||0)+1; o.total++;
+  }
+  return m;
+}
+
+function renderDate(rows){
+  // 全日付を連続軸に
+  const m=aggBy(rows, r=>r.day);
+  const days=[]; if(MIN_DAY){
+    let d=dayStartLocal(MIN_DAY), end=dayStartLocal(MAX_DAY);
+    while(d<=end){ days.push(dateKey(d)); d.setDate(d.getDate()+1); }
+  }
+  const cats=days.map(day=>{
+    const o=m.get(day)||zeroOutcomes();
+    const md=day.slice(5);
+    return {label:day, tick:md, ...o};
+  });
+  $("#nDate").textContent = `${days.length} 日`;
+  stackedBars($("#chDate"), cats, {w:1180,h:220});
+}
+
+function renderHour(rows){
+  const m=aggBy(rows, r=>r.hour);
+  const cats=[]; for(let h=0;h<24;h++){const o=m.get(h)||zeroOutcomes(); cats.push({label:`${pad(h)}時`,tick:h,...o});}
+  stackedBars($("#chHour"), cats, {w:560,h:190});
+}
+
+function renderWeek(rows){
+  const m=aggBy(rows, r=>r.wd);
+  const cats=WD_ORDER.map(wd=>{const o=m.get(wd)||zeroOutcomes(); return {label:WD_JP[wd],tick:WD_JP[wd],...o};});
+  stackedBars($("#chWeek"), cats, {w:560,h:190});
+}
+
+function renderHeat(rows){
+  const grid={}; let max=0;
+  for(const r of rows){ const k=r.wd*24+r.hour; grid[k]=(grid[k]||0)+1; if(grid[k]>max)max=grid[k]; }
+  let h=`<div class="heat"><div class="hh"></div>`;
+  for(let H=0;H<24;H++) h+=`<div class="hh">${H%3===0?H:""}</div>`;
+  for(const wd of WD_ORDER){
+    h+=`<div class="hd2">${WD_JP[wd]}</div>`;
+    for(let H=0;H<24;H++){
+      const v=grid[wd*24+H]||0;
+      const t = max? v/max : 0;
+      // ダーク地ではランプの下端をゼロ近くまで落とせない (地に沈んで 0 件セルと区別が付かない)。
+      // 下限を .22 に取り、そこから 1.0 まで伸ばす。塗るのは background-image (地は .heat .cell の
+      // --line のまま) なので、薄い側でもセルの箱は読める。
+      const bg = v? `linear-gradient(rgba(${BRAND_RGB},${(0.22+0.78*t).toFixed(3)}),rgba(${BRAND_RGB},${(0.22+0.78*t).toFixed(3)}))` : "none";
+      h+=`<div class="cell" style="background-image:${bg}" title="${WD_JP[wd]} ${pad(H)}時 · ${v} 件"></div>`;
+    }
+  }
+  h+=`</div>`; $("#chHeat").innerHTML=h;
+}
+
+function renderDonut(rows){
+  const c=zeroOutcomes(); for(const r of rows) c[r.outcome]=(c[r.outcome]||0)+1;
+  const tot=sumOutcomes(c);   // 実件数 (中心表示用)
+  const den=tot||1;                    // 割合の分母 (空フィルタ時のゼロ除算回避)
+  const R=52, C=2*Math.PI*R, sw=18; let off=0;
+  let segs="";
+  for(const k of OUTCOMES){
+    const frac=c[k]/den, len=C*frac;
+    // セグメントの弧をホバーすると件数・比率を表示する (#chDonut のはみ出し対策で凡例を簡潔に保つ補助)。
+    if(frac>0) segs+=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${COL[k]}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"><title>${esc(k.toUpperCase())} · ${fmtInt(c[k])} (${(frac*100).toFixed(1)}%)</title></circle>`;
+    off+=len;
+  }
+  $("#chDonut").innerHTML=`<svg viewBox="0 0 140 140" style="width:108px;height:108px">${segs}
+    <text x="70" y="66" text-anchor="middle" class="donut-c">${fmtInt(tot)}</text>
+    <text x="70" y="84" text-anchor="middle" class="donut-s">接続</text></svg>`;
+  // 円は割合を表すチャートなので legend は比率のみ (折返し抑制)。件数は KPI・中心合計・ホバーで補う
+  // (行 title と円セグメントの <title> に件数(比率) を出す)。
+  $("#donutLegend").innerHTML=OUTCOMES.map(k=>{
+    const pct=(c[k]/den*100).toFixed(1);
+    return `<div class="li" title="${esc(k)} · ${fmtInt(c[k])} (${pct}%)"><i style="background:${COL[k]}"></i><b>${k}</b><span class="pc">${pct}%</span></div>`;
+  }).join("");
+}
+
+function renderMethodMini(rows){
+  const m={}; for(const r of rows) m[r.method]=(m[r.method]||0)+1;
+  const tot=rows.length||1;
+  // 行の組版・配色はすべて CSS (.mrow / .m-*) が持つ。METHODS は schema.rs 由来の固定リテラル
+  // なのでクラス名へそのまま連結してよい (外部由来文字列ではない)。
+  $("#methodMini").innerHTML =
+    METHODS.map(k=>{const v=m[k]||0;const w=(v/tot*100);
+      return `<div class="mrow">
+        <span class="mk">${k}</span>
+        <span class="mbar"><span class="m-${k}" style="width:${w.toFixed(1)}%"></span></span>
+        <span class="mv">${fmtInt(v)}</span></div>`;}).join("");
+}
+
+function renderDomains(rows){
+  const m=new Map();
+  for(const r of rows){
+    let o=m.get(r.host); if(!o){o={host:r.host,ok:0,closed:0,rejected:0,error:0,total:0,up:0,down:0};m.set(r.host,o);}
+    o[r.outcome]++; o.total++; o.up+=r.up; o.down+=r.down;
+  }
+  const all=[...m.values()].sort((a,b)=>b.total-a.total);
+  const shownCount=Math.min(STATE.domainsShown, all.length);
+  const shown=all.slice(0,shownCount);
+  const max=Math.max(1,...all.map(d=>d.total)); // 全件の最大で棒をスケール (展開しても比率不変)
+  const fully = shownCount>=all.length;
+  $("#nDom").textContent=`${m.size} 宛先 / ${fully && all.length>DOM_TOP?`全 ${all.length} 件`:`${shownCount} 件表示`}`;
+  let html = shown.map(d=>{
+    const w=d.total/max*100;
+    const seg=k=>d[k]? `<span style="width:${(d[k]/d.total*100).toFixed(2)}%;background:${COL[k]}"></span>`:"";
+    const sel = STATE.domain===d.host ? " sel":"";
+    // 行は宛先で絞り込むトグル。キーボードでも押せるよう role/tabindex/aria-pressed を持たせる。
+    return `<div class="drow${sel}" data-host="${esc(d.host)}" role="button" tabindex="0" aria-pressed="${sel?"true":"false"}">
+      <div class="dname" title="${esc(d.host)}">${esc(d.host)}</div>
+      <div class="dbarwrap" style="width:${w.toFixed(1)}%;min-width:24px">${seg("ok")}${seg("closed")}${seg("rejected")}${seg("error")}</div>
+      <div class="dcount">${fmtInt(d.total)}<span class="mut"> · </span><span class="up">↑${fmtBytes(d.up)}</span> <span class="dn">↓${fmtBytes(d.down)}</span></div>
+    </div>`;
+  }).join("");
+  if(all.length>DOM_TOP){
+    let ctrl="";
+    if(!fully){
+      const remaining=all.length-shownCount, next=Math.min(DOM_STEP,remaining);
+      ctrl+=`<div class="dmore" id="domMore" role="button" tabindex="0">▼ さらに ${next} 件表示 (残り ${remaining} 件)</div>`;
+    }
+    // 折りたたむは全件展開後のみ出す (「さらに…件表示」と同時には出さない)
+    if(fully && shownCount>DOM_TOP){
+      ctrl+=`<div class="dmore" id="domLess" role="button" tabindex="0">▲ 折りたたむ</div>`;
+    }
+    html+=`<div class="dmore-wrap">${ctrl}</div>`;
+  }
+  $("#chDomains").innerHTML = html;
+  $("#chDomains").querySelectorAll(".drow").forEach(el=>onActivate(el,()=>{
+    const h=el.dataset.host; STATE.domain = STATE.domain===h ? null : h; STATE.page=1; render();
+    // render() が行ごと作り直すため、同じ宛先の行へフォーカスを戻す (thead の focus 復元と同じ理由)。
+    // host は外部由来文字列なので属性セレクタへ埋め込まず dataset 比較で探す。
+    [...$("#chDomains").querySelectorAll(".drow")].find(e=>e.dataset.host===h)?.focus();
+  }));
+  const more=$("#domMore");
+  if(more) onActivate(more,()=>{
+    STATE.domainsShown=Math.min(STATE.domainsShown+DOM_STEP, all.length); renderDomains(applyFilters());
+    // 展開後も「さらに表示」があればそこへ、全件展開で消えたら「折りたたむ」へフォーカスを戻す。
+    ($("#domMore")||$("#domLess"))?.focus();
+  });
+  const less=$("#domLess");
+  if(less) onActivate(less,()=>{
+    STATE.domainsShown=DOM_TOP; renderDomains(applyFilters());
+    $("#chDomains").closest(".card").scrollIntoView({behavior:"smooth",block:"start"}); // 折りたたみ時に視点を保つ
+    // preventScroll: focus のスクロールが直前の scrollIntoView (カード先頭へ戻す) と競合しないようにする。
+    $("#domMore")?.focus({preventScroll:true});
+  });
+}
+
+const COLS=[
+  {k:"ts",t:"時刻",cls:"",fmt:r=>fmtTs(r.d)},
+  {k:"conn_id",t:"id",cls:"num",fmt:r=>esc(String(r.conn_id??""))},
+  {k:"client",t:"client",cls:"",fmt:r=>esc(r.client)},
+  {k:"method",t:"method",cls:"",fmt:r=>r.method},
+  // dest / ua / src / reason / error は検索の判定対象なので、値を hl() で通してヒット箇所を塗る。
+  {k:"dest",t:"dest",cls:"dest",fmt:r=>`<span title="${esc(r.dest)}">${hl(r.dest)}</span>`},
+  {k:"ua",t:"ua",cls:"ua",fmt:r=>`<span title="${esc(r.ua)}">${r.ua==="-"?`<span class="mut">${hl(r.ua)}</span>`:hl(r.ua)}</span>`},
+  // 接続元プロセス。ホスト発接続のみ記録される (WSL ゲスト発・取得不能は null → "—")。
+  // 表示スタイルは同種の補助メタデータである ua 列と共通 (td.ua,td.src)。
+  {k:"src",t:"src",cls:"src",fmt:r=>r.src?`<span title="${esc(r.src)}">${hl(r.src)}</span>`:'<span class="mut">—</span>'},
+  {k:"outcome",t:"outcome",cls:"",fmt:r=>`<span class="badge ${r.outcome}">${r.outcome}</span>`},
+  {k:"status",t:"status",cls:"num",fmt:r=>r.status==null?'<span class="mut">—</span>':String(r.status)},
+  // dns_error は詳細分類 dns_error_kind を括弧で併記する (独立列にするほど頻度が無い)。
+  {k:"reason",t:"reason",cls:"",fmt:r=>{
+    if(!r.reason) return '<span class="mut">—</span>';
+    const t=r.dnsk?`${r.reason} (${r.dnsk})`:r.reason;
+    // reason と dns_error_kind は別々の判定対象なので個別に塗る (併記の括弧は塗らない)。
+    const h=r.dnsk?`${hl(r.reason)} (${hl(r.dnsk)})`:hl(r.reason);
+    return `<span title="${esc(t)}">${h}</span>`;
+  }},
+  {k:"up",t:"↑",cls:"num",fmt:r=>fmtBytes(r.up)},
+  {k:"down",t:"↓",cls:"num",fmt:r=>fmtBytes(r.down)},
+  {k:"dur",t:"ms",cls:"num",fmt:r=>fmtInt(r.dur)},
+  {k:"error",t:"error",cls:"err",fmt:r=>r.error?`<span title="${esc(r.error)}">${hl(r.error)}</span>`:'<span class="mut">—</span>'},
+];
+
+function renderTable(rows){
+  $("#thead").innerHTML = COLS.map(c=>{
+    const on = STATE.sortKey===c.k;
+    const ar = on ? `<span class="ar">${STATE.sortDir<0?"▾":"▴"}</span>` : "";
+    // ソート可能な列見出しはキーボードでも押せるようにする (tabindex + Enter/Space)。
+    // aria-sort は現在のソート状態を支援技術へ伝える (columnheader の役割は保つ)。
+    const sort = on ? (STATE.sortDir<0?"descending":"ascending") : "none";
+    return `<th data-k="${c.k}" tabindex="0" aria-sort="${sort}">${c.t} ${ar}</th>`;
+  }).join("");
+  $("#thead").querySelectorAll("th").forEach(th=>onActivate(th,()=>{
+    const k=th.dataset.k;
+    if(STATE.sortKey===k) STATE.sortDir*=-1; else {STATE.sortKey=k; STATE.sortDir=(k==="ts"||k==="up"||k==="down"||k==="dur"||k==="conn_id")?-1:1;}
+    STATE.page=1; render();
+    // render() が thead を作り直し、押した th ごと消えてフォーカスが body へ落ちる。同じ列見出しへ
+    // 戻して、キーボードの連続操作 (同じ列で昇順⇄降順など) を先頭からの Tab なしで続けられるようにする。
+    // マウス操作でもフォーカスは戻るが、リングは :focus-visible なので出ない。
+    $(`#thead th[data-k="${k}"]`)?.focus();
+  }));
+  const sorted=[...rows].sort((a,b)=>{
+    let x=a[STATE.sortKey], y=b[STATE.sortKey];
+    if(typeof x==="string"||typeof y==="string"){x=String(x);y=String(y);return STATE.sortDir*x.localeCompare(y);}
+    return STATE.sortDir*((x||0)-(y||0));
+  });
+  const total=sorted.length, pages=Math.max(1,Math.ceil(total/STATE.limit));
+  if(STATE.page>pages) STATE.page=pages;
+  if(STATE.page<1) STATE.page=1;
+  const start=(STATE.page-1)*STATE.limit;
+  const pageRows=sorted.slice(start, start+STATE.limit);
+  $("#tbody").innerHTML = pageRows.map(r=>
+    `<tr>`+COLS.map(c=>`<td class="${c.cls}">${c.fmt(r)}</td>`).join("")+`</tr>`
+  ).join("");
+  $("#nTable").textContent = `絞り込み ${fmtInt(total)} 件`;
+  $("#pgInfo").textContent = total ? `${fmtInt(start+1)}–${fmtInt(start+pageRows.length)} / ${fmtInt(total)} 件 · ${STATE.page}/${pages} ページ` : `0 件`;
+  $("#pgPrev").disabled = STATE.page<=1;
+  $("#pgNext").disabled = STATE.page>=pages;
+}
+
+function renderKpis(rows){
+  const c=zeroOutcomes(); let up=0,down=0; const hosts=new Set();
+  for(const r of rows){c[r.outcome]=(c[r.outcome]||0)+1; up+=r.up; down+=r.down; hosts.add(r.host);}
+  const tot=rows.length||1;
+  const k=(klass,kk,vv,ss)=>`<div class="kpi"><div class="k">${kk}</div><div class="v ${klass}">${vv}</div><div class="s">${ss}</div></div>`;
+  // outcome 4 値は 1 カード内のセル (.oc)。合算タイトルは付けず各セルが自分のラベルを持つ。
+  const oc=(klass)=>`<div class="oc"><div class="k">${klass}</div><div class="v ${klass}">${fmtInt(c[klass])}</div><div class="s">${(c[klass]/tot*100).toFixed(1)}%</div></div>`;
+  const outcomes=`<div class="kpi kpi-outcomes">${oc("ok")}${oc("closed")}${oc("rejected")}${oc("error")}</div>`;
+  // 転送量は 1 カードに ↑/↓ を横並び。数字と単位を分けて単位/矢印を小さく描く (3 桁でも 1 行に収める)
+  const [un,uu] = splitBytes(up), [dn,du] = splitBytes(down);
+  const xfer = `<div class="kpi"><div class="k">転送量</div>`
+    + `<div class="v xfer">`
+    +   `<span class="grp up"><span class="ar">↑</span><span class="byt">${un}</span><span class="un">${uu}</span></span>`
+    +   `<span class="sep">/</span>`
+    +   `<span class="grp dn"><span class="ar">↓</span><span class="byt">${dn}</span><span class="un">${du}</span></span>`
+    + `</div>`
+    + `<div class="s">合計 ${fmtBytes(up+down)}</div></div>`;
+  $("#kpis").innerHTML =
+    k("","総接続数",fmtInt(rows.length), MIN_DAY?`${MIN_DAY} 〜 ${MAX_DAY}`:"") +
+    outcomes +
+    k("","ユニーク宛先",fmtInt(hosts.size),"host") +
+    xfer;
+}
+
+function render(){
+  const rows=applyFilters();
+  renderKpis(rows);
+  renderDate(rows); renderHour(rows); renderWeek(rows); renderHeat(rows);
+  renderDonut(rows); renderMethodMini(rows); renderDomains(rows);
+  renderTable(rows);
+}
+
+function wireFilters(){
+  // aria-pressed は .on と常に同値へ同期する (live_traffic の .foc と同方式。見た目のトグル状態を
+  // 支援技術にも伝える — unknown は ON/OFF の視覚差が色相を持たないため特に必要)。
+  //
+  // 選択規則は FR-D4 ⑧ / FR-R3 で live_traffic と同一。「結果」「方式」は**独立した群**
+  // として扱い、片方の操作でもう片方を変えない (tg を群ごとに 1 回ずつ呼ぶ形がそのまま境界):
+  //   (a) 全 ON でクリック  → その候補だけ ON (ワンクリック単独絞り込み)
+  //   (b) 単独選択で当の候補をクリック → 全 ON へ戻す (絞りの解除が同じボタンで完結する)
+  //   (c) それ以外          → 従来どおり個別トグル
+  const tg=(box,set,attr)=>{
+    const grp=$(box), btns=[...grp.querySelectorAll("button")];
+    const val=b=>b.dataset[attr], isOn=b=>b.classList.contains("on");
+    const setOn=(b,on)=>{
+      b.classList.toggle("on",on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+      if(on) set.add(val(b)); else set.delete(val(b));
+    };
+    // 全 ON の間だけ群へ目印を付ける。プレビュー (shared/filter-chips.css) の発動条件で、
+    // DOM と STATE の二重管理にしないよう必ずここから導出する。
+    const syncGroup=()=>grp.toggleAttribute("data-all-on",btns.every(isOn));
+    // 押した直後のチップに .held を付ける。**その上に居る間はプレビューを出さない**ための印で、
+    // 規則 (b) で全 ON へ戻した瞬間に「たった今 ON にした候補が沈んで見える」のを避ける
+    // (詳細は shared/filter-chips.css)。ポインタ / フォーカスが離れたら消す。
+    const hold=b=>{
+      btns.forEach(x=>x.classList.toggle("held",x===b));
+      const clear=()=>b.classList.remove("held");
+      b.addEventListener("mouseleave",clear,{once:true});
+      b.addEventListener("blur",clear,{once:true});
+    };
+    btns.forEach(b=>b.onclick=()=>{
+      const allOn=btns.every(isOn), soloSelf=isOn(b)&&btns.filter(isOn).length===1;
+      if(allOn||soloSelf) btns.forEach(x=>setOn(x,allOn?x===b:true));
+      else setOn(b,!isOn(b));
+      syncGroup(); hold(b);
+      STATE.page=1; render();
+    });
+    syncGroup();
+    return syncGroup;
+  };
+  const syncOutcomeGroup=tg("#fOutcome",STATE.outcomes,"k");
+  const syncMethodGroup=tg("#fMethod",STATE.methods,"m");
+  $("#fFrom").onchange=e=>{STATE.from=e.target.value;STATE.page=1;render();};
+  $("#fTo").onchange=e=>{STATE.to=e.target.value;STATE.page=1;render();};
+  let t; $("#fSearch").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{STATE.q=e.target.value;STATE.page=1;render();},150);};
+  $("#tLimit").onchange=e=>{STATE.limit=+e.target.value;STATE.page=1;render();};
+  // ページ送りは明細だけ差し替える (集計パネルは不変なので再計算しない)
+  $("#pgPrev").onclick=()=>{ if(STATE.page>1){STATE.page--; renderTable(applyFilters());} };
+  $("#pgNext").onclick=()=>{ STATE.page++; renderTable(applyFilters()); };
+  $("#fReset").onclick=()=>{
+    STATE.outcomes.clear(); OUTCOMES.forEach(o=>STATE.outcomes.add(o));
+    STATE.methods.clear(); METHODS.forEach(m=>STATE.methods.add(m));
+    STATE.from=MIN_DAY; STATE.to=MAX_DAY; STATE.q=""; STATE.domain=null; STATE.domainsShown=DOM_TOP; STATE.page=1;
+    $("#fFrom").value=MIN_DAY; $("#fTo").value=MAX_DAY; $("#fSearch").value="";
+    $("#fOutcome").querySelectorAll("button").forEach(b=>{b.classList.add("on");b.setAttribute("aria-pressed","true");});
+    $("#fMethod").querySelectorAll("button").forEach(b=>{b.classList.add("on");b.setAttribute("aria-pressed","true");});
+    syncOutcomeGroup(); syncMethodGroup();
+    render();
+  };
+}
+
+// ---- プレースホルダ ----
+// サーバ配信ではテンプレートだけが先に届く。その間、最終レイアウトの箱を並べて待つ。
+// 各コンテナは render() が innerHTML ごと書き換えるので、後片付けは要らない。
+function showSkeleton(){
+  // 視覚的にはプレースホルダが「読み込み中」を示すので、テキストは読み上げ専用へ回す
+  // (role=status で到着を待たずに一度読まれる)。
+  const loading=$("#loading");
+  loading.className="sr-only"; loading.setAttribute("role","status");
+  loading.textContent="レポートのデータを読み込んでいます。";
+  const app=$("#app");
+  app.classList.add("skel");
+  app.style.display="block";
+  // 待機中の操作とアクセシビリティツリーを止める。`pointer-events:none` では
+  // マウスしか止まらず、Tab で検索欄・日付・件数 select を触れてしまう。ハンドラは wireFilters()
+  // がデータ到着後に張るので、待機中に変えた値は STATE へ反映されず表示と内部状態がずれる。
+  // `inert` はフォーカスと支援技術への露出を同時に落とすため、伏せ字の仮 KPI (0 件) が実値として
+  // 読み上げられる問題も併せて解決する。
+  app.setAttribute("inert","");
+  app.setAttribute("aria-busy","true");
+  // 待機スピナー。支援技術への案内は #loading (role=status) が担うため視覚のみ。
+  $("#spin").hidden = false;
+  // メタ帯 (ヘッダ右クラスタ) は #app の inert 圏外なので、待機中は個別の
+  // aria-hidden で支援技術から伏せる (伏せ字ダミー source xxxxx… を実値として読ませない。
+  // 解除は成功・失敗の両経路が通る endSkeleton に集約)。帯は高さ固定 (溢れは横スクロール) で
+  // セル数が縦のレイアウトを動かすことはないが、伏せ字は実物で無条件に出る source /
+  // records の 2 セルに揃える (実物と同じ markup を CSS で伏せる方式は KPI と同じ)。
+  $("#hmeta").className = "metastrip sk-meta";
+  $("#hmeta").setAttribute("aria-hidden","true");
+  $("#hmeta").innerHTML = [["source","xxxxxx"],["records","xxxx"]]
+    .map(([k,v]) => `<span class="mi"><span class="k">${k}</span><span class="v">${v}</span></span>`).join("");
+  // KPI は実物の markup をそのまま出す (0 件で描き、文字は CSS で伏せる)。行の高さが実物と
+  // 一致するので、データ到着でカードの背が変わらない。
+  renderKpis([]);
+  // チャート領域は**実測した実物の描画高**で埋める (いずれも件数に依らない固定高)。
+  // 上位宛先だけは行の折り返しで伸縮するため代表値 (既定 20 行) を置く。
+  const blocks = [["#chDate",220],["#chHour",190],["#chWeek",190],["#chHeat",119],
+                  ["#chDonut",108],["#methodMini",105]];
+  for(const [sel,h] of blocks){
+    const el=$(sel); if(el) el.innerHTML=`<span class="sk" style="height:${h}px"></span>`;
+  }
+  // 上位宛先と明細は**行数がデータ次第**なので、寸法を実物へ一致させることは原理的にできない。
+  // そこで「上へ跳ねさせない」= プレースホルダが実物を**超えない**側に倒す。
+  //   - 超える (overshoot) と、データ到着で下の内容が上へ吸い込まれ、見ている要素が動く。
+  //     実測: 20 宛先行 + 17 明細行を置いた版は、1 件のログでページが 1,187px 縮み、明細カードが
+  //     701px 上へ飛んだ。
+  //   - 足りない (undershoot) 分は下へ伸びるだけで、フォールドより下で起きるので視界に入らない。
+  // 有効レコードが 0 件のときはレポートを描かずエラーになる (build_wire がエラーを返す) ため、
+  // **実物は必ず 1 行以上**ある。だから 1 行なら決して超えない。行の形は実物と同じにして、
+  // 狭幅での折り返し挙動まで合わせる。
+  $("#chDomains").innerHTML =
+    `<div class="drow"><div class="dname">xxxxxxxxxxxxxxxxxxxxxx</div>` +
+    `<div class="dbarwrap" style="width:60%"></div><div class="dcount">xxxxxxxxxxxx</div></div>`;
+  $("#tbody").innerHTML =
+    `<tr><td colspan="9"><span class="sk" style="height:13px;margin:9px 0"></span></td></tr>`;
+}
+
+// プレースホルダの解除 (成功・失敗の両方から通る)。showSkeleton() が付けたものを漏れなく外す:
+// 外し忘れると `inert` のままページ全体が操作不能になるため、1 箇所に集約する。
+// 静的生成物 (プレースホルダを出さない経路) から呼ばれても無害。
+function endSkeleton(){
+  $("#loading").style.display="none";
+  const app=$("#app");
+  app.classList.remove("skel");
+  app.removeAttribute("inert");
+  app.removeAttribute("aria-busy");
+  // メタ帯 (ヘッダ内 = inert 圏外) の個別制御もここで外す (失敗経路でも実行される)。
+  $("#hmeta").removeAttribute("aria-hidden");
+  // 待機スピナーも両経路で畳む (出しっぱなしは「まだ待てば出る」と誤読させる)。
+  $("#spin").hidden = true;
+}
+
+(async function main(){
+  try{
+    let metaText = $("#meta").textContent.trim();
+    const b64 = $("#logdata").textContent.trim();
+    let text;
+    // データ内蔵なら (静的生成物 = file://) そのまま使う。空ならサーバ配信なので
+    // プレースホルダを出して /report/data から取りに行く。token は URL からそのまま引き継ぐ。
+    if(!b64){
+      showSkeleton();
+      const res = await fetch("/report/data" + location.search, {headers:{"Accept":"application/x-ndjson"}});
+      if(!res.ok){
+        // 503 の本文はサーバが載せた理由 (実効パス未確定 / 0 件 / 読込失敗) で、それ自体が
+        // 人向けの完結した文。二重に前置きせずそのまま見せる (userFacing)。
+        const reason = (await res.text()).trim();
+        const e = new Error(reason || `レポートのデータを取得できませんでした (HTTP ${res.status})`);
+        e.userFacing = true;
+        throw e;
+      }
+      // 本文は「1 行目 = meta JSON、以降 = NDJSON」を gzip したもの。転送圧縮
+      // (Content-Encoding) はブラウザが透過展開するので、ここでは行を割るだけでよい
+      // (Base64 も DecompressionStream も通らない)。
+      const full = await res.text();
+      const nl = full.indexOf("\n");
+      metaText = nl >= 0 ? full.slice(0, nl) : full;
+      text = nl >= 0 ? full.slice(nl + 1) : "";
+    }else{
+      text = await decode(b64);
+    }
+    const meta = JSON.parse(metaText || "{}");
+    ALL = parse(text);
+    if(!ALL.length) throw new Error("有効な接続レコードがありません。");
+    ALL.sort((a,b)=>a.ts-b.ts);
+    MIN_DAY=ALL[0].day; MAX_DAY=ALL[ALL.length-1].day;
+    STATE.from=MIN_DAY; STATE.to=MAX_DAY;
+    $("#fFrom").value=MIN_DAY; $("#fTo").value=MAX_DAY;
+    $("#fFrom").min=MIN_DAY; $("#fFrom").max=MAX_DAY; $("#fTo").min=MIN_DAY; $("#fTo").max=MAX_DAY;
+
+    // skip は Rust が理由別に集計済み。viewer は内蔵行から数えた分
+    // (内蔵バグ時のみ非ゼロ) と合算して件数を出し、内訳も注記する。
+    const sbr = (meta.skipped_by_reason && typeof meta.skipped_by_reason==="object")? meta.skipped_by_reason : {};
+    const sbrTotal = Object.values(sbr).reduce((s,n)=>s+(Number(n)||0),0);
+    const skippedTotal = skipped + sbrTotal;
+    const sbrParts = Object.entries(sbr).filter(([,n])=>Number(n)>0).map(([k,n])=>`${esc(k)}=${fmtInt(Number(n))}`);
+    const coerced = Number(meta.coerced)||0;
+    // 版混在検知: 入力に accepted_log_versions 外の版があれば注記する。
+    const accepted = Array.isArray(meta.accepted_log_versions)? meta.accepted_log_versions.map(Number) : [];
+    const seenVers = Array.isArray(meta.seen_log_versions)? meta.seen_log_versions.map(Number) : [];
+    const unknownVers = seenVers.filter(v=>!accepted.includes(v));
+    // ローテーション世代横断: 読み込んだファイル数と、読めなかった世代数 / 理由を注記する。
+    const sourcesRead = Number(meta.sources_read)||0;
+    const gensUnreadable = Number(meta.generations_unreadable)||0;
+    const unreadableNotes = Array.isArray(meta.unreadable_notes)? meta.unreadable_notes : [];
+    // 件数だけでなく理由 (権限 / sharing violation / 探索失敗 / active 欠落 等) も載せる。
+    // 件数 0 でも理由があれば (active 欠落・sibling 列挙失敗など世代数に数えない失敗) 表示する。
+    // generated は全レコードと同じく閲覧端末のローカル時刻で表示し、TZ も併記する。
+    const genMs = Number(meta.generated_at_ms);
+    const genDate = Number.isFinite(genMs)? new Date(genMs) : null;
+    const genLabel = genDate? `${fmtTs(genDate)} ${tzLabel(genDate)}` : "";
+    // メタは「小ラベル＋値」セル (.mi) の並びで描く。冗長な内訳 (世代の active+rotated・skip 理由・
+    // 読込不可の理由) は値に出さず title へ退避し、ホバー開示でヘッダを混雑させない。value は HTML
+    // として挿入するため呼び出し側でエスケープする (k と title は mi 内でエスケープする)。
+    const mi = (k,v,cls="",title="") =>
+      `<span class="mi${cls?" "+cls:""}"${title?` title="${esc(title)}"`:""}>`+
+      `<span class="k">${esc(k)}</span><span class="v">${v}</span></span>`;
+    // source はファイル名を表示し、フルパス (meta.source_path、active のみ・ローテーション除く) を
+    // title でホバー開示する。
+    const items = [mi("source", esc(meta.source||"connections.jsonl"), "", meta.source_path||"")];
+    if(sourcesRead>1) items.push(mi("世代", `${fmtInt(sourcesRead)} ファイル`, "", "active + rotated"));
+    if(genLabel) items.push(mi("generated", esc(genLabel)));
+    // 適用した期間フィルタ: since/until つきで生成されたデータ (特にエクスポート
+    // 成果物) を全期間と誤認させないための痕跡。null は「その側の制限なし」。Number(null)===0 が
+    // 有限になるため null 判定を先に行う。
+    const sinceMs = meta.since_ms==null? null : Number(meta.since_ms);
+    const untilMs = meta.until_ms==null? null : Number(meta.until_ms);
+    if(Number.isFinite(sinceMs) || Number.isFinite(untilMs)){
+      const bound = ms => Number.isFinite(ms)? fmtTs(new Date(ms)) : null;
+      const range = `${bound(sinceMs)||"先頭"} – ${bound(untilMs)||"最新"}`;
+      items.push(mi("期間", esc(range), "warn",
+        "since/until の期間フィルタを適用した部分レポートです (全期間ではありません)"));
+    }
+    items.push(mi("records", fmtInt(ALL.length)));
+    if(skippedTotal) items.push(mi("skipped", fmtInt(skippedTotal), "warn", sbrParts.join(", ")));
+    if(coerced) items.push(mi("coerced", fmtInt(coerced), "warn"));
+    if(gensUnreadable || unreadableNotes.length)
+      items.push(mi("読込エラー", gensUnreadable? `${fmtInt(gensUnreadable)} 世代` : "あり", "err", unreadableNotes.join("; ")));
+    if(unknownVers.length) items.push(mi("未知のログ版", unknownVers.map(esc).join(", "), "err"));
+    $("#hmeta").className = "metastrip"; // プレースホルダの伏せ字を解除
+    $("#hmeta").innerHTML = items.join("");
+
+    wireFilters();
+    // 待機中に触れられていた場合に備え、ハンドラを張った直後に**入力欄を STATE の初期値へ**
+    // 揃える (`inert` 非対応の古いブラウザでは Tab で編集できてしまうため)。
+    // 期間は下の値設定で別途上書きされる。
+    $("#fSearch").value=""; $("#tLimit").value=String(STATE.limit);
+    render();
+    endSkeleton();
+    $("#app").style.display="block";
+  }catch(e){
+    // プレースホルダを出したまま失敗すると「まだ待てば出る」と誤読させるので畳む。
+    endSkeleton();
+    $("#app").style.display="none";
+    $("#hmeta").className = "metastrip"; $("#hmeta").innerHTML = "";
+    const el=$("#err"); el.style.display="block";
+    el.textContent = (e && e.userFacing) ? e.message
+      : "レポートを表示できません: "+(e&&e.message||e);
+  }
+})();
+</script>
+</body>
+</html>

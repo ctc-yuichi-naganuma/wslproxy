@@ -1,0 +1,82 @@
+# Release: v* タグ push で配布 zip をビルドし GitHub Release に添付する。
+# Release 本文はタグが指す commit の CHANGELOG.md から当該バージョンのセクションを
+# 抽出した内容 (CHANGELOG.md が唯一の正。CI で git-cliff は再実行しない)。
+# ランナーは windows-latest 一択 (Windows 専用クレートのため)。
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write # GitHub Release の作成と zip 添付に必要。
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      # サプライチェーン対策で外部 Action は可変タグでなく commit SHA で固定する。
+      # 末尾コメントが human-readable なバージョン。更新は dependabot (github-actions) が PR 化する。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # タグが指す release commit の CHANGELOG.md から当該バージョンのセクションを
+      # 抽出する。Rust 非依存のため toolchain 導入より前に置き、対象セクションが
+      # 無い場合は数秒で fail-fast させる (壊れた Release を作らないための意図的な失敗)。
+      - name: Release notes を CHANGELOG から抽出
+        env:
+          # タグ名は引用符・$ など shell 上で意味を持つ文字を含められるため、
+          # GitHub Actions expression の直展開を避け env 経由で渡す。
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: >
+          ./scripts/extract-release-notes.ps1
+          -Tag $env:RELEASE_TAG
+          -Changelog CHANGELOG.md
+          -OutFile RELEASE_NOTES.md
+
+      # SHA ピン時は ref からチャネルを推定できないため toolchain を明示する (dtolnay/rust-toolchain の仕様)。
+      - name: Rust ツールチェーン (stable-msvc)
+        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
+        with:
+          toolchain: stable
+
+      - name: 依存ビルドキャッシュ
+        uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # v2.9.1
+
+      # 配布 zip に同梱する THIRD-PARTY-LICENSES.txt の生成に使う (package-release.ps1)。
+      - name: cargo-about を導入
+        run: cargo install cargo-about --locked --features cli
+
+      # 既存のリリーススクリプトで build + package (cargo build --release →
+      # wslproxy.exe + README.txt + config.example.toml + LICENSE-* + THIRD-PARTY-LICENSES.txt を
+      # dist/wslproxy-v<version>-<triple>.zip に固める)。crates.io publish はしない。
+      - name: ビルド、パッケージ作成、配布 zip の検査
+        id: package
+        run: |
+          ./scripts/package-release.ps1
+          $archives = @(Get-ChildItem -LiteralPath dist -File -Filter '*.zip')
+          if ($archives.Count -ne 1) { throw 'Expected one verified archive' }
+          "archive=dist/$($archives[0].Name)" >> $env:GITHUB_OUTPUT
+
+      # action-gh-release は body_path の読み込み失敗を warn だけで握りつぶし、
+      # 空本文の Release を緑のまま作る (v3.0.0 の releaseBody() を実読して確認)。
+      # ステップ順序という暗黙の前提に頼らず、Release 作成直前に存在と非空を検証する
+      # (Get-Item はファイル不在時に throw するため存在チェックも兼ねる)。
+      - name: RELEASE_NOTES.md の存在と非空を検証
+        run: if ((Get-Item RELEASE_NOTES.md).Length -eq 0) { throw 'RELEASE_NOTES.md is empty' }
+
+      # 注意: 組織/enterprise が Actions の GITHUB_TOKEN を read 固定にしている場合、
+      # 上の permissions: contents: write は read に丸められ Release 作成が失敗する。
+      # その場合は書込可能な fine-grained PAT を repo secret RELEASE_TOKEN に登録し、
+      # 下の with: に `token: ${{ secrets.RELEASE_TOKEN }}` を足して回避する。
+      - name: GitHub Release を作成し zip を添付
+        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
+        with:
+          files: ${{ steps.package.outputs.archive }}
+          body_path: RELEASE_NOTES.md
+          # files の glob 不一致も既定では警告止まりで zip なし Release が作られるため、
+          # 明示的に失敗させる。
+          fail_on_unmatched_files: true

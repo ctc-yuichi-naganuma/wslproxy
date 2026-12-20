@@ -1,0 +1,16 @@
+// GUI 常駐バイナリ wslproxy.exe の Windows リソース定義。
+//
+// build.rs が embed_resource::compile_for で bin "wslproxy" だけを対象に埋め込む。
+// console CLI の wslproxyctl.exe は ADR-0014 で撤去済み (埋め込み対象は wslproxy.exe のみ)
+// (ブランドアイコンは不要、コンソールアプリは既定で asInvoker、comctl32 v6 を使う
+// TaskDialog も GUI 側だけ)。アイコン/manifest は bare filename で参照する: rc.exe は
+// コンパイル対象 .rc 自身のディレクトリ (= この assets/) も resource 探索対象に含めるため、
+// build.rs が CWD=リポジトリルートで compile_for しても assets/ 配下が解決される (計測確認済み)。
+
+// エクスプローラ / タスクバー / Alt+Tab に出るファイルアイコン。低い数値 ID を
+// ブランドアイコンへ割り当て、Explorer が既定アイコンとして拾えるようにする。
+1 ICON "wslproxy.ico"
+
+// application manifest (RT_MANIFEST = 24, ID 1 = CREATEPROCESS_MANIFEST_RESOURCE_ID)。
+// comctl32 v6 依存 (TaskDialog) と asInvoker を宣言する (docs/spec/resident-app.md / AC-40)。
+1 24 "wslproxy.exe.manifest"
